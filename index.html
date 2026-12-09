@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f6f7ff">
   <title>ことばラボ｜英単語・英文の学習</title>
   <link rel="icon" type="image/png" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
   <style>
     :root {
       color-scheme: light;
@@ -106,8 +106,19 @@
     .deck-mode-phrase { background: #e2f7ed; }
     .deck-mode-button strong { display: block; font-size: 19px; }
     .deck-mode-button small { display: block; margin-top: 5px; color: #566078; }
-    .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-    .section-heading h3 { margin: 0; }
+    .source-switch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0 16px; }
+    .source-switch-btn {
+      padding: 13px 16px; border: 2px solid #e6e9f3; border-radius: 15px; background: #fafbff;
+      color: var(--ink); text-align: left; font-weight: 750; transition: all .15s;
+    }
+    .source-switch-btn:hover { background: #f2f0ff; }
+    .source-switch-btn.selected {
+      border-color: var(--purple); background: #f3f0ff; color: var(--purple-dark);
+      box-shadow: 0 6px 16px rgba(121, 103, 232, .14);
+    }
+    .source-switch-btn small { display: block; font-weight: 500; color: var(--muted); margin-top: 2px; }
+    .section-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .section-heading h2, .section-heading h3 { margin: 0; }
     .badge { display: inline-flex; align-items: center; border-radius: 999px; padding: 4px 11px; background: #f0edff; color: var(--purple-dark); font-size: 12px; font-weight: 700; }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; min-width: 520px; }
@@ -115,8 +126,14 @@
     th { color: var(--muted); font-size: 12px; font-weight: 700; white-space: nowrap; }
     td { font-size: 14px; }
     tbody tr:last-child td { border-bottom: 0; }
+    tbody tr.selected-row { background: #fff5f7; }
     .empty { color: var(--muted); padding: 18px 0 4px; }
     .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .bulk-delete-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 15px; margin: 10px 0 14px; border-radius: 14px; background: #fff2f4; border: 1px solid #ffd6de;
+    }
+    .bulk-check { width: 19px; height: 19px; accent-color: #b4425a; cursor: pointer; }
     .btn {
       border: 0; border-radius: 12px; padding: 11px 17px; background: #eeeaff; color: var(--purple-dark);
       font-weight: 750; transition: filter .15s, transform .15s;
@@ -126,6 +143,7 @@
     .btn-primary:hover { background: var(--purple-dark); }
     .btn-soft { background: #f1f3f9; color: #4e5870; }
     .btn-danger { background: #ffe7eb; color: #b4425a; }
+    .btn-danger-solid { background: #d64562; color: #fff; }
     .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
     .back { margin: 0 0 16px; }
     .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; max-width: 650px; margin: 20px 0; }
@@ -133,6 +151,15 @@
     select, input[type="number"] {
       display: block; width: 100%; margin-top: 7px; padding: 11px 12px;
       border: 1px solid #dfe3ef; border-radius: 11px; background: #fff; color: var(--ink);
+    }
+    .range-box {
+      padding: 16px; border-radius: 16px; background: #f8f8fe; border: 1px solid #e6e9f3; margin: 12px 0 18px;
+    }
+    .range-inputs {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px;
+    }
+    .range-inputs input[type="number"] {
+      width: 125px; margin-top: 0; text-align: center;
     }
     .check-row { display: flex; align-items: center; gap: 9px; margin: 12px 0 20px; font-weight: 650; }
     .check-row input { width: 18px; height: 18px; accent-color: var(--purple); }
@@ -168,20 +195,20 @@
       display: block; width: 100%; min-height: 150px; margin: 9px 0 12px; padding: 13px;
       resize: vertical; border: 1px solid #dfe3ef; border-radius: 12px; color: var(--ink); background: #fff;
     }
-    .word-list td:first-child { font-weight: 800; }
+    .word-list td.word-cell { font-weight: 800; }
     .notice { min-height: 24px; color: var(--purple-dark); font-size: 14px; font-weight: 700; }
     .status-line { margin-top: 10px; color: var(--muted); font-size: 13px; }
     .study-stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 19px; }
     .stat-pill { display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border-radius: 999px; background: #fff; border: 1px solid #e8e5fb; color: #51469c; font-weight: 750; font-size: 13px; }
     .stat-pill.goal-done { background: #fff2c9; border-color: #ffe294; color: #8a6400; }
     .tag-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; margin: 2px 3px 2px 0; background: #eaf5ff; color: #416887; font-size: 12px; }
+    .source-pill { display: inline-block; padding: 2px 7px; border-radius: 999px; margin-left: 5px; background: #f0edff; color: #5b49cb; font-size: 11px; font-weight: 700; }
     .speak-btn { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-left: 5px; padding: 0; border: 0; border-radius: 10px; background: #f0edff; color: var(--purple-dark); font-size: 18px; vertical-align: middle; flex: none; }
     .speak-btn:hover { background: #e5e0ff; }
     .word-cell { white-space: nowrap; }
-    .tag-filter { max-width: 290px; margin: 8px 0 14px; }
-    .search-filter { width: min(100%, 520px); margin: 8px 0 14px; padding: 11px 13px; border: 1px solid #dfe3ef; border-radius: 11px; }
+    .search-filter { width: min(100%, 520px); margin: 4px 0 14px; padding: 11px 13px; border: 1px solid #dfe3ef; border-radius: 11px; }
     .edit-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 10px 0; }
-    .edit-fields input { min-width: 0; padding: 9px 10px; border: 1px solid #dfe3ef; border-radius: 10px; }
+    .edit-fields input, .edit-fields select { min-width: 0; padding: 9px 10px; border: 1px solid #dfe3ef; border-radius: 10px; margin-top: 0; }
     .pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; padding-top: 15px; }
     .pagination .btn { padding: 8px 13px; }
     .memo-text { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; font-weight: 400; white-space: normal; }
@@ -212,6 +239,7 @@
       .deck-mode-grid { gap: 9px; }
       .deck-mode-button { min-height: 92px; padding: 14px 12px; }
       .deck-mode-button strong { font-size: 16px; }
+      .range-inputs input[type="number"] { width: 105px; }
     }
   </style>
 </head>
@@ -305,25 +333,47 @@
       <section id="wordsView" class="view">
         <button class="btn btn-soft back" data-view="homeView">← トップへ戻る</button>
         <div class="card">
-          <div class="section-heading"><h2 id="wordListHeading">単語早見表</h2><span id="wordCount" class="badge"></span></div>
-          <input id="wordSearch" class="search-filter" type="search" placeholder="英単語・日本語・メモを検索" aria-label="英単語・日本語・メモを検索">
-          <label class="tag-filter">タグで絞り込む
-            <select id="wordTagFilter"><option value="">すべてのタグ</option></select>
-          </label>
+          <div class="section-heading">
+            <div class="toolbar">
+              <h2 id="wordListHeading">単語早見表</h2>
+              <span id="wordCount" class="badge"></span>
+            </div>
+            <button id="toggleBulkDeleteButton" class="btn btn-danger" type="button">🗑️ 一括削除</button>
+          </div>
+          <div class="source-switch-grid" role="group" aria-label="テキストと辞書の切り替え">
+            <button type="button" class="source-switch-btn selected" data-word-source="text" aria-pressed="true">
+              📖 テキスト <small id="textSourceCount">0語 登録中</small>
+            </button>
+            <button type="button" class="source-switch-btn" data-word-source="dictionary" aria-pressed="false">
+              📕 辞書 <small id="dictSourceCount">0語 登録中</small>
+            </button>
+          </div>
+          <div id="bulkDeleteBar" class="bulk-delete-bar hidden">
+            <div class="toolbar">
+              <strong id="bulkSelectedCount" style="color:#b4425a">0語 選択中</strong>
+              <button id="selectPageWordsButton" class="btn btn-soft" type="button">このページを全選択</button>
+              <button id="clearSelectedWordsButton" class="btn btn-soft" type="button">選択解除</button>
+            </div>
+            <div class="toolbar">
+              <button id="confirmBulkDeleteButton" class="btn btn-danger-solid" type="button" disabled>選択した単語を削除</button>
+              <button id="cancelBulkDeleteButton" class="btn btn-soft" type="button">閉じる</button>
+            </div>
+          </div>
+          <input id="wordSearch" class="search-filter" type="search" placeholder="英単語・日本語・タグ・メモを検索" aria-label="英単語・日本語・タグ・メモを検索">
           <div id="wordTable" class="table-wrap"></div>
           <div id="wordPagination" class="pagination"></div>
         </div>
         <div class="card">
-          <h3 id="bulkHeading">単語を一括登録</h3>
+          <h3 id="bulkHeading">テキストに単語を一括登録</h3>
           <p id="bulkFormatHint" class="hint">1行に1単語。形式：英単語 / 意味 / 例文 / 例文和訳 / タグ / メモ（タグ・メモは省略可）</p>
-          <textarea id="bulkInput" placeholder="例えば&#10;bright / 明るい / The room is bright. / その部屋は明るい。 / 定期テスト / p150"></textarea>
+          <textarea id="bulkInput" placeholder="例えば&#10;bright / 明るい / The room is bright. / その部屋は明るい。 / 101 / p150"></textarea>
           <label class="check-row"><input id="bulkMarkReview" type="checkbox">登録する単語を「要復習」にする</label>
-          <div class="toolbar"><button id="bulkAddButton" class="btn btn-primary">単語を登録する</button></div>
+          <div class="toolbar"><button id="bulkAddButton" class="btn btn-primary">テキストに単語を登録する</button></div>
           <p id="bulkNotice" class="notice" role="status"></p>
         </div>
         <div class="card">
           <h3>データ管理</h3>
-          <p id="dataImportHint" class="hint">JSONで全学習データを保存・復元できます。CSVは「英単語,意味,メモ,タグ」（例：decide,決める,p150,動詞）または「英単語,意味,メモ,タグ,例文,例文和訳」の順で追加登録できます。</p>
+          <p id="dataImportHint" class="hint">JSONで全学習データを保存・復元できます。CSVは「英単語,意味,メモ,タグ」（例：decide,決める,p150,1）または「英単語,意味,メモ,タグ,例文,例文和訳」の順で、現在選択中のタブ（テキスト／辞書）に追加登録できます。</p>
           <div class="toolbar">
             <button id="backupButton" class="btn btn-primary">データをファイルに保存（バックアップ）</button>
             <button id="csvExportButton" class="btn">単語をCSVで保存</button>
@@ -353,8 +403,22 @@
               <select id="timeLimit"></select>
             </label>
           </div>
-          <label id="testTagLabel" style="margin-bottom:8px">出題する単語のタグ</label>
-          <select id="testTagFilter"><option value="">すべての単語</option></select>
+          <div style="margin:15px 0">
+            <label style="margin-bottom:8px">はんい</label>
+            <div class="direction-switch" role="group" aria-label="出題はんい">
+              <button type="button" class="direction-option selected" data-test-scope="text-range" aria-pressed="true">📖 テキスト（番号指定）</button>
+              <button type="button" class="direction-option" data-test-scope="dictionary-all" aria-pressed="false">📕 辞書の全ての単語</button>
+            </div>
+            <div id="textRangeBox" class="range-box">
+              <div style="font-weight:700; font-size:14px">テキストのタグ番号を指定（空欄ならテキスト全体）</div>
+              <div class="range-inputs">
+                <input id="rangeStartInput" type="number" min="1" placeholder="開始 (例: 50)" aria-label="開始番号">
+                <span>〜</span>
+                <input id="rangeEndInput" type="number" min="1" placeholder="終了 (例: 100)" aria-label="終了番号">
+                <button id="clearRangeButton" type="button" class="btn btn-soft" style="padding:9px 12px">クリア</button>
+              </div>
+            </div>
+          </div>
           <div style="margin:15px 0">
             <label style="margin-bottom:8px">出題方向</label>
             <div class="direction-switch" role="group" aria-label="出題方向">
@@ -467,6 +531,8 @@
       var data;
       var storageData;
       var currentMode = "word";
+      var currentWordSource = "text";
+      var testScope = "text-range";
       var currentView = "homeView";
       var quiz = null;
       var timerHandle = null;
@@ -477,6 +543,8 @@
       var wordPage = 0;
       var mistakePage = 0;
       var searchTimer = null;
+      var bulkDeleteMode = false;
+      var selectedWordIds = Object.create(null);
 
       function makeId() {
         return "w-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
@@ -495,6 +563,7 @@
           meaning: meaning,
           sentence: sentence,
           translation: translation,
+          source: item.source === "dictionary" ? "dictionary" : "text",
           tag: String(item.tag || (Array.isArray(item.tags) ? item.tags.join(", ") : "")).trim(),
           memo: String(item.memo || item.note || "").trim(),
           manualReview: item.manualReview === true || item.reviewMarked === true,
@@ -646,6 +715,17 @@
         });
       }
 
+      function setTestScope(scope) {
+        testScope = scope === "dictionary-all" ? "dictionary-all" : "text-range";
+        document.querySelectorAll("[data-test-scope]").forEach(function (button) {
+          var selected = button.dataset.testScope === testScope;
+          button.classList.toggle("selected", selected);
+          button.setAttribute("aria-pressed", selected ? "true" : "false");
+        });
+        document.getElementById("textRangeBox").classList.toggle("hidden", testScope !== "text-range");
+        updateTestSetup();
+      }
+
       function currentUnit() {
         return currentMode === "phrase" ? "熟語" : "単語";
       }
@@ -656,6 +736,10 @@
 
       function currentCountUnit() {
         return currentMode === "phrase" ? "熟語" : "語";
+      }
+
+      function currentSourceLabel() {
+        return currentWordSource === "dictionary" ? "辞書" : "テキスト";
       }
 
       function updateModeCards() {
@@ -671,9 +755,23 @@
         });
       }
 
+      function updateSourceButtons() {
+        var textCount = data.words.filter(function (word) { return word.source !== "dictionary"; }).length;
+        var dictCount = data.words.filter(function (word) { return word.source === "dictionary"; }).length;
+        var unit = currentCountUnit();
+        document.getElementById("textSourceCount").textContent = textCount + unit + " 登録中";
+        document.getElementById("dictSourceCount").textContent = dictCount + unit + " 登録中";
+        document.querySelectorAll("[data-word-source]").forEach(function (button) {
+          var selected = button.dataset.wordSource === currentWordSource;
+          button.classList.toggle("selected", selected);
+          button.setAttribute("aria-pressed", selected ? "true" : "false");
+        });
+      }
+
       function updateModeLabels() {
         var unit = currentUnit();
         var englishLabel = currentEnglishLabel();
+        var srcLabel = currentSourceLabel();
         document.getElementById("mistakeHeading").textContent = "間違えた" + unit + "早見表";
         document.getElementById("mistakeHint").textContent = "△・×をつけた" + unit + "と、手動で「要復習」にした" + unit + "を確認できます。";
         document.getElementById("heroIntro").textContent = currentMode === "phrase"
@@ -681,34 +779,44 @@
           : "英単語を覚えて、英文を読んで、自分のペースで学習しよう。";
         document.getElementById("wordMenuDescription").textContent = unit + "一覧・登録・保存";
         document.getElementById("bigMenuDescription").textContent = "全" + unit + "と成績の推移";
-        document.getElementById("wordListHeading").textContent = englishLabel + "早見表";
-        document.getElementById("wordSearch").placeholder = englishLabel + "・日本語・メモを検索";
-        document.getElementById("wordSearch").setAttribute("aria-label", englishLabel + "・日本語・メモを検索");
-        document.getElementById("bulkHeading").textContent = englishLabel + "を一括登録";
+        document.getElementById("wordListHeading").textContent = englishLabel + "早見表（" + srcLabel + "）";
+        document.getElementById("wordSearch").placeholder = englishLabel + "・日本語・タグ・メモを検索";
+        document.getElementById("wordSearch").setAttribute("aria-label", englishLabel + "・日本語・タグ・メモを検索");
+        document.getElementById("bulkHeading").textContent = "【" + srcLabel + "】に" + englishLabel + "を一括登録";
         document.getElementById("bulkFormatHint").textContent = currentMode === "phrase"
-          ? "1行に1熟語。短縮形式：英熟語 / 意味 / メモ。詳細形式：英熟語 / 意味 / 例文 / 例文和訳 / タグ / メモ。"
-          : "1行に1単語。形式：英単語 / 意味 / 例文 / 例文和訳 / タグ / メモ（タグ・メモは省略可）";
+          ? "1行に1熟語。短縮形式：英熟語 / 意味 / メモ。詳細形式：英熟語 / 意味 / 例文 / 例文和訳 / タグ / メモ。（保存先：" + srcLabel + "）"
+          : "1行に1単語。形式：英単語 / 意味 / 例文 / 例文和訳 / タグ / メモ（タグ・メモは省略可／保存先：" + srcLabel + "）";
         document.getElementById("bulkInput").placeholder = currentMode === "phrase"
           ? "例えば\nlook forward to ～ / ～を楽しみに待つ / p210"
-          : "例えば\nbright / 明るい / The room is bright. / その部屋は明るい。 / 定期テスト / p150";
-        document.getElementById("bulkAddButton").textContent = unit + "を登録する";
+          : "例えば\nbright / 明るい / The room is bright. / その部屋は明るい。 / 101 / p150";
+        document.getElementById("bulkAddButton").textContent = srcLabel + "に" + unit + "を登録する";
         document.getElementById("questionCountLabel").firstChild.textContent = "出題" + unit + "数";
         document.getElementById("testModeHint").textContent = unit + "の意味を思い出して、○・△・×で自分の理解度を記録しよう。";
-        document.getElementById("testTagLabel").textContent = "出題する" + unit + "のタグ";
         document.getElementById("spellingInput").setAttribute("aria-label", englishLabel + "を入力");
         document.getElementById("bigIntro").textContent = "登録されている全" + unit + "に挑戦して、成績の変化を見てみよう。";
         document.getElementById("startBigTestButton").textContent = "全" + unit + "テストを始める";
         document.getElementById("csvExportButton").textContent = unit + "をCSVで保存";
         document.getElementById("dataImportHint").textContent = "JSONで英単語・英熟語両方のデータを保存・復元できます。CSVは「" +
-          englishLabel + ",意味,メモ,タグ」（例：" + (currentMode === "phrase" ? "look forward to ～,～を楽しみに待つ,p210,熟語" : "decide,決める,p150,動詞") +
-          "）または「" + englishLabel + ",意味,メモ,タグ,例文,例文和訳」の順で追加登録できます。";
+          englishLabel + ",意味,メモ,タグ」または「" + englishLabel + ",意味,メモ,タグ,例文,例文和訳」の順で、現在のタブ（" + srcLabel + "）に追加登録できます。";
         document.getElementById("prioritizeReviewLabel").lastChild.textContent = " 復習対象の" + unit + "を優先して出題する";
         document.getElementById("deleteSamplesButton").textContent = "初期サンプル" + unit + "のみ削除";
         document.getElementById("deleteSamplesButton").disabled = currentMode === "phrase";
         document.title = "ことばラボ｜英" + unit + "・英文の学習";
         var countSelect = document.getElementById("questionCount");
         var selectedCount = Number(countSelect.value) || 10;
-        fillSelect(countSelect, [10,20,30,40,50,60,70,80,90,100], unit, selectedCount);
+        fillSelect(countSelect, [10,20,30,40,50,60,70,80,90,100,120,150,200], unit, selectedCount);
+      }
+
+      function switchWordSource(source) {
+        if (source !== "text" && source !== "dictionary") return;
+        if (source === currentWordSource) return;
+        currentWordSource = source;
+        wordPage = 0;
+        editWordId = null;
+        selectedWordIds = Object.create(null);
+        updateSourceButtons();
+        updateModeLabels();
+        renderWordList();
       }
 
       function switchMode(mode) {
@@ -721,10 +829,11 @@
         wordPage = 0;
         mistakePage = 0;
         editWordId = null;
+        bulkDeleteMode = false;
+        selectedWordIds = Object.create(null);
         document.getElementById("wordSearch").value = "";
-        document.getElementById("wordTagFilter").value = "";
-        document.getElementById("testTagFilter").value = "";
         document.getElementById("bulkMarkReview").checked = false;
+        updateSourceButtons();
         updateModeLabels();
         updateModeCards();
         renderMistakes();
@@ -746,7 +855,7 @@
         target.classList.add("active");
         currentView = id;
         if (id === "homeView") { updateModeCards(); renderMistakes(); renderStreak(); }
-        if (id === "wordsView") renderWordList();
+        if (id === "wordsView") { updateSourceButtons(); updateModeLabels(); renderWordList(); }
         if (id === "testSetupView") updateTestSetup();
         if (id === "bigView") renderBigView();
         if (id === "translateView") startTranslationSession();
@@ -798,7 +907,8 @@
           pageWords.map(function (word) {
             var memo = word.memo ? '<span class="memo-text">' + escapeHTML(word.memo) + "</span>" : "";
             var marked = word.manualReview ? '<span class="tag-pill">要復習</span>' : "";
-            return "<tr><td>" + escapeHTML(word.word) + marked + "</td><td>" + escapeHTML(word.meaning) + memo +
+            var srcPill = word.source === "dictionary" ? '<span class="source-pill">辞書</span>' : "";
+            return "<tr><td>" + escapeHTML(word.word) + srcPill + marked + "</td><td>" + escapeHTML(word.meaning) + memo +
               "</td><td>" + word.wrongCount + "回</td><td>" + paceText(word) + "</td></tr>";
           }).join("") + "</tbody></table>";
         renderPagination(document.getElementById("mistakePagination"), mistakePage, missed.length, "mistakes");
@@ -846,36 +956,51 @@
         }
         document.getElementById("streakBadge").textContent = "🔥 連続学習：" + streak + "日";
         var goal = document.getElementById("todayGoalBadge");
-        goal.textContent = todayCount >= 10 ? "今日の学習数：" + todayCount + " / 10語　🌸 花丸達成！" : "今日の学習数：" + todayCount + " / 10語";
+        goal.textContent = todayCount >= 10 ? "今日の学習数：" + todayCount + " / 10語 🌸 花丸達成！" : "今日の学習数：" + todayCount + " / 10語";
         goal.classList.toggle("goal-done", todayCount >= 10);
       }
 
-      function allTags() {
-        var tags = [], seen = Object.create(null);
-        data.words.forEach(function (word) {
-          if (word.tag && !seen[word.tag]) {
-            seen[word.tag] = true;
-            tags.push(word.tag);
-          }
-        });
-        return tags.sort(function (a, b) { return a.localeCompare(b, "ja"); });
+      function compareTagNumbers(a, b) {
+        var tagA = String(a.tag || "").trim();
+        var tagB = String(b.tag || "").trim();
+        var numA = /^\d+(\.\d+)?$/.test(tagA) ? Number(tagA) : NaN;
+        var numB = /^\d+(\.\d+)?$/.test(tagB) ? Number(tagB) : NaN;
+        if (!isNaN(numA) && !isNaN(numB)) {
+          if (numA !== numB) return numA - numB;
+        } else if (!isNaN(numA)) {
+          return -1;
+        } else if (!isNaN(numB)) {
+          return 1;
+        } else if (tagA !== tagB) {
+          if (!tagA) return 1;
+          if (!tagB) return -1;
+          return tagA.localeCompare(tagB, "ja");
+        }
+        return 0;
       }
 
-      function refreshTagSelect(select, allLabel) {
-        if (!select) return;
-        var selected = select.value;
-        var tags = allTags();
-        select.innerHTML = '<option value="">' + escapeHTML(allLabel) + "</option>" +
-          tags.map(function (tag) {
-            return '<option value="' + escapeHTML(tag) + '">' + escapeHTML(tag) + "</option>";
-          }).join("");
-        if (selected && tags.indexOf(selected) !== -1) select.value = selected;
+      function updateBulkDeleteUI() {
+        var bar = document.getElementById("bulkDeleteBar");
+        var toggleBtn = document.getElementById("toggleBulkDeleteButton");
+        bar.classList.toggle("hidden", !bulkDeleteMode);
+        toggleBtn.textContent = bulkDeleteMode ? "🗑️ 選択モード終了" : "🗑️ 一括削除";
+        var count = Object.keys(selectedWordIds).length;
+        document.getElementById("bulkSelectedCount").textContent = count + currentCountUnit() + " 選択中";
+        var confirmBtn = document.getElementById("confirmBulkDeleteButton");
+        confirmBtn.disabled = count === 0;
+        confirmBtn.textContent = "選択した" + count + currentCountUnit() + "を削除";
       }
 
       function renderWordRow(word) {
+        var isSelected = !!selectedWordIds[word.id];
+        var checkCell = bulkDeleteMode
+          ? '<td><input class="bulk-check" type="checkbox" data-select-word="' + escapeHTML(word.id) + '"' + (isSelected ? " checked" : "") + ' aria-label="' + escapeHTML(word.word) + 'を選択"></td>'
+          : "";
         var tag = word.tag ? '<span class="tag-pill">' + escapeHTML(word.tag) + "</span>" : '<span class="muted">—</span>';
         var memo = word.memo ? '<span class="memo-text">メモ：' + escapeHTML(word.memo) + "</span>" : "";
-        return "<tr><td class=\"word-cell\">" + escapeHTML(word.word) + speakButton(word.word) +
+        return '<tr class="' + (isSelected && bulkDeleteMode ? "selected-row" : "") + '" data-word-row="' + escapeHTML(word.id) + '">' +
+          checkCell +
+          '<td class="word-cell">' + escapeHTML(word.word) + speakButton(word.word) +
           "</td><td>" + escapeHTML(word.meaning) + memo + "</td><td>" + escapeHTML(word.sentence) + speakButton(word.sentence) +
           "</td><td>" + escapeHTML(word.translation) + "</td><td>" + tag +
           '</td><td><label class="review-toggle"><input type="checkbox" data-review-word="' + escapeHTML(word.id) + '"' +
@@ -885,42 +1010,58 @@
       }
 
       function renderEditRow(word) {
-        return '<tr class="edit-row"><td colspan="7"><div class="edit-fields">' +
+        var colSpan = bulkDeleteMode ? 8 : 7;
+        return '<tr class="edit-row"><td colspan="' + colSpan + '"><div class="edit-fields">' +
           '<input data-edit-field="word" aria-label="英単語" value="' + escapeHTML(word.word) + '">' +
           '<input data-edit-field="meaning" aria-label="意味" value="' + escapeHTML(word.meaning) + '">' +
           '<input data-edit-field="sentence" aria-label="例文" value="' + escapeHTML(word.sentence) + '">' +
           '<input data-edit-field="translation" aria-label="例文の和訳" value="' + escapeHTML(word.translation) + '">' +
           '<input data-edit-field="tag" aria-label="タグ（任意）" placeholder="タグ（任意）" value="' + escapeHTML(word.tag || "") + '">' +
           '<input data-edit-field="memo" aria-label="メモ・ページ番号（任意）" placeholder="メモ・ページ番号（任意）" value="' + escapeHTML(word.memo || "") + '">' +
-          '<label class="check-row"><input data-edit-field="manualReview" type="checkbox"' + (word.manualReview ? " checked" : "") + '> 要復習</label>' +
+          '<select data-edit-field="source" aria-label="保存先">' +
+            '<option value="text"' + (word.source !== "dictionary" ? " selected" : "") + '>📖 テキスト</option>' +
+            '<option value="dictionary"' + (word.source === "dictionary" ? " selected" : "") + '>📕 辞書</option>' +
+          '</select>' +
+          '<label class="check-row" style="margin:0"><input data-edit-field="manualReview" type="checkbox"' + (word.manualReview ? " checked" : "") + '> 要復習</label>' +
           '</div><div class="toolbar"><button type="button" class="btn btn-primary" data-save-edit="' + escapeHTML(word.id) + '">変更を保存</button>' +
           '<button type="button" class="btn btn-soft" data-cancel-edit>キャンセル</button></div></td></tr>';
       }
 
+      function getFilteredSortedSourceWords() {
+        var query = document.getElementById("wordSearch").value.trim().toLocaleLowerCase();
+        var filtered = data.words.filter(function (word) {
+          var matchesSource = currentWordSource === "dictionary" ? word.source === "dictionary" : word.source !== "dictionary";
+          if (!matchesSource) return false;
+          if (!query) return true;
+          return (word.word + " " + word.meaning + " " + word.tag + " " + word.memo).toLocaleLowerCase().indexOf(query) !== -1;
+        });
+        return filtered.slice().sort(compareTagNumbers);
+      }
+
       function renderWordList() {
-        document.getElementById("wordCount").textContent = data.words.length + currentCountUnit() + " 登録中";
-        refreshTagSelect(document.getElementById("wordTagFilter"), "すべてのタグ");
+        updateSourceButtons();
+        updateBulkDeleteUI();
+        var filtered = getFilteredSortedSourceWords();
+        document.getElementById("wordCount").textContent = filtered.length + currentCountUnit() + " 表示中（全体 " + data.words.length + currentCountUnit() + "）";
         var target = document.getElementById("wordTable");
-        if (!data.words.length) {
-          target.innerHTML = '<p class="empty">英' + currentUnit() + 'がまだ登録されていません。一括登録から追加できます。</p>';
+        var sourceWordsTotal = data.words.filter(function (word) {
+          return currentWordSource === "dictionary" ? word.source === "dictionary" : word.source !== "dictionary";
+        }).length;
+        if (!sourceWordsTotal) {
+          target.innerHTML = '<p class="empty">「' + currentSourceLabel() + '」にはまだ英' + currentUnit() + 'が登録されていません。下の一括登録から追加できます。</p>';
           renderPagination(document.getElementById("wordPagination"), wordPage, 0, "words");
           return;
         }
-        var filter = document.getElementById("wordTagFilter").value;
-        var query = document.getElementById("wordSearch").value.trim().toLocaleLowerCase();
-        var filtered = data.words.filter(function (word) {
-          return (!filter || word.tag === filter) && (!query ||
-            (word.word + " " + word.meaning + " " + word.memo).toLocaleLowerCase().indexOf(query) !== -1);
-        });
         if (!filtered.length) {
-          target.innerHTML = '<p class="empty">検索・タグ条件に一致する単語はありません。</p>';
+          target.innerHTML = '<p class="empty">検索条件に一致する' + currentUnit() + 'はありません。</p>';
           renderPagination(document.getElementById("wordPagination"), wordPage, 0, "words");
           return;
         }
         var pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
         wordPage = Math.min(wordPage, pageCount - 1);
         var pageWords = filtered.slice(wordPage * PAGE_SIZE, (wordPage + 1) * PAGE_SIZE);
-        target.innerHTML = '<table class="word-list"><thead><tr><th>' + currentEnglishLabel() + '</th><th>意味・メモ</th><th>例文</th><th>例文の和訳</th><th>タグ</th><th>復習</th><th>操作</th></tr></thead><tbody>' +
+        var checkHeader = bulkDeleteMode ? '<th>選択</th>' : "";
+        target.innerHTML = '<table class="word-list"><thead><tr>' + checkHeader + '<th>' + currentEnglishLabel() + '</th><th>意味・メモ</th><th>例文</th><th>例文の和訳</th><th>タグ</th><th>復習</th><th>操作</th></tr></thead><tbody>' +
           pageWords.map(function (word) {
             return renderWordRow(word) + (editWordId === word.id ? renderEditRow(word) : "");
           }).join("") + "</tbody></table>";
@@ -933,17 +1074,35 @@
         }).join("");
       }
 
-      fillSelect(document.getElementById("questionCount"), [10,20,30,40,50,60,70,80,90,100], "語", 10);
+      fillSelect(document.getElementById("questionCount"), [10,20,30,40,50,60,70,80,90,100,120,150,200], "語", 10);
       fillSelect(document.getElementById("timeLimit"), [10,20,30,40,50,60], "秒", 30);
       fillSelect(document.getElementById("bigTimeLimit"), [10,20,30,40,50,60], "秒", 30);
 
+      function getTestScopedWords() {
+        if (testScope === "dictionary-all") {
+          return data.words.filter(function (word) { return word.source === "dictionary"; });
+        }
+        var textWords = data.words.filter(function (word) { return word.source !== "dictionary"; });
+        var startRaw = document.getElementById("rangeStartInput").value.trim();
+        var endRaw = document.getElementById("rangeEndInput").value.trim();
+        if (!startRaw && !endRaw) return textWords;
+        var startNum = startRaw !== "" ? Number(startRaw) : -Infinity;
+        var endNum = endRaw !== "" ? Number(endRaw) : Infinity;
+        return textWords.filter(function (word) {
+          var tagStr = String(word.tag || "").trim();
+          if (!/^\d+(\.\d+)?$/.test(tagStr)) return false;
+          var num = Number(tagStr);
+          return num >= startNum && num <= endNum;
+        });
+      }
+
       function updateTestSetup() {
-        refreshTagSelect(document.getElementById("testTagFilter"), "すべての単語");
-        var tagFilter = document.getElementById("testTagFilter").value;
-        var n = data.words.filter(function (word) { return !tagFilter || word.tag === tagFilter; }).length;
-        document.getElementById("testSetupHint").textContent = n < 10
-          ? "登録" + currentUnit() + "は" + n + currentCountUnit() + "です。今回は全" + currentUnit() + "を出題します。"
-          : "登録" + currentUnit() + "数：" + n + currentCountUnit() + "。復習予定日になった" + currentUnit() + "を優先して出題します。";
+        var available = getTestScopedWords();
+        var n = available.length;
+        var scopeText = testScope === "dictionary-all" ? "辞書の全" + currentUnit() : "指定したはんいのテキスト";
+        document.getElementById("testSetupHint").textContent = n === 0
+          ? scopeText + "に対象の" + currentUnit() + "がありません。はんいや番号を確認してください。"
+          : scopeText + "の対象" + currentUnit() + "数：" + n + currentCountUnit() + "（ランダムに出題されます）。";
         document.getElementById("startTestButton").disabled = n === 0;
       }
 
@@ -969,8 +1128,7 @@
       function startRegularTest() {
         var count = Number(document.getElementById("questionCount").value);
         var limit = Number(document.getElementById("timeLimit").value);
-        var tagFilter = document.getElementById("testTagFilter").value;
-        var availableWords = data.words.filter(function (word) { return !tagFilter || word.tag === tagFilter; });
+        var availableWords = getTestScopedWords();
         var total = Math.min(count, availableWords.length);
         var selected;
         if (document.getElementById("prioritizeReview").checked) {
@@ -982,6 +1140,7 @@
             var selectedIds = selected.map(function (word) { return word.id; });
             selected = selected.concat(shuffle(availableWords.filter(function (word) { return selectedIds.indexOf(word.id) === -1; })).slice(0, total - selected.length));
           }
+          selected = shuffle(selected);
         } else {
           selected = shuffle(availableWords).slice(0, total);
         }
@@ -1232,18 +1391,19 @@
                 memo: column(["メモ", "メモ・ページ", "memo", "note", "page"]),
                 tag: column(["タグ", "tag"]),
                 sentence: column(["例文", "sentence", "example"]),
-                translation: column(["例文和訳", "例文の和訳", "translation", "sentence translation"])
+                translation: column(["例文和訳", "例文の和訳", "translation", "sentence translation"]),
+                source: currentWordSource
               };
             } else if (fields.length === 2) {
-              item = { word: fields[0], meaning: fields[1] };
+              item = { word: fields[0], meaning: fields[1], source: currentWordSource };
             } else if (fields.length === 3) {
-              item = { word: fields[0], meaning: fields[1], tag: fields[2] };
+              item = { word: fields[0], meaning: fields[1], tag: fields[2], source: currentWordSource };
             } else if (fields.length === 4) {
-              item = { word: fields[0], meaning: fields[1], memo: fields[2], tag: fields[3] };
+              item = { word: fields[0], meaning: fields[1], memo: fields[2], tag: fields[3], source: currentWordSource };
             } else if (fields.length === 5) {
-              item = { word: fields[0], meaning: fields[1], tag: fields[2], sentence: fields[3], translation: fields[4] };
+              item = { word: fields[0], meaning: fields[1], tag: fields[2], sentence: fields[3], translation: fields[4], source: currentWordSource };
             } else if (fields.length === 6) {
-              item = { word: fields[0], meaning: fields[1], memo: fields[2], tag: fields[3], sentence: fields[4], translation: fields[5] };
+              item = { word: fields[0], meaning: fields[1], memo: fields[2], tag: fields[3], sentence: fields[4], translation: fields[5], source: currentWordSource };
             } else {
               errors.push((index + 1) + "行目");
               return;
@@ -1285,9 +1445,8 @@
       document.querySelectorAll("[data-deck-mode]").forEach(function (button) {
         button.addEventListener("click", function () { switchMode(button.dataset.deckMode); });
       });
-      document.getElementById("wordTagFilter").addEventListener("change", function () {
-        wordPage = 0;
-        renderWordList();
+      document.querySelectorAll("[data-word-source]").forEach(function (button) {
+        button.addEventListener("click", function () { switchWordSource(button.dataset.wordSource); });
       });
       document.getElementById("wordSearch").addEventListener("input", function () {
         if (searchTimer) clearTimeout(searchTimer);
@@ -1296,9 +1455,52 @@
           renderWordList();
         }, 120);
       });
-      document.getElementById("testTagFilter").addEventListener("change", updateTestSetup);
+      document.querySelectorAll("[data-test-scope]").forEach(function (button) {
+        button.addEventListener("click", function () { setTestScope(button.dataset.testScope); });
+      });
+      document.getElementById("rangeStartInput").addEventListener("input", updateTestSetup);
+      document.getElementById("rangeEndInput").addEventListener("input", updateTestSetup);
+      document.getElementById("clearRangeButton").addEventListener("click", function () {
+        document.getElementById("rangeStartInput").value = "";
+        document.getElementById("rangeEndInput").value = "";
+        updateTestSetup();
+      });
       document.querySelectorAll("[data-direction]").forEach(function (button) {
         button.addEventListener("click", function () { setQuizDirection(button.dataset.direction); });
+      });
+      document.getElementById("toggleBulkDeleteButton").addEventListener("click", function () {
+        bulkDeleteMode = !bulkDeleteMode;
+        if (!bulkDeleteMode) selectedWordIds = Object.create(null);
+        renderWordList();
+      });
+      document.getElementById("cancelBulkDeleteButton").addEventListener("click", function () {
+        bulkDeleteMode = false;
+        selectedWordIds = Object.create(null);
+        renderWordList();
+      });
+      document.getElementById("selectPageWordsButton").addEventListener("click", function () {
+        var filtered = getFilteredSortedSourceWords();
+        var pageWords = filtered.slice(wordPage * PAGE_SIZE, (wordPage + 1) * PAGE_SIZE);
+        pageWords.forEach(function (word) { selectedWordIds[word.id] = true; });
+        renderWordList();
+      });
+      document.getElementById("clearSelectedWordsButton").addEventListener("click", function () {
+        selectedWordIds = Object.create(null);
+        renderWordList();
+      });
+      document.getElementById("confirmBulkDeleteButton").addEventListener("click", function () {
+        var ids = Object.keys(selectedWordIds);
+        if (!ids.length) return;
+        if (!window.confirm("選択した " + ids.length + currentCountUnit() + " をまとめて削除しますか？この操作は取り消せません。")) return;
+        data.words = data.words.filter(function (word) { return !selectedWordIds[word.id]; });
+        if (editWordId && selectedWordIds[editWordId]) editWordId = null;
+        selectedWordIds = Object.create(null);
+        bulkDeleteMode = false;
+        saveData();
+        renderWordList();
+        renderMistakes();
+        updateTestSetup();
+        updateModeCards();
       });
       document.addEventListener("click", function (event) {
         var speakTarget = event.target.closest("[data-speak]");
@@ -1325,11 +1527,13 @@
           var deleteWord = data.words.find(function (word) { return word.id === deleteButton.dataset.deleteWord; });
           if (deleteWord && window.confirm("「" + deleteWord.word + "」を削除しますか？この操作は取り消せません。")) {
             data.words = data.words.filter(function (word) { return word.id !== deleteWord.id; });
+            delete selectedWordIds[deleteWord.id];
             if (editWordId === deleteWord.id) editWordId = null;
             saveData();
             renderWordList();
             renderMistakes();
             updateTestSetup();
+            updateModeCards();
           }
         }
         var saveButton = event.target.closest("[data-save-edit]");
@@ -1351,6 +1555,7 @@
           original.translation = edited.translation;
           original.tag = edited.tag || "";
           original.memo = edited.memo || "";
+          original.source = edited.source === "dictionary" ? "dictionary" : "text";
           original.manualReview = edited.manualReview === true;
           editWordId = null;
           saveData();
@@ -1359,6 +1564,16 @@
         }
       });
       document.addEventListener("change", function (event) {
+        var selectBox = event.target.closest("[data-select-word]");
+        if (selectBox) {
+          var id = selectBox.dataset.selectWord;
+          if (selectBox.checked) selectedWordIds[id] = true;
+          else delete selectedWordIds[id];
+          var tr = selectBox.closest("tr");
+          if (tr) tr.classList.toggle("selected-row", selectBox.checked);
+          updateBulkDeleteUI();
+          return;
+        }
         var reviewToggle = event.target.closest("[data-review-word]");
         if (!reviewToggle) return;
         var word = data.words.find(function (item) { return item.id === reviewToggle.dataset.reviewWord; });
@@ -1426,6 +1641,7 @@
             translation: shortPhrase ? fields[1] : fields[3],
             tag: shortPhrase ? "" : (fields[4] || ""),
             memo: shortPhrase ? (fields[2] || "") : (fields[5] || ""),
+            source: currentWordSource,
             manualReview: document.getElementById("bulkMarkReview").checked
           });
           var key = item.word.toLocaleLowerCase();
@@ -1441,8 +1657,9 @@
           saveData();
           textarea.value = "";
           renderWordList();
+          updateModeCards();
         }
-        var notice = added.length + currentCountUnit() + "を登録しました。";
+        var notice = currentSourceLabel() + "に" + added.length + currentCountUnit() + "を登録しました。";
         if (errors.length) notice += " 登録できなかった行：" + errors.join("、") + "。";
         document.getElementById("bulkNotice").textContent = notice;
       });
@@ -1473,6 +1690,7 @@
         renderWordList();
         renderMistakes();
         updateTestSetup();
+        updateModeCards();
         document.getElementById("backupNotice").textContent = "初期サンプル" + unit + "を" + sampleCount + currentCountUnit() + "削除しました。";
       });
       document.getElementById("csvExportButton").addEventListener("click", function () {
@@ -1509,6 +1727,7 @@
             currentMode = restored.activeMode;
             data = storageData.decks[currentMode];
             if (!saveData()) return;
+            updateSourceButtons();
             updateModeLabels();
             updateModeCards();
             wordPage = 0;
@@ -1541,8 +1760,9 @@
           var parsed = importWordRows(String(reader.result || "").replace(/^\uFEFF/, ""));
           var result = appendImportedWords(parsed.rows);
           renderWordList();
+          updateModeCards();
           var errors = parsed.errors.concat(result.errors);
-          document.getElementById("backupNotice").textContent = result.added + currentCountUnit() + "を追加しました。" +
+          document.getElementById("backupNotice").textContent = currentSourceLabel() + "に" + result.added + currentCountUnit() + "を追加しました。" +
             (errors.length ? " 確認が必要な行：" + errors.join("、") + "。" : "");
           input.value = "";
         };
@@ -1558,6 +1778,7 @@
       if (!storageData.decks.phrase) storageData.decks.phrase = emptyDeck();
       if (!storageData.decks.word) storageData.decks.word = seedDeck();
       data = storageData.decks[currentMode];
+      updateSourceButtons();
       updateModeLabels();
       updateModeCards();
       renderMistakes();
