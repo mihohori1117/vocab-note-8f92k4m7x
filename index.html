@@ -15,6 +15,9 @@
       --line: #e6e9f3;
       --paper: #fff;
       --bg: #f6f7ff;
+      --bg-accent1: rgba(255, 224, 236, .58);
+      --bg-accent2: rgba(218, 234, 255, .7);
+      --hero-end: #f2efff;
       --purple: #7967e8;
       --purple-dark: #5b49cb;
       --mint: #dff7ed;
@@ -23,20 +26,64 @@
       --blue: #e3f0ff;
       --shadow: 0 12px 32px rgba(48, 57, 91, .08);
     }
+    body[data-theme="theme_wu"] {
+      --ink: #3b181c; --muted: #825358; --line: #f2d5d8; --paper: #fffafa; --bg: #fff3f3;
+      --bg-accent1: rgba(255, 195, 195, .6); --bg-accent2: rgba(255, 228, 181, .65);
+      --hero-end: #ffe5e5; --purple: #c93b44; --purple-dark: #9e222a;
+    }
+    body[data-theme="theme_wei"] {
+      --ink: #182942; --muted: #556b8a; --line: #d6e2f2; --paper: #fafcff; --bg: #f0f5fc;
+      --bg-accent1: rgba(186, 214, 255, .65); --bg-accent2: rgba(214, 230, 255, .75);
+      --hero-end: #e1ecfc; --purple: #2f62b5; --purple-dark: #1d4487;
+    }
+    body[data-theme="theme_shu"] {
+      --ink: #193829; --muted: #527564; --line: #d3ebdf; --paper: #f9fffc; --bg: #effaf4;
+      --bg-accent1: rgba(188, 240, 214, .65); --bg-accent2: rgba(224, 247, 212, .7);
+      --hero-end: #def5e9; --purple: #238c5c; --purple-dark: #166943;
+    }
+    body[data-theme="theme_ryofu"] {
+      color-scheme: dark;
+      --ink: #f0ecfa; --muted: #a69ec2; --line: #342d47; --paper: #201b2d; --bg: #14111d;
+      --bg-accent1: rgba(138, 63, 214, .28); --bg-accent2: rgba(214, 51, 108, .22);
+      --hero-end: #2a213d; --purple: #9d7af5; --purple-dark: #bca3ff;
+      --mint: #1d3b32; --pink: #3d212e; --yellow: #3d331d; --blue: #1f2e47;
+      --shadow: 0 12px 32px rgba(0, 0, 0, .35);
+    }
+    body[data-theme="theme_emperor"] {
+      --ink: #3d2e10; --muted: #7d6a42; --line: #efe2c2; --paper: #fffdf7; --bg: #fcf8ec;
+      --bg-accent1: rgba(255, 226, 148, .65); --bg-accent2: rgba(255, 240, 196, .75);
+      --hero-end: #faefd2; --purple: #b8861b; --purple-dark: #8c620a;
+    }
+    body[data-theme="theme_sakura"] {
+      --ink: #421d2c; --muted: #8a566b; --line: #f5d3e0; --paper: #fffafc; --bg: #fff2f7;
+      --bg-accent1: rgba(255, 194, 219, .7); --bg-accent2: rgba(255, 224, 236, .75);
+      --hero-end: #ffe3ee; --purple: #d64b7e; --purple-dark: #a62b58;
+    }
+    body[data-theme="theme_flame"] {
+      --ink: #162a3a; --muted: #4b6982; --line: #cde2f2; --paper: #f7fcff; --bg: #ebf6fc;
+      --bg-accent1: rgba(163, 222, 255, .65); --bg-accent2: rgba(255, 210, 179, .6);
+      --hero-end: #d9f0fc; --purple: #1b7eb8; --purple-dark: #105885;
+    }
+    body[data-theme="theme_thunder"] {
+      --ink: #2b1a42; --muted: #695487; --line: #e2d5f5; --paper: #fcfaff; --bg: #f5f0fc;
+      --bg-accent1: rgba(212, 184, 255, .65); --bg-accent2: rgba(242, 214, 255, .75);
+      --hero-end: #ebe0fa; --purple: #7842c9; --purple-dark: #542699;
+    }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       background:
-        radial-gradient(circle at 8% 2%, rgba(255, 224, 236, .58), transparent 25rem),
-        radial-gradient(circle at 96% 8%, rgba(218, 234, 255, .7), transparent 27rem),
+        radial-gradient(circle at 8% 2%, var(--bg-accent1), transparent 25rem),
+        radial-gradient(circle at 96% 8%, var(--bg-accent2), transparent 27rem),
         var(--bg);
       color: var(--ink);
       font-family: "Yu Gothic UI", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
       line-height: 1.65;
+      transition: background .25s, color .25s;
     }
     body:not(.authenticated) .app { visibility: hidden; }
     .lock-screen {
-      position: fixed; inset: 0; z-index: 10; display: grid; place-items: center;
+      position: fixed; inset: 0; z-index: 30; display: grid; place-items: center;
       padding: 20px; background:
         radial-gradient(circle at 12% 12%, rgba(255, 224, 236, .8), transparent 22rem),
         radial-gradient(circle at 88% 18%, rgba(218, 234, 255, .9), transparent 24rem),
@@ -46,45 +93,83 @@
     .lock-card {
       width: min(100%, 410px); padding: clamp(24px, 6vw, 38px); border: 1px solid rgba(226, 230, 243, .9);
       border-radius: 26px; background: rgba(255, 255, 255, .94); box-shadow: 0 18px 50px rgba(48, 57, 91, .12);
-      text-align: center;
+      text-align: center; color: #25304a;
     }
     .lock-icon {
       display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 15px; border-radius: 22px;
       background: linear-gradient(135deg, #e8e2ff, #ffe6ee); font-size: 30px;
     }
     .lock-card h1 { margin: 0; font-size: 25px; }
-    .lock-card p { margin: 8px 0 20px; color: var(--muted); }
+    .lock-card p { margin: 8px 0 20px; color: #6f7890; }
     .lock-card input {
       display: block; width: 100%; margin: 0 0 12px; padding: 13px 14px; border: 1px solid #dfe3ef;
-      border-radius: 12px; background: #fff; color: var(--ink); text-align: center; letter-spacing: .12em;
+      border-radius: 12px; background: #fff; color: #25304a; text-align: center; letter-spacing: .12em;
     }
     .lock-card .btn { width: 100%; }
     .lock-error { min-height: 24px; margin-top: 10px !important; color: #b4425a !important; font-size: 13px; }
     button, input, select, textarea { font: inherit; }
     button { cursor: pointer; }
-    .app { width: min(1080px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 64px; }
-    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+    .app { width: min(1080px, calc(100% - 32px)); margin: 0 auto; padding: 24px 0 64px; }
+    .brand { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .brand-left { display: flex; align-items: center; gap: 12px; }
     .brand-mark {
       width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center;
-      background: linear-gradient(135deg, #9284f5, #6e5dde); color: white; font-size: 24px;
+      background: linear-gradient(135deg, var(--purple), var(--purple-dark)); color: white; font-size: 24px;
       box-shadow: 0 8px 18px rgba(121, 103, 232, .25);
     }
-    .brand h1 { margin: 0; font-size: clamp(22px, 4vw, 29px); letter-spacing: .02em; }
+    .brand h1 { margin: 0; font-size: clamp(22px, 4vw, 29px); letter-spacing: .02em; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .brand p { margin: 1px 0 0; color: var(--muted); font-size: 13px; }
+    .equipped-title {
+      display: inline-flex; align-items: center; padding: 3px 11px; border-radius: 999px;
+      background: linear-gradient(135deg, #fff2c9, #ffe0a3); color: #7a4f00; border: 1px solid #f0c975;
+      font-size: 12px; font-weight: 800; letter-spacing: .04em;
+    }
+    .gacha-hud {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .hud-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px;
+      background: var(--paper); border: 1px solid var(--line); font-size: 13px; font-weight: 800;
+      box-shadow: 0 4px 12px rgba(0,0,0,.04);
+    }
+    .top-nav {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; padding: 8px;
+      background: var(--paper); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow);
+    }
+    .nav-tab {
+      border: 0; border-radius: 12px; padding: 9px 14px; background: transparent; color: var(--muted);
+      font-weight: 750; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; transition: all .15s;
+    }
+    .nav-tab:hover { background: rgba(121, 103, 232, .08); color: var(--ink); }
+    .nav-tab.active { background: var(--purple); color: #fff; box-shadow: 0 4px 12px rgba(121, 103, 232, .25); }
+    body[data-theme="theme_ryofu"] .nav-tab.active { color: #14111d; }
+    .nav-badge {
+      padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 800;
+      background: #ffe6ee; color: #b4425a;
+    }
+    .nav-tab.active .nav-badge { background: rgba(255,255,255,.9); color: #9e222a; }
     .view { display: none; }
     .view.active { display: block; animation: appear .2s ease-out; }
     @keyframes appear { from { opacity: .5; transform: translateY(5px); } to { opacity: 1; transform: none; } }
     .card {
-      background: var(--paper); border: 1px solid rgba(226, 230, 243, .9); border-radius: 22px;
+      background: var(--paper); border: 1px solid var(--line); border-radius: 22px;
       padding: clamp(19px, 4vw, 30px); box-shadow: var(--shadow); margin: 0 0 22px;
     }
-    .hero { padding: clamp(24px, 5vw, 42px); background: linear-gradient(130deg, #fff 45%, #f2efff); }
+    .hero { padding: clamp(24px, 5vw, 38px); background: linear-gradient(130deg, var(--paper) 45%, var(--hero-end)); }
     .eyebrow { color: var(--purple-dark); font-size: 12px; font-weight: 800; letter-spacing: .12em; }
     h2 { margin: 4px 0 8px; font-size: clamp(22px, 4vw, 30px); line-height: 1.35; }
     h3 { margin: 0 0 14px; font-size: 19px; }
     p { margin: 7px 0; }
     .muted, .hint { color: var(--muted); }
     .hint { font-size: 13px; }
+    .plan-list { display: grid; gap: 10px; margin-top: 12px; }
+    .plan-item {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 13px 16px; border-radius: 15px; background: rgba(121, 103, 232, .06); border: 1px solid var(--line);
+    }
+    .plan-item.done { opacity: .7; background: rgba(22, 119, 84, .08); }
+    .plan-title { font-weight: 800; font-size: 15px; }
+    .plan-desc { font-size: 13px; color: var(--muted); }
     .mode-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 20px 0 24px; }
     .mode-button {
       min-height: 133px; padding: 20px 16px; border: 1px solid transparent; border-radius: 20px;
@@ -93,7 +178,7 @@
     .mode-button:hover { transform: translateY(-3px); box-shadow: 0 16px 30px rgba(48, 57, 91, .13); }
     .mode-button .icon { display: block; font-size: 28px; margin-bottom: 10px; }
     .mode-button strong { display: block; font-size: 18px; }
-    .mode-button small { color: #5f6880; }
+    .mode-button small { color: var(--muted); }
     .mode-words { background: var(--mint); }
     .mode-test { background: var(--yellow); }
     .mode-big { background: var(--pink); }
@@ -102,82 +187,90 @@
     .deck-mode-button { min-height: 100px; padding: 18px 22px; border: 2px solid transparent; border-radius: 20px; color: var(--ink); text-align: left; box-shadow: var(--shadow); transition: transform .15s, box-shadow .15s, border-color .15s; }
     .deck-mode-button:hover { transform: translateY(-2px); }
     .deck-mode-button.selected { border-color: var(--purple); box-shadow: 0 10px 24px rgba(121, 103, 232, .18); }
-    .deck-mode-word { background: #e3f0ff; }
-    .deck-mode-phrase { background: #e2f7ed; }
+    .deck-mode-word { background: var(--blue); }
+    .deck-mode-phrase { background: var(--mint); }
     .deck-mode-button strong { display: block; font-size: 19px; }
-    .deck-mode-button small { display: block; margin-top: 5px; color: #566078; }
+    .deck-mode-button small { display: block; margin-top: 5px; color: var(--muted); }
     .source-switch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0 16px; }
     .source-switch-btn {
-      padding: 13px 16px; border: 2px solid #e6e9f3; border-radius: 15px; background: #fafbff;
+      padding: 13px 16px; border: 2px solid var(--line); border-radius: 15px; background: var(--paper);
       color: var(--ink); text-align: left; font-weight: 750; transition: all .15s;
     }
-    .source-switch-btn:hover { background: #f2f0ff; }
     .source-switch-btn.selected {
-      border-color: var(--purple); background: #f3f0ff; color: var(--purple-dark);
+      border-color: var(--purple); background: var(--hero-end); color: var(--purple-dark);
       box-shadow: 0 6px 16px rgba(121, 103, 232, .14);
     }
     .source-switch-btn small { display: block; font-weight: 500; color: var(--muted); margin-top: 2px; }
     .section-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
     .section-heading h2, .section-heading h3 { margin: 0; }
-    .badge { display: inline-flex; align-items: center; border-radius: 999px; padding: 4px 11px; background: #f0edff; color: var(--purple-dark); font-size: 12px; font-weight: 700; }
+    .badge { display: inline-flex; align-items: center; border-radius: 999px; padding: 4px 11px; background: var(--hero-end); color: var(--purple-dark); font-size: 12px; font-weight: 700; }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; min-width: 520px; }
     th, td { padding: 12px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
     th { color: var(--muted); font-size: 12px; font-weight: 700; white-space: nowrap; }
     td { font-size: 14px; }
     tbody tr:last-child td { border-bottom: 0; }
-    tbody tr.selected-row { background: #fff5f7; }
+    tbody tr.selected-row { background: rgba(214, 69, 98, .08); }
     .empty { color: var(--muted); padding: 18px 0 4px; }
     .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     .bulk-delete-bar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 12px 15px; margin: 10px 0 14px; border-radius: 14px; background: #fff2f4; border: 1px solid #ffd6de;
+      padding: 12px 15px; margin: 10px 0 14px; border-radius: 14px; background: rgba(214, 69, 98, .08); border: 1px solid rgba(214, 69, 98, .3);
     }
     .bulk-check { width: 19px; height: 19px; accent-color: #b4425a; cursor: pointer; }
     .btn {
-      border: 0; border-radius: 12px; padding: 11px 17px; background: #eeeaff; color: var(--purple-dark);
+      border: 0; border-radius: 12px; padding: 10px 16px; background: var(--hero-end); color: var(--purple-dark);
       font-weight: 750; transition: filter .15s, transform .15s;
     }
     .btn:hover { filter: brightness(.97); transform: translateY(-1px); }
     .btn-primary { background: var(--purple); color: white; }
+    body[data-theme="theme_ryofu"] .btn-primary { color: #14111d; }
     .btn-primary:hover { background: var(--purple-dark); }
-    .btn-soft { background: #f1f3f9; color: #4e5870; }
+    .btn-soft { background: rgba(128, 136, 160, .14); color: var(--ink); }
     .btn-danger { background: #ffe7eb; color: #b4425a; }
     .btn-danger-solid { background: #d64562; color: #fff; }
+    .btn-redsheet { background: #ffe5e8; color: #c92a3e; border: 1px solid #ffb8c1; }
+    .btn-redsheet.active { background: #d92b42; color: #fff; border-color: #d92b42; }
     .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+    .red-mask {
+      display: inline-block; min-width: 90px; padding: 2px 8px; border-radius: 6px;
+      background: #e03148; color: transparent !important; user-select: none; cursor: pointer;
+      transition: background .15s, color .15s;
+    }
+    .red-mask * { color: transparent !important; }
+    .red-mask.revealed {
+      background: rgba(224, 49, 72, .12); color: inherit !important;
+    }
+    .red-mask.revealed * { color: inherit !important; }
     .back { margin: 0 0 16px; }
     .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; max-width: 650px; margin: 20px 0; }
     label { display: block; font-weight: 700; }
-    select, input[type="number"] {
+    select, input[type="number"], input[type="text"] {
       display: block; width: 100%; margin-top: 7px; padding: 11px 12px;
-      border: 1px solid #dfe3ef; border-radius: 11px; background: #fff; color: var(--ink);
+      border: 1px solid var(--line); border-radius: 11px; background: var(--paper); color: var(--ink);
     }
     .range-box {
-      padding: 16px; border-radius: 16px; background: #f8f8fe; border: 1px solid #e6e9f3; margin: 12px 0 18px;
+      padding: 16px; border-radius: 16px; background: rgba(121, 103, 232, .05); border: 1px solid var(--line); margin: 12px 0 18px;
     }
-    .range-inputs {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px;
-    }
-    .range-inputs input[type="number"] {
-      width: 125px; margin-top: 0; text-align: center;
-    }
+    .range-inputs { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+    .range-inputs input[type="number"] { width: 125px; margin-top: 0; text-align: center; }
     .check-row { display: flex; align-items: center; gap: 9px; margin: 12px 0 20px; font-weight: 650; }
     .check-row input { width: 18px; height: 18px; accent-color: var(--purple); }
     .question-card { text-align: center; }
     .question-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
     .timer {
       display: inline-grid; place-items: center; min-width: 62px; height: 48px; padding: 0 12px;
-      border-radius: 15px; background: #f0edff; color: var(--purple-dark); font-size: 22px; font-weight: 850;
+      border-radius: 15px; background: var(--hero-end); color: var(--purple-dark); font-size: 22px; font-weight: 850;
       font-variant-numeric: tabular-nums;
     }
     .timer.urgent { background: #ffe7eb; color: #b4425a; }
-    .progress-track { height: 8px; border-radius: 9px; margin: 18px 0 27px; background: #edf0f7; overflow: hidden; }
-    .progress-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #8b7af1, #b0a5ff); transition: width .25s; }
+    .progress-track { height: 8px; border-radius: 9px; margin: 18px 0 27px; background: var(--line); overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--purple), var(--purple-dark)); transition: width .25s; }
     .word { margin: 10px 0; font-size: clamp(34px, 7vw, 52px); font-weight: 850; letter-spacing: .015em; }
-    .example { max-width: 720px; margin: 0 auto; color: #545f79; font-size: 18px; }
+    .example { max-width: 720px; margin: 0 auto; color: var(--muted); font-size: 18px; }
     .answer {
       max-width: 720px; margin: 22px auto 0; padding: 16px 18px; border-radius: 15px;
-      background: #f5f2ff; text-align: left;
+      background: var(--hero-end); text-align: left;
     }
     .answer p { margin: 5px 0; }
     .grade-row { display: flex; justify-content: center; gap: 12px; margin-top: 24px; }
@@ -186,39 +279,104 @@
     .grade-almost { color: #946200; background: #fff2c9; }
     .grade-wrong { color: #b4425a; background: #ffe6ee; }
     .result-number { color: var(--purple-dark); font-size: clamp(34px, 8vw, 54px); font-weight: 850; margin: 14px 0 0; }
+    .hanamaru-box {
+      max-width: 620px; margin: 20px auto; padding: 22px 20px; border-radius: 22px;
+      background: linear-gradient(135deg, #fff5f7, #fff8e6); border: 2px solid #ff9eb0;
+      color: #4a1c24; box-shadow: 0 12px 30px rgba(214, 69, 98, .15); animation: popIn .4s ease-out;
+    }
+    @keyframes popIn { 0% { transform: scale(.85); opacity: 0; } 70% { transform: scale(1.03); } 100% { transform: scale(1); opacity: 1; } }
+    .hanamaru-stamp { font-size: 54px; line-height: 1.1; margin-bottom: 6px; }
+    .hanamaru-quote { font-size: 18px; font-weight: 850; margin: 10px 0 6px; line-height: 1.5; }
+    .hanamaru-speaker { font-size: 13px; font-weight: 700; color: #b4425a; }
+    .reward-banner {
+      max-width: 620px; margin: 14px auto; padding: 14px 18px; border-radius: 16px;
+      background: linear-gradient(135deg, #fff2c9, #ffe4a3); border: 1px solid #e8bd5a;
+      color: #5e3d00; font-weight: 800;
+    }
     .graph-wrap { overflow-x: auto; padding: 8px 0 0; }
     .graph-wrap svg { display: block; max-width: 100%; height: auto; }
-    .graph-empty { color: var(--muted); padding: 24px 12px; text-align: center; background: #fafaff; border-radius: 14px; }
-    .sentence { margin: 22px 0; padding: 24px; border-radius: 17px; background: #eff6ff; font-size: clamp(20px, 4vw, 27px); font-weight: 700; }
-    .translation { margin: 15px 0; padding: 16px; border-radius: 14px; background: #f5f2ff; }
+    .graph-empty { color: var(--muted); padding: 24px 12px; text-align: center; background: rgba(128,136,160,.08); border-radius: 14px; }
+    .sentence { margin: 22px 0; padding: 24px; border-radius: 17px; background: var(--blue); font-size: clamp(20px, 4vw, 27px); font-weight: 700; }
+    .translation { margin: 15px 0; padding: 16px; border-radius: 14px; background: var(--hero-end); }
     textarea {
       display: block; width: 100%; min-height: 150px; margin: 9px 0 12px; padding: 13px;
-      resize: vertical; border: 1px solid #dfe3ef; border-radius: 12px; color: var(--ink); background: #fff;
+      resize: vertical; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); background: var(--paper);
     }
     .word-list td.word-cell { font-weight: 800; }
     .notice { min-height: 24px; color: var(--purple-dark); font-size: 14px; font-weight: 700; }
     .status-line { margin-top: 10px; color: var(--muted); font-size: 13px; }
     .study-stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 19px; }
-    .stat-pill { display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border-radius: 999px; background: #fff; border: 1px solid #e8e5fb; color: #51469c; font-weight: 750; font-size: 13px; }
+    .stat-pill { display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); color: var(--purple-dark); font-weight: 750; font-size: 13px; }
     .stat-pill.goal-done { background: #fff2c9; border-color: #ffe294; color: #8a6400; }
-    .tag-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; margin: 2px 3px 2px 0; background: #eaf5ff; color: #416887; font-size: 12px; }
-    .source-pill { display: inline-block; padding: 2px 7px; border-radius: 999px; margin-left: 5px; background: #f0edff; color: #5b49cb; font-size: 11px; font-weight: 700; }
-    .speak-btn { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-left: 5px; padding: 0; border: 0; border-radius: 10px; background: #f0edff; color: var(--purple-dark); font-size: 18px; vertical-align: middle; flex: none; }
-    .speak-btn:hover { background: #e5e0ff; }
+    .tag-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; margin: 2px 3px 2px 0; background: var(--blue); color: var(--ink); font-size: 12px; }
+    .source-pill { display: inline-block; padding: 2px 7px; border-radius: 999px; margin-left: 5px; background: var(--hero-end); color: var(--purple-dark); font-size: 11px; font-weight: 700; }
+    .speak-btn { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-left: 5px; padding: 0; border: 0; border-radius: 10px; background: var(--hero-end); color: var(--purple-dark); font-size: 18px; vertical-align: middle; flex: none; }
     .word-cell { white-space: nowrap; }
-    .search-filter { width: min(100%, 520px); margin: 4px 0 14px; padding: 11px 13px; border: 1px solid #dfe3ef; border-radius: 11px; }
+    .search-filter { width: min(100%, 520px); margin: 4px 0 14px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 11px; background: var(--paper); color: var(--ink); }
     .edit-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 10px 0; }
-    .edit-fields input, .edit-fields select { min-width: 0; padding: 9px 10px; border: 1px solid #dfe3ef; border-radius: 10px; margin-top: 0; }
+    .edit-fields input, .edit-fields select { min-width: 0; padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; margin-top: 0; }
     .pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; padding-top: 15px; }
     .pagination .btn { padding: 8px 13px; }
     .memo-text { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; font-weight: 400; white-space: normal; }
     .review-toggle { white-space: nowrap; accent-color: var(--purple); }
-    .direction-switch { display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 5px; border-radius: 14px; background: #f1f0fa; }
-    .direction-option { padding: 8px 13px; border: 0; border-radius: 10px; background: transparent; color: #5a6379; font-weight: 750; }
-    .direction-option.selected { background: #fff; color: var(--purple-dark); box-shadow: 0 2px 8px rgba(48, 57, 91, .1); }
+    .direction-switch { display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 5px; border-radius: 14px; background: rgba(128,136,160,.12); }
+    .direction-option { padding: 8px 13px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); font-weight: 750; }
+    .direction-option.selected { background: var(--paper); color: var(--purple-dark); box-shadow: 0 2px 8px rgba(0, 0, 0, .1); }
     .spelling-row { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; justify-content: center; margin: 20px auto 0; }
-    .spelling-row input { width: min(100%, 340px); padding: 11px 13px; border: 1px solid #dfe3ef; border-radius: 11px; }
+    .spelling-row input { width: min(100%, 340px); padding: 11px 13px; border: 1px solid var(--line); border-radius: 11px; margin-top: 0; }
     .spelling-feedback { min-height: 24px; font-weight: 750; color: var(--purple-dark); }
+    /* Gacha & Zukan */
+    .gacha-machine {
+      text-align: center; padding: 28px 20px; border-radius: 22px;
+      background: linear-gradient(145deg, #271b3d, #47254a); color: #fff;
+      border: 2px solid #e8bd5a; box-shadow: 0 16px 40px rgba(39, 27, 61, .28);
+    }
+    .gacha-machine h2 { color: #ffe28a; }
+    .gacha-pull-btn {
+      font-size: 18px; padding: 14px 32px; border-radius: 999px; border: 2px solid #fff0b3;
+      background: linear-gradient(135deg, #f5b942, #d97b16); color: #2b1600; font-weight: 900;
+      box-shadow: 0 8px 22px rgba(245, 185, 66, .45); transition: transform .15s;
+    }
+    .gacha-pull-btn:hover:not(:disabled) { transform: scale(1.04); }
+    .gacha-pull-btn:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+    .gacha-result-stage {
+      margin-top: 22px; padding: 22px; border-radius: 18px; background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255, 226, 138, .4); animation: popIn .35s ease-out;
+    }
+    .zukan-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-top: 16px;
+    }
+    .zukan-card {
+      position: relative; border-radius: 18px; padding: 16px; border: 2px solid var(--line);
+      background: var(--paper); display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .zukan-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .zukan-card.rarity-SSR { border-color: #e8b339; background: linear-gradient(165deg, var(--paper) 60%, rgba(255, 226, 138, .25)); }
+    .zukan-card.rarity-SR { border-color: #9d7af5; }
+    .zukan-card.locked {
+      background: rgba(128, 136, 160, .1); border-style: dashed; opacity: .78; text-align: center;
+      justify-content: center; min-height: 220px;
+    }
+    .rarity-badge {
+      display: inline-block; padding: 2px 9px; border-radius: 8px; font-size: 11px; font-weight: 900;
+      letter-spacing: .06em; margin-bottom: 8px;
+    }
+    .rarity-SSR .rarity-badge { background: linear-gradient(135deg, #ffd452, #e08e16); color: #2b1600; }
+    .rarity-SR .rarity-badge { background: #e8dfff; color: #5333b5; }
+    .rarity-R .rarity-badge { background: #e1f2ff; color: #1d5d8f; }
+    .card-art-frame {
+      position: relative; width: 100%; height: 150px; border-radius: 12px; overflow: hidden;
+      margin-bottom: 10px; display: grid; place-items: center; background: #1e192b;
+    }
+    .card-art-frame img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2;
+    }
+    .card-art-frame svg { width: 100%; height: 100%; z-index: 1; }
+    .custom-quote-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line); margin-bottom: 8px;
+    }
     .hidden { display: none !important; }
     .file-input { display: none; }
     footer { padding: 8px 0; color: var(--muted); font-size: 12px; text-align: center; }
@@ -263,15 +421,11 @@
       var lockForm = document.getElementById("lockForm");
       var passcodeInput = document.getElementById("passcodeInput");
       var lockError = document.getElementById("lockError");
-
       try {
         if (localStorage.getItem(AUTH_STORAGE_KEY) === "true") {
           document.body.classList.add("authenticated");
         }
-      } catch (error) {
-        lockError.textContent = "認証状態を読み込めません。ブラウザの保存設定を確認してください。";
-      }
-
+      } catch (e) {}
       lockForm.addEventListener("submit", function (event) {
         event.preventDefault();
         if (passcodeInput.value !== APP_PASSCODE) {
@@ -279,23 +433,35 @@
           passcodeInput.select();
           return;
         }
-        try {
-          localStorage.setItem(AUTH_STORAGE_KEY, "true");
-        } catch (error) {
-          lockError.textContent = "認証状態を保存できません。ブラウザの保存設定を確認してください。";
-          return;
-        }
+        try { localStorage.setItem(AUTH_STORAGE_KEY, "true"); } catch (e) {}
         document.body.classList.add("authenticated");
       });
-
       if (!document.body.classList.contains("authenticated")) passcodeInput.focus();
     }());
   </script>
+
   <div class="app">
     <header class="brand">
-      <div class="brand-mark" aria-hidden="true">A</div>
-      <div><h1>ことばラボ</h1><p>英単語と英文を、毎日の小さな習慣に。</p></div>
+      <div class="brand-left">
+        <div class="brand-mark" aria-hidden="true">A</div>
+        <div>
+          <h1>ことばラボ <span id="equippedTitleBadge" class="equipped-title hidden"></span></h1>
+          <p>英単語と英文を、毎日の小さな習慣に。</p>
+        </div>
+      </div>
+      <div class="gacha-hud">
+        <span id="hudPoints" class="hud-pill">💎 0 / 10 pt</span>
+        <span id="hudTickets" class="hud-pill">🎟️ ガチャ券 0枚</span>
+      </div>
     </header>
+
+    <nav class="top-nav" aria-label="メインナビゲーション">
+      <button type="button" class="nav-tab active" data-view="homeView">🏠 トップ</button>
+      <button type="button" class="nav-tab" data-view="wordsView">📚 早見表</button>
+      <button type="button" class="nav-tab" data-view="mistakesView">❗ 間違えた単語 <span id="navMistakeBadge" class="nav-badge">0</span></button>
+      <button type="button" class="nav-tab" data-view="gachaView">🎴 ガチャ・図鑑 <span id="navTicketBadge" class="nav-badge hidden">0</span></button>
+      <button type="button" class="nav-tab" data-view="hanamaruView">💮 はなまる設定</button>
+    </nav>
 
     <main>
       <section id="homeView" class="view active" aria-label="トップ画面">
@@ -308,6 +474,15 @@
             <span id="todayGoalBadge" class="stat-pill">今日の学習数：0 / 10語</span>
           </div>
         </div>
+
+        <section class="card">
+          <div class="section-heading">
+            <h3>📅 今日のおすすめ学習プラン</h3>
+            <span id="planProgressBadge" class="badge">0 / 3 完了</span>
+          </div>
+          <div id="dailyPlanList" class="plan-list"></div>
+        </section>
+
         <nav class="deck-mode-grid" aria-label="学習データの種類">
           <button type="button" class="deck-mode-button deck-mode-word selected" data-deck-mode="word" aria-pressed="true">
             <strong>📘 英単語モード</strong><small id="wordModeStats">登録 0語 ・ 要復習 0語</small>
@@ -316,18 +491,43 @@
             <strong>📗 英熟語モード</strong><small id="phraseModeStats">登録 0熟語 ・ 要復習 0熟語</small>
           </button>
         </nav>
+
         <nav class="mode-grid" aria-label="学習モード">
           <button class="mode-button mode-words" data-view="wordsView"><span class="icon" aria-hidden="true">📚</span><strong>早見表</strong><small id="wordMenuDescription">単語一覧・登録・保存</small></button>
           <button class="mode-button mode-test" data-view="testSetupView"><span class="icon" aria-hidden="true">⏱️</span><strong>テスト</strong><small>復習しながら力だめし</small></button>
           <button class="mode-button mode-big" data-view="bigView"><span class="icon" aria-hidden="true">📈</span><strong>ビッグテスト</strong><small id="bigMenuDescription">全単語と成績の推移</small></button>
           <button class="mode-button mode-translate" data-view="translateView"><span class="icon" aria-hidden="true">💬</span><strong>英文和訳</strong><small>英文を読んで訳してみよう</small></button>
         </nav>
+
         <section class="card">
-          <div class="section-heading"><h3 id="mistakeHeading">間違えた単語早見表</h3><span id="mistakeCount" class="badge">0語</span></div>
-          <p id="mistakeHint" class="hint">△・×をつけた単語と、手動で「要復習」にした単語を確認できます。</p>
+          <div class="section-heading">
+            <h3 id="homeMistakeHeading">間違えた単語（クイック確認）</h3>
+            <div class="toolbar">
+              <span id="homeMistakeCount" class="badge">0語</span>
+              <button type="button" class="btn btn-soft" data-view="mistakesView">一覧・赤シートで復習 →</button>
+            </div>
+          </div>
+          <div id="homeMistakePreview" class="table-wrap"></div>
+        </section>
+      </section>
+
+      <section id="mistakesView" class="view">
+        <button class="btn btn-soft back" data-view="homeView">← トップへ戻る</button>
+        <div class="card">
+          <div class="section-heading">
+            <div class="toolbar">
+              <h2 id="mistakeHeading">間違えた単語早見表</h2>
+              <span id="mistakeCount" class="badge">0語</span>
+            </div>
+            <div class="toolbar">
+              <button type="button" id="mistakeRedSheetBtn" class="btn btn-redsheet">🟥 赤シート：OFF</button>
+              <button type="button" id="practiceMistakesBtn" class="btn btn-primary">この間違いをテストする</button>
+            </div>
+          </div>
+          <p id="mistakeHint" class="hint">△・×をつけた単語と、手動で「要復習」にした単語が間違い回数順に表示されます。「リストから外す」を押しても元の辞書・テキストデータは消えません。</p>
           <div id="mistakeTable" class="table-wrap"></div>
           <div id="mistakePagination" class="pagination"></div>
-        </section>
+        </div>
       </section>
 
       <section id="wordsView" class="view">
@@ -338,7 +538,10 @@
               <h2 id="wordListHeading">単語早見表</h2>
               <span id="wordCount" class="badge"></span>
             </div>
-            <button id="toggleBulkDeleteButton" class="btn btn-danger" type="button">🗑️ 一括削除</button>
+            <div class="toolbar">
+              <button type="button" id="wordRedSheetBtn" class="btn btn-redsheet">🟥 赤シート：OFF</button>
+              <button id="toggleBulkDeleteButton" class="btn btn-danger" type="button">🗑️ 一括削除</button>
+            </div>
           </div>
           <div class="source-switch-grid" role="group" aria-label="テキストと辞書の切り替え">
             <button type="button" class="source-switch-btn selected" data-word-source="text" aria-pressed="true">
@@ -373,7 +576,7 @@
         </div>
         <div class="card">
           <h3>データ管理</h3>
-          <p id="dataImportHint" class="hint">JSONで全学習データを保存・復元できます。CSVは「英単語,意味,メモ,タグ」（例：decide,決める,p150,1）または「英単語,意味,メモ,タグ,例文,例文和訳」の順で、現在選択中のタブ（テキスト／辞書）に追加登録できます。</p>
+          <p id="dataImportHint" class="hint">JSONで全学習データ・ガチャ図鑑・カスタムセリフを保存・復元できます。</p>
           <div class="toolbar">
             <button id="backupButton" class="btn btn-primary">データをファイルに保存（バックアップ）</button>
             <button id="csvExportButton" class="btn">単語をCSVで保存</button>
@@ -394,7 +597,7 @@
         <button class="btn btn-soft back" data-view="homeView">← トップへ戻る</button>
         <div class="card">
           <div class="eyebrow">PRACTICE TEST</div><h2>テストの準備</h2>
-          <p id="testModeHint" class="muted">意味を思い出して、○・△・×で自分の理解度を記録しよう。</p>
+          <p id="testModeHint" class="muted">意味を思い出して、○・△・×で自分の理解度を記録しよう。100問以上で100%達成するとガチャポイント +1pt！</p>
           <div class="form-grid">
             <label id="questionCountLabel">出題単語数
               <select id="questionCount"></select>
@@ -459,12 +662,20 @@
         <div class="card" style="text-align:center">
           <div class="eyebrow">TEST COMPLETE</div><h2 id="resultTitle">テスト結果</h2>
           <p id="resultCount" class="result-number"></p><p id="resultRate" class="muted"></p>
+          <div id="hanamaruResultBox" class="hanamaru-box hidden">
+            <div class="hanamaru-stamp">💮</div>
+            <div style="font-size:13px; font-weight:800; letter-spacing:.1em; color:#b4425a;">PERFECT! はなまる達成！</div>
+            <p id="hanamaruQuoteText" class="hanamaru-quote"></p>
+            <p id="hanamaruQuoteSpeaker" class="hanamaru-speaker"></p>
+          </div>
+          <div id="rewardBanner" class="reward-banner hidden"></div>
           <div id="bigResultGraph" class="hidden" style="margin-top:25px; text-align:left">
             <h3>正答率の推移</h3><div id="resultGraph" class="graph-wrap"></div>
           </div>
           <div class="toolbar" style="justify-content:center; margin-top:22px">
             <button id="resultHomeButton" class="btn btn-primary">トップへ戻る</button>
             <button id="againButton" class="btn">もう一度</button>
+            <button id="resultGachaButton" class="btn hidden" data-view="gachaView">🎴 ガチャを引く！</button>
           </div>
         </div>
       </section>
@@ -473,7 +684,7 @@
         <button class="btn btn-soft back" data-view="homeView">← トップへ戻る</button>
         <div class="card">
           <div class="eyebrow">BIG TEST</div><h2>ビッグテスト</h2>
-          <p id="bigIntro" class="muted">登録されている全単語に挑戦して、成績の変化を見てみよう。</p>
+          <p id="bigIntro" class="muted">登録されている全単語に挑戦して、成績の変化を見てみよう。完了するとご褒美で<strong>ガチャ券1枚</strong>ゲット！</p>
           <div class="form-grid">
             <label>1問あたりの制限時間
               <select id="bigTimeLimit"></select>
@@ -505,8 +716,62 @@
           <div id="translateContent"></div>
         </div>
       </section>
+
+      <section id="gachaView" class="view">
+        <div class="gacha-machine">
+          <div style="font-size:12px; font-weight:800; letter-spacing:.15em; color:#ffd452;">THREE KINGDOMS COLLECTION</div>
+          <h2>🎴 三國志ガチャ ＆ アイテム図鑑</h2>
+          <p style="font-size:14px; opacity:.92;">100問以上のテストで100%達成 → +1pt（10ptで1回）／ ビッグテスト完了 → 即1回！<br>ダブりなし！未獲得のテーマ・称号・SSR武将カードを引き当てよう！</p>
+          <div class="toolbar" style="justify-content:center; margin:16px 0;">
+            <span id="gachaPointStatus" class="badge" style="font-size:14px; padding:6px 14px;">現在 0 / 10 pt</span>
+            <span id="gachaTicketStatus" class="badge" style="font-size:14px; padding:6px 14px; background:#ffe28a; color:#3b2200;">ガチャ券 0枚</span>
+          </div>
+          <button type="button" id="pullGachaButton" class="gacha-pull-btn">✨ ガチャを1回引く！</button>
+          <div id="gachaResultStage" class="gacha-result-stage hidden"></div>
+        </div>
+
+        <div class="card" style="margin-top:22px;">
+          <div class="section-heading">
+            <div>
+              <h3>📖 三國志アイテム図鑑</h3>
+              <p class="hint">獲得した着せ替えテーマや称号はここからいつでも装備・変更できます。未獲得アイテムはシークレット表示です。</p>
+            </div>
+            <div class="toolbar">
+              <span id="zukanProgressBadge" class="badge">0 / 0 コンプリート</span>
+              <button type="button" id="resetThemeBtn" class="btn btn-soft">標準テーマに戻す</button>
+              <button type="button" id="unequipTitleBtn" class="btn btn-soft">称号を外す</button>
+            </div>
+          </div>
+          <div id="zukanGrid" class="zukan-grid"></div>
+        </div>
+      </section>
+
+      <section id="hanamaruView" class="view">
+        <div class="card">
+          <div class="eyebrow">CUSTOM HANAMARU</div>
+          <h2>💮 はなまるセリフの追加・管理</h2>
+          <p class="muted">テストで正答率100%を取ったときにランダムで登場するお祝いセリフに、あなただけのオリジナルセリフを追加できます！<br>（※最初から入っている武将セリフやシークレットセリフはネタバレ防止のため表示されません）</p>
+          <div class="form-grid" style="max-width:720px;">
+            <label>セリフ本文
+              <input type="text" id="customQuoteInput" placeholder="例：完璧だ！この調子で赤壁もテストも制覇するぞ！">
+            </label>
+            <label>発言者・キャラ名（任意）
+              <input type="text" id="customSpeakerInput" placeholder="例：周瑜 / 自分へのご褒美">
+            </label>
+          </div>
+          <button type="button" id="addCustomQuoteBtn" class="btn btn-primary">このセリフをガチャに追加する</button>
+          <p id="customQuoteNotice" class="notice" role="status"></p>
+        </div>
+        <div class="card">
+          <div class="section-heading">
+            <h3>あなたが登録したセリフ一覧</h3>
+            <span id="customQuoteCount" class="badge">0件</span>
+          </div>
+          <div id="customQuoteList"></div>
+        </div>
+      </section>
     </main>
-    <footer>学習データはこのブラウザ内に保存されます。大切なデータは定期的にバックアップしてください。</footer>
+    <footer>学習データ・図鑑・ガチャ記録はこのブラウザ内に保存されます。大切なデータは定期的にバックアップしてください。</footer>
   </div>
 
   <script>
@@ -515,6 +780,147 @@
 
       var STORAGE_KEY = "kotobaLabDataV1";
       var PAGE_SIZE = 50;
+
+      // マスター50種 ＋ 非公開シークレット（日本語・英語6種）
+      var BASE_HANAMARU_QUOTES = [
+        { q: "100%満点！脳みそが完全に仕上がってる！", s: "はなまるマスター", w: 1 },
+        { q: "全問正解！今日のあなたは誰にも止められない！", s: "お祝い隊", w: 1 },
+        { q: "パーフェクト達成！単語帳が拍手してるよ！", s: "ことばラボ", w: 1 },
+        { q: "文句なしの100点！優勝トロフィーをどうぞ！", s: "祝福の鐘", w: 1 },
+        { q: "ミスゼロ！記憶力が神の領域に到達しました！", s: "語学の神", w: 1 },
+        { q: "完全制覇おめでとう！今日は最高のご褒美を！", s: "はなまる💮", w: 1 },
+        // 周瑜枠（推し枠・高確率 w:3）
+        { q: "ふっ、見事だ。この知略と記憶力があれば、天下の難関も恐るるに足らぬな！", s: "周瑜（美周郎）", w: 3 },
+        { q: "完璧な勝利だ！さあ、勝利の美酒と祝いの琴を奏でようではないか！", s: "周瑜", w: 3 },
+        { q: "100%とは流石だな。お前となら、どんな強大な敵も焼き尽くせる気がするよ。", s: "周瑜（真・三國無双）", w: 3 },
+        { q: "迷いひとつない見事な采配だった。今日の主役は間違いなくお前だ！", s: "周瑜", w: 3 },
+        { q: "ふふ、私の見込んだ通りだ。その輝き、まるで長江に昇る朝日のようだな。", s: "周瑜（美周郎）", w: 3 },
+        { q: "全問正解か……！この周公瑾、心から感服したぞ！", s: "周瑜", w: 3 },
+        // 呉の武将・軍師
+        { q: "よっしゃあ！全問正解だ！この勢いで一気に突っ走るぜ！", s: "孫策（小覇王）", w: 1 },
+        { q: "見事な戦ぶりだ。江東の未来はお前のような若武者が切り拓くのだな。", s: "孫権", w: 1 },
+        { q: "計算通りの100%ですね！素晴らしい集中力でした！", s: "陸遜", w: 1 },
+        { q: "おおっ、完璧じゃん！すっごーい！周瑜様にも自慢しちゃおうよ！", s: "小喬", w: 1 },
+        { q: "立派な成果ですわ。あなたの努力が美しい花を咲かせましたね。", s: "大喬", w: 1 },
+        { q: "はっはっは！100%とは痛快だ！俺の鈴も祝福して鳴り響いてるぜ！", s: "甘寧", w: 1 },
+        { q: "鍛錬の賜物だな。微塵の隙もない見事な回答だった。", s: "太史慈", w: 1 },
+        { q: "士別れて三日なれば、即ち更に刮目して相待すべし！まさに今の君のことだ！", s: "呂蒙", w: 1 },
+        // 魏の武将・軍師
+        { q: "はっはっは！見事なり！やはり我が目に狂いはなかったわ！", s: "曹操", w: 1 },
+        { q: "100%達成、実に合理的かつ完璧な結果です。次も期待しておりますよ。", s: "荀彧", w: 1 },
+        { q: "ふむ、悪くない。……いや、よくやったと褒めておこう。", s: "司馬懿", w: 1 },
+        { q: "へへっ、やるじゃねえか！100点満点、俺も負けられねえな！", s: "夏侯惇", w: 1 },
+        { q: "華麗なる完全勝利！まさに美の極みと言えるでしょう！", s: "張郃", w: 1 },
+        { q: "一問たりとも逃さぬその眼光、まさしく一騎当千の働きだ。", s: "張遼", w: 1 },
+        { q: "ふっ、俺の計算通りだな。この程度で満足するお前ではあるまい？", s: "郭嘉", w: 1 },
+        { q: "殿もきっとお喜びになりますぞ！見事な100%でございます！", s: "典韋", w: 1 },
+        { q: "軍規正しき完璧な解答だ。模範として全軍に示したいほどだな。", s: "于禁", w: 1 },
+        { q: "素晴らしい知恵だ。君のような才人がいれば百人力だよ。", s: "曹丕", w: 1 },
+        // 蜀の武将・軍師
+        { q: "ふむ、すべて見通していたかのような見事な正答率ですな。天晴れです。", s: "諸葛亮（孔明）", w: 1 },
+        { q: "あなたのひたむきな努力が実を結びましたね。心からお祝いします！", s: "劉備", w: 1 },
+        { q: "見事なり！義と知を兼ね備えたその働き、実に立派である！", s: "関羽", w: 1 },
+        { q: "おっほー！全問正解かよ！すげえじゃねえか、飲み明かそうぜ！", s: "張飛", w: 1 },
+        { q: "一点の曇りもない見事な突破力！この趙子龍、敬意を表します！", s: "趙雲", w: 1 },
+        { q: "正義の勝利だ！この調子でどんな壁も打ち砕いてやろうぜ！", s: "馬超", w: 1 },
+        { q: "わしの弓も百発百中だが、お主の記憶力も百発百中じゃな！", s: "黄忠", w: 1 },
+        { q: "えっ、100%！？僕でもたまに間違えるのにすごいね……！", s: "劉禅（阿斗）", w: 1 },
+        // 群雄・クセ強枠
+        { q: "素晴らしい！素晴らしいですぞ！！これぞまさに完璧なる勝利！！", s: "陳宮（真・三國無双）", w: 2 },
+        { q: "ふん、100%など俺にとっては当然の結果だ。……だが、褒めてやろう。", s: "呂布", w: 1 },
+        { q: "100%達成おめでとうございます。あなたの努力は月のように輝いていますわ。", s: "貂蝉", w: 1 },
+        { q: "ふふっ、全部正解なんてやるじゃない。ご褒美に特別な舞を見せてあげようか？", s: "甄姫", w: 1 },
+        { q: "お主の知恵、まるで太平の世を照らす奇跡のようじゃ！", s: "張角", w: 1 },
+        { q: "わははは！100%とは豪気よのう！天下の宝をすべてくれてやろう！", s: "董卓", w: 1 },
+        { q: "名門の誇りに恥じぬ完璧な成績だ！実に見事である！", s: "袁紹", w: 1 },
+        { q: "ふむ、悪くない結果だ。次なる戦場でもその力を示してみせよ。", s: "賈詡", w: 1 },
+        { q: "おっ、満点じゃん！天才すぎてこっちがびっくりしちゃうよ！", s: "鍾会", w: 1 },
+        { q: "この程度で浮かれている暇はないぞ……だが、今日だけは祝ってやろう。", s: "姜維", w: 1 },
+        { q: "100%達成！あなたの知識の蔵はもう満杯ですね！", s: "魯粛", w: 1 },
+        { q: "完璧な布陣だったな。これならどんな難問が来ても揺るがないぞ！", s: "周泰", w: 1 }
+      ];
+
+      // 非公開シークレットセリフ（日本語追加 ＋ 英語版6種）
+      var SECRET_HANAMARU_QUOTES = [
+        { q: "【SECRET】ふっ、この周瑜の隣に立つ資格は十分だな。さあ、次の高みへ共に行こう！", s: "周瑜（真紅の誓い）", w: 1 },
+        { q: "【SECRET】完璧すぎて言葉も出ないわ！周瑜様も私も、あなたのことが大好きよ！", s: "小喬（満開の笑顔）", w: 1 },
+        { q: "【SECRET】百戦百勝とはまさにこのこと！赤壁の炎よりも熱く燃え上がっているぞ！", s: "孫策＆周瑜（断金の交わり）", w: 1 },
+        { q: "【SECRET】天の時は地の利に如かず、地の利は人の和に如かず……そして今の君は無敵です！", s: "諸葛亮（星落秋風）", w: 1 },
+        // 英語版シークレットセリフ（6種）
+        { q: "【SECRET EN】\"Magnificent! With a mind as sharp as yours, no challenge under heaven can stand in our way!\"", s: "Zhou Yu (周瑜)", w: 1 },
+        { q: "【SECRET EN】\"A flawless victory! Let us play a melody of triumph to celebrate your 100% score!\"", s: "Zhou Yu - The Handsome Lord", w: 1 },
+        { q: "【SECRET EN】\"All things are ready, even the east wind—and your vocabulary is truly unstoppable!\"", s: "Zhuge Liang (諸葛亮)", w: 1 },
+        { q: "【SECRET EN】\"Splendid! Truly splendid! Your dedication shines brighter than a thousand torches!\"", s: "Chen Gong (陳宮)", w: 1 },
+        { q: "【SECRET EN】\"Hmph, 100%? Not bad at all. You have proven yourself worthy of standing on the battlefield!\"", s: "Lu Bu (呂布)", w: 1 },
+        { q: "【SECRET EN】\"Yay, a perfect score! Even Lord Zhou Yu would be amazed by how hard you studied!\"", s: "Xiao Qiao (小喬)", w: 1 }
+      ];
+
+      // 三國志ガチャ・図鑑アイテム一覧（ダブりなし全51種）
+      var GACHA_ITEMS = [// 三國志ガチャ・図鑑アイテム一覧（ダブりなし全51種）
+      
+      
+        // 着せ替えテーマ（8種）
+        { id: "theme_wu", type: "theme", rarity: "SR", name: "【テーマ】呉の紅蓮", desc: "周瑜をイメージした情熱の紅×金テーマに着せ替えできます。" },
+        { id: "theme_wei", type: "theme", rarity: "SR", name: "【テーマ】魏の蒼穹", desc: "曹操をイメージした知的な蒼×銀テーマに着せ替えできます。" },
+        { id: "theme_shu", type: "theme", rarity: "SR", name: "【テーマ】蜀の翡翠", desc: "劉備・孔明をイメージした爽やかな翡翠テーマに着せ替えできます。" },
+        { id: "theme_sakura", type: "theme", rarity: "SR", name: "【テーマ】江東の桜華", desc: "小喬・貂蝉をイメージした華やかな桜ピンクテーマに着せ替えできます。" },
+        { id: "theme_flame", type: "theme", rarity: "SR", name: "【テーマ】赤壁の蒼炎", desc: "静かな闘志を燃やす蒼い炎×水色テーマに着せ替えできます。" },
+        { id: "theme_thunder", type: "theme", rarity: "SR", name: "【テーマ】洛陽の紫電", desc: "高貴でミステリアスな藤紫テーマに着せ替えできます。" },
+        { id: "theme_ryofu", type: "theme", rarity: "SSR", name: "【テーマ】鬼神の漆黒", desc: "呂布をイメージしたダークモード（漆黒×紫）に着せ替えできます。" },
+        { id: "theme_emperor", type: "theme", rarity: "SSR", name: "【テーマ】黄金の天子", desc: "まばゆい黄金×象牙色の最高級テーマに着せ替えできます。" },
+
+        // 称号バッジ（全28種：R 15種 / SR 12種 / SSR 1種）
+        { id: "title_wakamusha", type: "title", rarity: "R", titleText: "江東の若武者", name: "【称号】江東の若武者", desc: "ホーム画面に「江東の若武者」を飾れます。" },
+        { id: "title_garyu", type: "title", rarity: "R", titleText: "臥竜の学び舎", name: "【称号】臥竜の学び舎", desc: "ホーム画面に「臥竜の学び舎」を飾れます。" },
+        { id: "title_hasya", type: "title", rarity: "R", titleText: "乱世の英傑", name: "【称号】乱世の英傑", desc: "ホーム画面に「乱世の英傑」を飾れます。" },
+        { id: "title_r_01", type: "title", rarity: "R", titleText: "桃園の義兄弟", name: "【称号】桃園の義兄弟", desc: "ホーム画面に「桃園の義兄弟」を飾れます。" },
+        { id: "title_r_02", type: "title", rarity: "R", titleText: "長江の風読み", name: "【称号】長江の風読み", desc: "ホーム画面に「長江の風読み」を飾れます。" },
+        { id: "title_r_03", type: "title", rarity: "R", titleText: "虎牢関の突破者", name: "【称号】虎牢関の突破者", desc: "ホーム画面に「虎牢関の突破者」を飾れます。" },
+        { id: "title_r_04", type: "title", rarity: "R", titleText: "百発百中の弓将", name: "【称号】百発百中の弓将", desc: "ホーム画面に「百発百中の弓将」を飾れます。" },
+        { id: "title_r_05", type: "title", rarity: "R", titleText: "刮目相待の才", name: "【称号】刮目相待の才", desc: "ホーム画面に「刮目相待の才」を飾れます。" },
+        { id: "title_r_06", type: "title", rarity: "R", titleText: "千里を行く赤兎", name: "【称号】千里を行く赤兎", desc: "ホーム画面に「千里を行く赤兎」を飾れます。" },
+        { id: "title_r_07", type: "title", rarity: "R", titleText: "錦馬超の閃光", name: "【称号】錦馬超の閃光", desc: "ホーム画面に「錦馬超の閃光」を飾れます。" },
+        { id: "title_r_08", type: "title", rarity: "R", titleText: "白馬の義従", name: "【称号】白馬の義従", desc: "ホーム画面に「白馬の義従」を飾れます。" },
+        { id: "title_r_09", type: "title", rarity: "R", titleText: "一騎当千の豪傑", name: "【称号】一騎当千の豪傑", desc: "ホーム画面に「一騎当千の豪傑」を飾れます。" },
+        { id: "title_r_10", type: "title", rarity: "R", titleText: "水軍の精鋭", name: "【称号】水軍の精鋭", desc: "ホーム画面に「水軍の精鋭」を飾れます。" },
+        { id: "title_r_11", type: "title", rarity: "R", titleText: "五虎大将軍の誇り", name: "【称号】五虎大将軍の誇り", desc: "ホーム画面に「五虎大将軍の誇り」を飾れます。" },
+        { id: "title_r_12", type: "title", rarity: "R", titleText: "五良将軍の知勇", name: "【称号】五良将軍の知勇", desc: "ホーム画面に「五良将軍の知勇」を飾れます。" },
+
+        { id: "title_nibu", type: "title", rarity: "SR", titleText: "天下二分の計", name: "【称号】天下二分の計", desc: "ホーム画面に「天下二分の計」を飾れます。" },
+        { id: "title_sekihoku", type: "title", rarity: "SR", titleText: "赤壁の業火", name: "【称号】赤壁の業火", desc: "ホーム画面に「赤壁の業火」を飾れます。" },
+        { id: "title_sr_01", type: "title", rarity: "SR", titleText: "断金の交わり", name: "【称号】断金の交わり", desc: "ホーム画面に「断金の交わり」を飾れます。" },
+        { id: "title_sr_02", type: "title", rarity: "SR", titleText: "三顧の礼", name: "【称号】三顧の礼", desc: "ホーム画面に「三顧の礼」を飾れます。" },
+        { id: "title_sr_03", type: "title", rarity: "SR", titleText: "天下三分の計", name: "【称号】天下三分の計", desc: "ホーム画面に「天下三分の計」を飾れます。" },
+        { id: "title_sr_04", type: "title", rarity: "SR", titleText: "神算鬼謀の軍師", name: "【称号】神算鬼謀の軍師", desc: "ホーム画面に「神算鬼謀の軍師」を飾れます。" },
+        { id: "title_sr_05", type: "title", rarity: "SR", titleText: "江東の美周郎", name: "【称号】江東の美周郎", desc: "ホーム画面に「江東の美周郎」を飾れます。" },
+        { id: "title_sr_06", type: "title", rarity: "SR", titleText: "単騎駆けの龍", name: "【称号】単騎駆けの龍", desc: "ホーム画面に「単騎駆けの龍」を飾れます。" },
+        { id: "title_sr_07", type: "title", rarity: "SR", titleText: "王佐の才", name: "【称号】王佐の才", desc: "ホーム画面に「王佐の才」を飾れます。" },
+        { id: "title_sr_08", type: "title", rarity: "SR", titleText: "連環の計・完全突破", name: "【称号】連環の計・完全突破", desc: "ホーム画面に「連環の計・完全突破」を飾れます。" },
+        { id: "title_sr_09", type: "title", rarity: "SR", titleText: "東南の風を呼ぶ者", name: "【称号】東南の風を呼ぶ者", desc: "ホーム画面に「東南の風を呼ぶ者」を飾れます。" },
+        { id: "title_sr_10", type: "title", rarity: "SR", titleText: "完璧なる布陣", name: "【称号】完璧なる布陣", desc: "ホーム画面に「完璧なる布陣」を飾れます。" },
+
+        { id: "title_ryofu", type: "title", rarity: "SSR", titleText: "人中の呂布・語学無双", name: "【称号】人中の呂布・語学無双", desc: "最強の証「人中の呂布・語学無双」をホーム画面に飾れます。" },
+
+        // SSR特別長編セリフ（3種）
+        { id: "quote_zhouyu_ssr", type: "quote", rarity: "SSR", name: "【SSR名言】美周郎の誓い", desc: "「長江の波濤がどれほど高くとも、我らが志を阻むことはできぬ。お前が積み重ねた一つひとつの言葉は、やがて天下を照らす業火となるだろう。さあ、胸を張れ！」" },
+        { id: "quote_kongming_ssr", type: "quote", rarity: "SSR", name: "【SSR名言】臥竜の出廬", desc: "「千里の道も一歩より始まり、万巻の書も一語より成る。今日のあなたの弛まぬ歩みこそ、未来を切り拓く最大の兵法でございます。」" },
+        { id: "quote_caocao_ssr", type: "quote", rarity: "SSR", name: "【SSR名言】覇王の短歌行", desc: "「山は高きを厭わず、海は深きを厭わず。学ぶことを止めぬ者こそが、真に時代を制する覇者となるのだ！」" },
+
+        // SSRキャラクターカード（表6枚 ＋ シークレット5枚 ＝ 全11枚）
+        { id: "card_caocao", type: "card", rarity: "SSR", charName: "曹操", sub: "治世の能臣", color: "#2f62b5", img: "ssr_caocao.png", name: "【SSRカード】曹操", desc: "魏の礎を築いた乱世の奸雄。圧倒的な覇気で学習者を導く。" },
+        { id: "card_zhugeliang", type: "card", rarity: "SSR", charName: "諸葛亮", sub: "天下の臥竜", color: "#238c5c", img: "ssr_zhugeliang.png", name: "【SSRカード】諸葛亮", desc: "神算鬼謀の天才軍師。羽扇を仰ぎ、すべての英単語を見通す。" },
+        { id: "card_lubu", type: "card", rarity: "SSR", charName: "呂布", sub: "人中の鬼神", color: "#8a2be2", img: "ssr_lubu.png", name: "【SSRカード】呂布", desc: "人中に呂布あり、馬中に赤兎あり。テストを粉砕する最強の武神。" },
+        { id: "card_zhouyu", type: "card", rarity: "SSR", charName: "周瑜", sub: "江東の美周郎", color: "#c93b44", img: "ssr_zhouyu.png", name: "【SSRカード】周瑜", desc: "容姿端麗・知勇兼備の呉の大都督。赤壁の炎で全問正解へ導く。" },
+        { id: "card_xiaoqiao", type: "card", rarity: "SSR", charName: "小喬", sub: "江東の佳人", color: "#e05a87", img: "ssr_xiaoqiao.png", name: "【SSRカード】小喬", desc: "周瑜を支える可憐な花。明るい笑顔で毎日の勉強を応援してくれる。" },
+        { id: "card_diaochan", type: "card", rarity: "SSR", charName: "貂蝉", sub: "乱世の歌姫", color: "#9c4dcc", img: "ssr_diaochan.png", name: "【SSRカード】貂蝉", desc: "月も恥じらう絶世の舞姫。華麗な舞で努力する者を祝福する。" },
+        { id: "card_sunce", type: "card", rarity: "SSR", secret: true, charName: "孫策", sub: "江東の小覇王", color: "#d94e34", img: "ssr_sunce.png", name: "【SSRカード】孫策", desc: "【SECRET】周瑜と断金の交わりを結んだ若き獅子。疾風怒濤の勢いで突き進む！" },
+        { id: "card_liubei", type: "card", rarity: "SSR", secret: true, charName: "劉備", sub: "桃園の義王", color: "#2e8b57", img: "ssr_liubei.png", name: "【SSRカード】劉備", desc: "【SECRET】仁徳をもって人を惹きつける蜀の皇帝。諦めない心に寄り添う。" },
+        { id: "card_luxun", type: "card", rarity: "SSR", secret: true, charName: "陸遜", sub: "夷陵の若提督", color: "#d45d31", img: "ssr_luxun.png", name: "【SSRカード】陸遜", desc: "【SECRET】周瑜の志を継ぐ若き知将。冷静沈着な分析で弱点を攻略する。" },
+        { id: "card_zhaoyun", type: "card", rarity: "SSR", secret: true, charName: "趙雲", sub: "常山の龍将", color: "#3b82c4", img: "ssr_zhaoyun.png", name: "【SSRカード】趙雲", desc: "【SECRET】単騎で百万の敵陣を駆け抜ける忠義の龍。完璧な集中力の象徴。" },
+        { id: "card_xunyu", type: "card", rarity: "SSR", secret: true, charName: "荀彧", sub: "王佐の才", color: "#345995", img: "ssr_xunyu.png", name: "【SSRカード】荀彧", desc: "【SECRET】曹操の覇業を内政と知略で支えた名軍師。毎日の計画達成の守護者。" },
+        { id: "card_guojia", type: "card", rarity: "SSR", secret: true, charName: "郭嘉", sub: "天賦の奇才", color: "#2c5282", img: "ssr_guojia.png", name: "【SSRカード】郭嘉", desc: "【SECRET】曹操に「我が子房」と絶賛された早世の天才軍師。鋭い洞察で難問を突破する。" }
+           ,];
+
       var seedWords = [
         { word: "apple", meaning: "りんご", sentence: "I eat an apple every morning.", translation: "私は毎朝りんごを食べます。" },
         { word: "important", meaning: "重要な、大切な", sentence: "It is important to get enough sleep.", translation: "十分な睡眠をとることは大切です。" },
@@ -545,6 +951,8 @@
       var searchTimer = null;
       var bulkDeleteMode = false;
       var selectedWordIds = Object.create(null);
+      var wordRedSheet = false;
+      var mistakeRedSheet = false;
 
       function makeId() {
         return "w-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
@@ -601,11 +1009,6 @@
             dailyLog[day] = sourceLog[day].map(String).filter(function (id, index, list) { return id && list.indexOf(id) === index; });
           }
         });
-        if (!Object.keys(dailyLog).length && Array.isArray(parsed.learningDays)) {
-          parsed.learningDays.forEach(function (day) {
-            if (/^\d{4}-\d{2}-\d{2}$/.test(String(day))) dailyLog[String(day)] = ["legacy-learning"];
-          });
-        }
         return Object.assign({}, parsed, { version: 2, words: words, bigTestHistory: history, dailyLog: dailyLog });
       }
 
@@ -617,35 +1020,61 @@
         return normalizeDeck({ version: 2, words: seedWords, bigTestHistory: [], dailyLog: {} });
       }
 
+      function defaultGachaState() {
+        return {
+          points: 0,
+          tickets: 0,
+          unlockedIds: [],
+          activeTheme: "default",
+          activeTitleId: "",
+          customQuotes: []
+        };
+      }
+
+      function normalizeGacha(raw) {
+        var base = defaultGachaState();
+        if (!raw || typeof raw !== "object") return base;
+        base.points = Math.max(0, Math.floor(Number(raw.points) || 0));
+        base.tickets = Math.max(0, Math.floor(Number(raw.tickets) || 0));
+        base.unlockedIds = Array.isArray(raw.unlockedIds)
+          ? raw.unlockedIds.map(String).filter(function (id, i, arr) { return id && arr.indexOf(id) === i; })
+          : [];
+        base.activeTheme = typeof raw.activeTheme === "string" ? raw.activeTheme : "default";
+        base.activeTitleId = typeof raw.activeTitleId === "string" ? raw.activeTitleId : "";
+        base.customQuotes = Array.isArray(raw.customQuotes)
+          ? raw.customQuotes.filter(function (q) { return q && typeof q.q === "string" && q.q.trim(); })
+              .map(function (q) { return { id: String(q.id || makeId()), q: q.q.trim(), s: String(q.s || "オリジナル").trim() }; })
+          : [];
+        return base;
+      }
+
       function normalizeData(parsed) {
         if (!parsed || typeof parsed !== "object") throw new Error("バックアップ形式が正しくありません。");
         var preserved = {};
         Object.keys(parsed).forEach(function (key) {
-          if (["version", "activeMode", "decks", "words", "bigTestHistory", "dailyLog", "learningDays"].indexOf(key) === -1) {
+          if (["version", "activeMode", "decks", "words", "bigTestHistory", "dailyLog", "learningDays", "gacha"].indexOf(key) === -1) {
             preserved[key] = parsed[key];
           }
         });
+        var gacha = normalizeGacha(parsed.gacha);
         if (parsed.decks && typeof parsed.decks === "object") {
           var wordDeck = parsed.decks.word || parsed.decks.words;
           var phraseDeck = parsed.decks.phrase || parsed.decks.phrases;
-          if (!wordDeck || !Array.isArray(wordDeck.words)) {
-            wordDeck = Array.isArray(parsed.words) ? parsed : seedDeck();
-          }
+          if (!wordDeck || !Array.isArray(wordDeck.words)) wordDeck = Array.isArray(parsed.words) ? parsed : seedDeck();
           if (!phraseDeck || !Array.isArray(phraseDeck.words)) phraseDeck = emptyDeck();
           return Object.assign(preserved, {
-            version: 3,
+            version: 4,
             activeMode: parsed.activeMode === "phrase" ? "phrase" : "word",
-            decks: {
-              word: normalizeDeck(wordDeck),
-              phrase: normalizeDeck(phraseDeck)
-            }
+            decks: { word: normalizeDeck(wordDeck), phrase: normalizeDeck(phraseDeck) },
+            gacha: gacha
           });
         }
         if (!Array.isArray(parsed.words)) throw new Error("バックアップに単語データがありません。");
         return Object.assign(preserved, {
-          version: 3,
+          version: 4,
           activeMode: "word",
-          decks: { word: normalizeDeck(parsed), phrase: emptyDeck() }
+          decks: { word: normalizeDeck(parsed), phrase: emptyDeck() },
+          gacha: gacha
         });
       }
 
@@ -653,8 +1082,9 @@
         try {
           storageData.decks[currentMode] = data;
           storageData.activeMode = currentMode;
-          storageData.version = 3;
+          storageData.version = 4;
           localStorage.setItem(STORAGE_KEY, JSON.stringify(storageData));
+          updateGamificationHUD();
           return true;
         } catch (error) {
           window.alert("データを保存できませんでした。ブラウザの保存容量や設定を確認してください。");
@@ -664,23 +1094,19 @@
 
       function loadData() {
         var saved;
-        try {
-          saved = localStorage.getItem(STORAGE_KEY);
-        } catch (error) {
-          window.alert("ブラウザの保存データを読み込めませんでした。");
-          return { version: 3, activeMode: "word", decks: { word: seedDeck(), phrase: emptyDeck() } };
+        try { saved = localStorage.getItem(STORAGE_KEY); }
+        catch (error) {
+          return { version: 4, activeMode: "word", decks: { word: seedDeck(), phrase: emptyDeck() }, gacha: defaultGachaState() };
         }
         if (!saved) {
-          var initial = { version: 3, activeMode: "word", decks: { word: seedDeck(), phrase: emptyDeck() } };
-          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(initial)); }
-          catch (error) { window.alert("初期データをブラウザに保存できませんでした。"); }
+          var initial = { version: 4, activeMode: "word", decks: { word: seedDeck(), phrase: emptyDeck() }, gacha: defaultGachaState() };
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(initial)); } catch (e) {}
           return initial;
         }
-        try {
-          return normalizeData(JSON.parse(saved));
-        } catch (error) {
-          window.alert("保存データを読み込めませんでした。データは上書きせず、サンプルデータで起動します。");
-          return { version: 3, activeMode: "word", decks: { word: seedDeck(), phrase: emptyDeck() } };
+        try { return normalizeData(JSON.parse(saved)); }
+        catch (error) {
+          window.alert("保存データを読み込めませんでした。サンプルデータで起動します。");
+          return { version: 4, activeMode: "word", decks: { word: seedDeck(), phrase: emptyDeck() }, gacha: defaultGachaState() };
         }
       }
 
@@ -706,6 +1132,40 @@
         window.speechSynthesis.speak(utterance);
       }
 
+      // テーマ・称号・HUD反映
+      function applyEquippedAppearance() {
+        var gacha = storageData.gacha;
+        if (gacha.activeTheme && gacha.activeTheme !== "default" && gacha.unlockedIds.indexOf(gacha.activeTheme) !== -1) {
+          document.body.setAttribute("data-theme", gacha.activeTheme);
+        } else {
+          document.body.removeAttribute("data-theme");
+        }
+        var badge = document.getElementById("equippedTitleBadge");
+        var titleItem = GACHA_ITEMS.find(function (it) { return it.id === gacha.activeTitleId && gacha.unlockedIds.indexOf(it.id) !== -1; });
+        if (titleItem) {
+          badge.textContent = "👑 " + titleItem.titleText;
+          badge.classList.remove("hidden");
+        } else {
+          badge.classList.add("hidden");
+        }
+      }
+
+      function updateGamificationHUD() {
+        var gacha = storageData.gacha;
+        document.getElementById("hudPoints").textContent = "💎 " + gacha.points + " / 10 pt";
+        document.getElementById("hudTickets").textContent = "🎟️ ガチャ券 " + gacha.tickets + "枚";
+        var navTicket = document.getElementById("navTicketBadge");
+        if (gacha.tickets > 0) {
+          navTicket.textContent = gacha.tickets;
+          navTicket.classList.remove("hidden");
+        } else {
+          navTicket.classList.add("hidden");
+        }
+        var missedCount = data.words.filter(function (w) { return w.wrongCount > 0 || w.manualReview; }).length;
+        document.getElementById("navMistakeBadge").textContent = missedCount;
+        applyEquippedAppearance();
+      }
+
       function setQuizDirection(direction) {
         quizDirection = direction === "ja-en" ? "ja-en" : "en-ja";
         document.querySelectorAll("[data-direction]").forEach(function (button) {
@@ -726,21 +1186,10 @@
         updateTestSetup();
       }
 
-      function currentUnit() {
-        return currentMode === "phrase" ? "熟語" : "単語";
-      }
-
-      function currentEnglishLabel() {
-        return currentMode === "phrase" ? "英熟語" : "英単語";
-      }
-
-      function currentCountUnit() {
-        return currentMode === "phrase" ? "熟語" : "語";
-      }
-
-      function currentSourceLabel() {
-        return currentWordSource === "dictionary" ? "辞書" : "テキスト";
-      }
+      function currentUnit() { return currentMode === "phrase" ? "熟語" : "単語"; }
+      function currentEnglishLabel() { return currentMode === "phrase" ? "英熟語" : "英単語"; }
+      function currentCountUnit() { return currentMode === "phrase" ? "熟語" : "語"; }
+      function currentSourceLabel() { return currentWordSource === "dictionary" ? "辞書" : "テキスト"; }
 
       function updateModeCards() {
         ["word", "phrase"].forEach(function (mode) {
@@ -773,7 +1222,7 @@
         var englishLabel = currentEnglishLabel();
         var srcLabel = currentSourceLabel();
         document.getElementById("mistakeHeading").textContent = "間違えた" + unit + "早見表";
-        document.getElementById("mistakeHint").textContent = "△・×をつけた" + unit + "と、手動で「要復習」にした" + unit + "を確認できます。";
+        document.getElementById("homeMistakeHeading").textContent = "間違えた" + unit + "（クイック確認）";
         document.getElementById("heroIntro").textContent = currentMode === "phrase"
           ? "英熟語を身につけて、英文を読んで、自分のペースで学習しよう。"
           : "英単語を覚えて、英文を読んで、自分のペースで学習しよう。";
@@ -781,23 +1230,12 @@
         document.getElementById("bigMenuDescription").textContent = "全" + unit + "と成績の推移";
         document.getElementById("wordListHeading").textContent = englishLabel + "早見表（" + srcLabel + "）";
         document.getElementById("wordSearch").placeholder = englishLabel + "・日本語・タグ・メモを検索";
-        document.getElementById("wordSearch").setAttribute("aria-label", englishLabel + "・日本語・タグ・メモを検索");
         document.getElementById("bulkHeading").textContent = "【" + srcLabel + "】に" + englishLabel + "を一括登録";
-        document.getElementById("bulkFormatHint").textContent = currentMode === "phrase"
-          ? "1行に1熟語。短縮形式：英熟語 / 意味 / メモ。詳細形式：英熟語 / 意味 / 例文 / 例文和訳 / タグ / メモ。（保存先：" + srcLabel + "）"
-          : "1行に1単語。形式：英単語 / 意味 / 例文 / 例文和訳 / タグ / メモ（タグ・メモは省略可／保存先：" + srcLabel + "）";
-        document.getElementById("bulkInput").placeholder = currentMode === "phrase"
-          ? "例えば\nlook forward to ～ / ～を楽しみに待つ / p210"
-          : "例えば\nbright / 明るい / The room is bright. / その部屋は明るい。 / 101 / p150";
         document.getElementById("bulkAddButton").textContent = srcLabel + "に" + unit + "を登録する";
         document.getElementById("questionCountLabel").firstChild.textContent = "出題" + unit + "数";
-        document.getElementById("testModeHint").textContent = unit + "の意味を思い出して、○・△・×で自分の理解度を記録しよう。";
-        document.getElementById("spellingInput").setAttribute("aria-label", englishLabel + "を入力");
-        document.getElementById("bigIntro").textContent = "登録されている全" + unit + "に挑戦して、成績の変化を見てみよう。";
+        document.getElementById("bigIntro").textContent = "登録されている全" + unit + "に挑戦して、成績の変化を見てみよう。完了するとご褒美でガチャ券1枚ゲット！";
         document.getElementById("startBigTestButton").textContent = "全" + unit + "テストを始める";
         document.getElementById("csvExportButton").textContent = unit + "をCSVで保存";
-        document.getElementById("dataImportHint").textContent = "JSONで英単語・英熟語両方のデータを保存・復元できます。CSVは「" +
-          englishLabel + ",意味,メモ,タグ」または「" + englishLabel + ",意味,メモ,タグ,例文,例文和訳」の順で、現在のタブ（" + srcLabel + "）に追加登録できます。";
         document.getElementById("prioritizeReviewLabel").lastChild.textContent = " 復習対象の" + unit + "を優先して出題する";
         document.getElementById("deleteSamplesButton").textContent = "初期サンプル" + unit + "のみ削除";
         document.getElementById("deleteSamplesButton").disabled = currentMode === "phrase";
@@ -832,12 +1270,12 @@
         bulkDeleteMode = false;
         selectedWordIds = Object.create(null);
         document.getElementById("wordSearch").value = "";
-        document.getElementById("bulkMarkReview").checked = false;
         updateSourceButtons();
         updateModeLabels();
         updateModeCards();
         renderMistakes();
         renderStreak();
+        renderDailyPlan();
         renderWordList();
         updateTestSetup();
         renderBigView();
@@ -845,20 +1283,24 @@
       }
 
       function showView(id) {
-        if (timerHandle) {
-          clearInterval(timerHandle);
-          timerHandle = null;
-        }
+        if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
         document.querySelectorAll(".view").forEach(function (view) { view.classList.remove("active"); });
         var target = document.getElementById(id);
         if (!target) return;
         target.classList.add("active");
         currentView = id;
-        if (id === "homeView") { updateModeCards(); renderMistakes(); renderStreak(); }
+        document.querySelectorAll(".nav-tab").forEach(function (tab) {
+          tab.classList.toggle("active", tab.dataset.view === id);
+        });
+        if (id === "homeView") { updateModeCards(); renderMistakes(); renderStreak(); renderDailyPlan(); }
+        if (id === "mistakesView") { renderMistakes(); }
         if (id === "wordsView") { updateSourceButtons(); updateModeLabels(); renderWordList(); }
         if (id === "testSetupView") updateTestSetup();
         if (id === "bigView") renderBigView();
         if (id === "translateView") startTranslationSession();
+        if (id === "gachaView") renderGachaView();
+        if (id === "hanamaruView") renderHanamaruView();
+        updateGamificationHUD();
         window.scrollTo(0, 0);
       }
 
@@ -890,10 +1332,38 @@
         return days === 1 ? "毎日" : days + "日に1回";
       }
 
+      function formatMeaningWithRedSheet(meaning, memoHtml, useRedSheet) {
+        var content = escapeHTML(meaning) + (memoHtml || "");
+        if (!useRedSheet) return content;
+        return '<span class="red-mask" data-red-toggle title="タップで意味を表示/非表示">' + content + '</span>';
+      }
+
       function renderMistakes() {
         var missed = data.words.filter(function (word) { return word.wrongCount > 0 || word.manualReview; })
           .sort(function (a, b) { return b.wrongCount - a.wrongCount || a.word.localeCompare(b.word); });
-        document.getElementById("mistakeCount").textContent = missed.length + currentUnit();
+        var countText = missed.length + currentCountUnit();
+        document.getElementById("mistakeCount").textContent = countText;
+        document.getElementById("homeMistakeCount").textContent = countText;
+        document.getElementById("navMistakeBadge").textContent = missed.length;
+        document.getElementById("practiceMistakesBtn").disabled = missed.length === 0;
+
+        var redBtn = document.getElementById("mistakeRedSheetBtn");
+        redBtn.textContent = mistakeRedSheet ? "🟥 赤シート：ON（タップで表示）" : "🟥 赤シート：OFF";
+        redBtn.classList.toggle("active", mistakeRedSheet);
+
+        // トップ画面のクイック確認（上位5件）
+        var homeTarget = document.getElementById("homeMistakePreview");
+        if (!missed.length) {
+          homeTarget.innerHTML = '<p class="empty">現在復習対象の' + currentUnit() + 'はありません。素晴らしい！</p>';
+        } else {
+          homeTarget.innerHTML = '<table><thead><tr><th>' + currentEnglishLabel() + '</th><th>意味</th><th>間違い回数</th><th>操作</th></tr></thead><tbody>' +
+            missed.slice(0, 5).map(function (word) {
+              return '<tr><td><strong>' + escapeHTML(word.word) + '</strong>' + speakButton(word.word) + '</td><td>' + escapeHTML(word.meaning) + '</td><td>' + word.wrongCount + '回</td>' +
+                '<td><button type="button" class="btn btn-soft" style="padding:6px 10px; font-size:12px;" data-remove-mistake="' + escapeHTML(word.id) + '">リストから外す</button></td></tr>';
+            }).join("") + '</tbody></table>';
+        }
+
+        // 専用タブの間違えた単語一覧
         var target = document.getElementById("mistakeTable");
         var pageCount = Math.max(1, Math.ceil(missed.length / PAGE_SIZE));
         mistakePage = Math.min(mistakePage, pageCount - 1);
@@ -903,23 +1373,22 @@
           return;
         }
         var pageWords = missed.slice(mistakePage * PAGE_SIZE, (mistakePage + 1) * PAGE_SIZE);
-        target.innerHTML = '<table><thead><tr><th>' + currentEnglishLabel() + '</th><th>意味・メモ</th><th>まちがえた回数</th><th>次回出題ペース</th></tr></thead><tbody>' +
+        target.innerHTML = '<table><thead><tr><th>' + currentEnglishLabel() + '</th><th>意味・メモ</th><th>まちがえた回数</th><th>次回出題ペース</th><th>操作</th></tr></thead><tbody>' +
           pageWords.map(function (word) {
             var memo = word.memo ? '<span class="memo-text">' + escapeHTML(word.memo) + "</span>" : "";
             var marked = word.manualReview ? '<span class="tag-pill">要復習</span>' : "";
             var srcPill = word.source === "dictionary" ? '<span class="source-pill">辞書</span>' : "";
-            return "<tr><td>" + escapeHTML(word.word) + srcPill + marked + "</td><td>" + escapeHTML(word.meaning) + memo +
-              "</td><td>" + word.wrongCount + "回</td><td>" + paceText(word) + "</td></tr>";
+            return "<tr><td><strong>" + escapeHTML(word.word) + "</strong>" + speakButton(word.word) + srcPill + marked + "</td><td>" +
+              formatMeaningWithRedSheet(word.meaning, memo, mistakeRedSheet) +
+              "</td><td>" + word.wrongCount + "回</td><td>" + paceText(word) +
+              '</td><td><button type="button" class="btn btn-soft" style="padding:7px 11px; font-size:12px;" data-remove-mistake="' + escapeHTML(word.id) + '">リストから外す</button></td></tr>';
           }).join("") + "</tbody></table>";
         renderPagination(document.getElementById("mistakePagination"), mistakePage, missed.length, "mistakes");
       }
 
       function renderPagination(container, page, total, kind) {
         var pageCount = Math.ceil(total / PAGE_SIZE);
-        if (pageCount <= 1) {
-          container.innerHTML = "";
-          return;
-        }
+        if (pageCount <= 1) { container.innerHTML = ""; return; }
         container.innerHTML = '<button class="btn btn-soft" type="button" data-page-kind="' + kind + '" data-page-to="' + (page - 1) + '"' +
           (page === 0 ? " disabled" : "") + '>前へ</button><span class="hint">' + (page + 1) + " / " + pageCount + " ページ（全" + total + "語）</span>" +
           '<button class="btn btn-soft" type="button" data-page-kind="' + kind + '" data-page-to="' + (page + 1) + '"' +
@@ -960,22 +1429,59 @@
         goal.classList.toggle("goal-done", todayCount >= 10);
       }
 
+      // 今日のおすすめ学習プラン
+      function renderDailyPlan() {
+        var todayKey = localDateKey(new Date());
+        var todayCount = data.dailyLog && Array.isArray(data.dailyLog[todayKey]) ? data.dailyLog[todayKey].length : 0;
+        var missed = data.words.filter(function (w) { return w.wrongCount > 0 || w.manualReview; });
+        var step1Done = missed.length === 0;
+        var step2Done = todayCount >= 10;
+        var step3Done = data.bigTestHistory.some(function (h) { return h.date && h.date.slice(0, 10) === todayKey; }) || todayCount >= 20;
+
+        var doneCount = (step1Done ? 1 : 0) + (step2Done ? 1 : 0) + (step3Done ? 1 : 0);
+        document.getElementById("planProgressBadge").textContent = doneCount + " / 3 完了";
+
+        var plans = [
+          {
+            done: step1Done,
+            title: step1Done ? "✅ ステップ1：弱点克服クリア！" : "① 間違えた" + currentUnit() + "（" + missed.length + currentCountUnit() + "）を復習しよう",
+            desc: step1Done ? "復習リストの" + currentUnit() + "はすべて解消されています！" : "まずは一番間違えている" + currentUnit() + "からテストで潰そう。",
+            btnText: "弱点テストへ",
+            action: "mistake-test"
+          },
+          {
+            done: step2Done,
+            title: step2Done ? "✅ ステップ2：今日の目標10" + currentCountUnit() + "達成！" : "② 今日の目標10" + currentCountUnit() + "を学習しよう（現在 " + todayCount + " / 10）",
+            desc: "10問テストや英文和訳で毎日の連続記録を伸ばそう。",
+            btnText: "テスト準備へ",
+            action: "test-setup"
+          },
+          {
+            done: step3Done,
+            title: step3Done ? "✅ ステップ3：チャレンジ目標達成！" : "③ 100問100%（+1pt）またはビッグテスト（ガチャ券1枚）に挑戦！",
+            desc: "全問正解で「はなまる💮ガチャ」、さらにポイントを貯めて三國志図鑑を埋めよう！",
+            btnText: "ビッグテストへ",
+            action: "big-test"
+          }
+        ];
+
+        document.getElementById("dailyPlanList").innerHTML = plans.map(function (p) {
+          return '<div class="plan-item ' + (p.done ? "done" : "") + '">' +
+            '<div><div class="plan-title">' + escapeHTML(p.title) + '</div><div class="plan-desc">' + escapeHTML(p.desc) + '</div></div>' +
+            (p.done ? '<span class="badge">達成済</span>' : '<button type="button" class="btn btn-primary" data-plan-action="' + p.action + '">' + escapeHTML(p.btnText) + '</button>') +
+          '</div>';
+        }).join("");
+      }
+
       function compareTagNumbers(a, b) {
         var tagA = String(a.tag || "").trim();
         var tagB = String(b.tag || "").trim();
         var numA = /^\d+(\.\d+)?$/.test(tagA) ? Number(tagA) : NaN;
         var numB = /^\d+(\.\d+)?$/.test(tagB) ? Number(tagB) : NaN;
-        if (!isNaN(numA) && !isNaN(numB)) {
-          if (numA !== numB) return numA - numB;
-        } else if (!isNaN(numA)) {
-          return -1;
-        } else if (!isNaN(numB)) {
-          return 1;
-        } else if (tagA !== tagB) {
-          if (!tagA) return 1;
-          if (!tagB) return -1;
-          return tagA.localeCompare(tagB, "ja");
-        }
+        if (!isNaN(numA) && !isNaN(numB)) { if (numA !== numB) return numA - numB; }
+        else if (!isNaN(numA)) return -1;
+        else if (!isNaN(numB)) return 1;
+        else if (tagA !== tagB) { if (!tagA) return 1; if (!tagB) return -1; return tagA.localeCompare(tagB, "ja"); }
         return 0;
       }
 
@@ -1001,7 +1507,7 @@
         return '<tr class="' + (isSelected && bulkDeleteMode ? "selected-row" : "") + '" data-word-row="' + escapeHTML(word.id) + '">' +
           checkCell +
           '<td class="word-cell">' + escapeHTML(word.word) + speakButton(word.word) +
-          "</td><td>" + escapeHTML(word.meaning) + memo + "</td><td>" + escapeHTML(word.sentence) + speakButton(word.sentence) +
+          "</td><td>" + formatMeaningWithRedSheet(word.meaning, memo, wordRedSheet) + "</td><td>" + escapeHTML(word.sentence) + speakButton(word.sentence) +
           "</td><td>" + escapeHTML(word.translation) + "</td><td>" + tag +
           '</td><td><label class="review-toggle"><input type="checkbox" data-review-word="' + escapeHTML(word.id) + '"' +
           (word.manualReview ? " checked" : "") + '> 要復習</label></td><td><div class="toolbar">' +
@@ -1041,6 +1547,10 @@
       function renderWordList() {
         updateSourceButtons();
         updateBulkDeleteUI();
+        var redBtn = document.getElementById("wordRedSheetBtn");
+        redBtn.textContent = wordRedSheet ? "🟥 赤シート：ON（タップで表示）" : "🟥 赤シート：OFF";
+        redBtn.classList.toggle("active", wordRedSheet);
+
         var filtered = getFilteredSortedSourceWords();
         document.getElementById("wordCount").textContent = filtered.length + currentCountUnit() + " 表示中（全体 " + data.words.length + currentCountUnit() + "）";
         var target = document.getElementById("wordTable");
@@ -1117,7 +1627,7 @@
 
       function beginQuiz(words, limit, isBig) {
         if (!words.length) {
-          window.alert("出題できる" + currentUnit() + "がありません。早見表から登録してください。");
+          window.alert("出題できる" + currentUnit() + "がありません。");
           return;
         }
         quiz = { words: words.slice(), index: 0, correct: 0, timeLimit: limit, remaining: limit, isBig: isBig, graded: false };
@@ -1148,10 +1658,7 @@
       }
 
       function showQuestion() {
-        if (!quiz || quiz.index >= quiz.words.length) {
-          finishQuiz();
-          return;
-        }
+        if (!quiz || quiz.index >= quiz.words.length) { finishQuiz(); return; }
         if (timerHandle) clearInterval(timerHandle);
         quiz.graded = false;
         quiz.remaining = quiz.timeLimit;
@@ -1227,14 +1734,71 @@
         showQuestion();
       }
 
+      function drawHanamaruQuote() {
+        var pool = [];
+        BASE_HANAMARU_QUOTES.forEach(function (item) {
+          for (var i = 0; i < (item.w || 1); i++) pool.push(item);
+        });
+        SECRET_HANAMARU_QUOTES.forEach(function (item) {
+          for (var i = 0; i < (item.w || 1); i++) pool.push(item);
+        });
+        (storageData.gacha.customQuotes || []).forEach(function (item) {
+          pool.push({ q: item.q, s: item.s || "オリジナル", w: 2 });
+          pool.push({ q: item.q, s: item.s || "オリジナル", w: 2 });
+        });
+        return pool[Math.floor(Math.random() * pool.length)];
+      }
+
       function finishQuiz() {
         if (!quiz) return;
         if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
         var completed = quiz;
-        var rate = Math.round(completed.correct / completed.words.length * 100);
+        var totalQ = completed.words.length;
+        var isPerfect = completed.correct === totalQ && totalQ > 0;
+        var rate = Math.round(completed.correct / totalQ * 100);
+
         document.getElementById("resultTitle").textContent = completed.isBig ? "ビッグテスト結果" : currentUnit() + "テスト結果";
-        document.getElementById("resultCount").textContent = completed.correct + " / " + completed.words.length;
+        document.getElementById("resultCount").textContent = completed.correct + " / " + totalQ;
         document.getElementById("resultRate").textContent = "正答率 " + rate + "%";
+
+        // はなまる💮ガチャ判定（100%達成時）
+        var hanamaruBox = document.getElementById("hanamaruResultBox");
+        if (isPerfect) {
+          var pickedQuote = drawHanamaruQuote();
+          document.getElementById("hanamaruQuoteText").textContent = "「" + pickedQuote.q + "」";
+          document.getElementById("hanamaruQuoteSpeaker").textContent = "― " + pickedQuote.s;
+          hanamaruBox.classList.remove("hidden");
+        } else {
+          hanamaruBox.classList.add("hidden");
+        }
+
+        // ポイント＆ガチャ券報酬判定
+        var gacha = storageData.gacha;
+        var rewardMessages = [];
+        if (completed.isBig) {
+          gacha.tickets += 1;
+          rewardMessages.push("🎉 ビッグテスト挑戦のご褒美で【ガチャ券 1枚】を獲得しました！");
+        }
+        if (!completed.isBig && totalQ >= 100 && isPerfect) {
+          gacha.points += 1;
+          rewardMessages.push("💎 100問以上テストで100%達成！【ガチャポイント +1pt】（現在 " + gacha.points + "pt）");
+          while (gacha.points >= 10) {
+            gacha.points -= 10;
+            gacha.tickets += 1;
+            rewardMessages.push("🎟️ 10ポイント達成！【ガチャ券 1枚】に交換されました！");
+          }
+        }
+
+        var rewardBanner = document.getElementById("rewardBanner");
+        if (rewardMessages.length) {
+          rewardBanner.innerHTML = rewardMessages.map(escapeHTML).join("<br>");
+          rewardBanner.classList.remove("hidden");
+        } else {
+          rewardBanner.classList.add("hidden");
+        }
+
+        document.getElementById("resultGachaButton").classList.toggle("hidden", gacha.tickets <= 0);
+
         var bigResults = document.getElementById("bigResultGraph");
         bigResults.classList.toggle("hidden", !completed.isBig);
         document.getElementById("againButton").textContent = completed.isBig ? "もう一度ビッグテスト" : "もう一度" + currentUnit() + "テスト";
@@ -1244,14 +1808,141 @@
             date: new Date().toISOString(),
             attempt: data.bigTestHistory.length + 1,
             correct: completed.correct,
-            total: completed.words.length,
+            total: totalQ,
             rate: rate
           });
-          saveData();
           renderGraph(document.getElementById("resultGraph"), data.bigTestHistory);
         }
+        saveData();
         quiz = null;
         showView("resultView");
+      }
+
+      // 三國志ガチャ＆図鑑描画
+      function renderCardArtHTML(item) {
+        if (item.type === "card") {
+          var c = item.color || "#c93b44";
+          return '<div class="card-art-frame">' +
+            '<img src="' + escapeHTML(item.img) + '" alt="' + escapeHTML(item.charName) + '" onerror="this.style.display=\'none\'">' +
+            '<svg viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg">' +
+              '<defs><radialGradient id="g_' + item.id + '" cx="50%" cy="40%" r="65%"><stop offset="0%" stop-color="' + c + '"/><stop offset="100%" stop-color="#14101f"/></radialGradient></defs>' +
+              '<rect width="300" height="180" fill="url(#g_' + item.id + ')"/>' +
+              '<circle cx="150" cy="82" r="54" fill="none" stroke="#ffd452" stroke-width="2" stroke-dasharray="6 4" opacity="0.7"/>' +
+              '<circle cx="150" cy="82" r="44" fill="rgba(255,212,82,0.14)" stroke="#ffd452" stroke-width="1.5"/>' +
+              '<text x="150" y="96" text-anchor="middle" fill="#fff5d6" font-size="38" font-weight="900" font-family="serif">' + escapeHTML(item.charName) + '</text>' +
+              '<text x="150" y="156" text-anchor="middle" fill="#ffd452" font-size="13" font-weight="700" letter-spacing="2">【SSR】' + escapeHTML(item.sub) + '</text>' +
+            '</svg></div>';
+        }
+        if (item.type === "theme") {
+          var bgMap = { theme_wu: "#c93b44", theme_wei: "#2f62b5", theme_shu: "#238c5c", theme_sakura: "#d64b7e", theme_flame: "#1b7eb8", theme_thunder: "#7842c9", theme_ryofu: "#241938", theme_emperor: "#d49b24" };
+      
+          return '<div class="card-art-frame" style="background:' + col + '; height:100px;">' +
+            '<svg viewBox="0 0 240 100" xmlns="http://www.w3.org/2000/svg">' +
+              '<rect x="14" y="14" width="212" height="72" rx="12" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2"/>' +
+              '<text x="120" y="57" text-anchor="middle" fill="#fff" font-size="18" font-weight="800">🎨 着せ替えテーマ</text>' +
+            '</svg></div>';
+        }
+        if (item.type === "title") {
+          return '<div class="card-art-frame" style="background:linear-gradient(135deg,#3b2608,#6e4910); height:100px;">' +
+            '<svg viewBox="0 0 240 100" xmlns="http://www.w3.org/2000/svg">' +
+              '<text x="120" y="57" text-anchor="middle" fill="#ffe28a" font-size="18" font-weight="900">👑 ' + escapeHTML(item.titleText) + '</text>' +
+            '</svg></div>';
+        }
+        return '<div class="card-art-frame" style="background:linear-gradient(135deg,#2d1b36,#54294a); height:100px;">' +
+          '<svg viewBox="0 0 240 100" xmlns="http://www.w3.org/2000/svg">' +
+            '<text x="120" y="57" text-anchor="middle" fill="#ffd452" font-size="18" font-weight="800">📜 SSR特別名言録</text>' +
+          '</svg></div>';
+      }
+
+      function renderGachaView() {
+        var gacha = storageData.gacha;
+        var remainingCount = GACHA_ITEMS.filter(function (it) { return gacha.unlockedIds.indexOf(it.id) === -1; }).length;
+        document.getElementById("gachaPointStatus").textContent = "現在 " + gacha.points + " / 10 pt";
+        document.getElementById("gachaTicketStatus").textContent = "ガチャ券 " + gacha.tickets + "枚";
+
+        var pullBtn = document.getElementById("pullGachaButton");
+        if (remainingCount === 0) {
+          pullBtn.textContent = "👑 全アイテムコンプリート達成！";
+          pullBtn.disabled = true;
+        } else {
+          pullBtn.textContent = "✨ ガチャを1回引く！（残り未獲得 " + remainingCount + "種）";
+          pullBtn.disabled = gacha.tickets <= 0;
+        }
+
+        document.getElementById("zukanProgressBadge").textContent = gacha.unlockedIds.length + " / " + GACHA_ITEMS.length + " コンプリート";
+
+        var grid = document.getElementById("zukanGrid");
+        grid.innerHTML = GACHA_ITEMS.map(function (item) {
+          var owned = gacha.unlockedIds.indexOf(item.id) !== -1;
+          if (!owned) {
+            return '<div class="zukan-card locked">' +
+              '<div style="font-size:34px; margin-bottom:6px;">🔒</div>' +
+              '<div style="font-weight:900; font-size:16px;">？？？</div>' +
+              '<div class="hint" style="margin-top:4px;">未獲得（シークレット）</div>' +
+            '</div>';
+          }
+          var actionBtn = "";
+          if (item.type === "theme") {
+            var isApplied = gacha.activeTheme === item.id;
+            actionBtn = '<button type="button" class="btn ' + (isApplied ? "btn-soft" : "btn-primary") + '" style="width:100%; margin-top:10px;" data-equip-theme="' + item.id + '">' +
+              (isApplied ? "✅ 適用中" : "🎨 このテーマに着せ替え") + '</button>';
+          } else if (item.type === "title") {
+            var isTitleEquipped = gacha.activeTitleId === item.id;
+            actionBtn = '<button type="button" class="btn ' + (isTitleEquipped ? "btn-soft" : "btn-primary") + '" style="width:100%; margin-top:10px;" data-equip-title="' + item.id + '">' +
+              (isTitleEquipped ? "✅ 装備中" : "👑 この称号を飾る") + '</button>';
+          }
+          return '<div class="zukan-card rarity-' + item.rarity + '">' +
+            '<div>' +
+              '<span class="rarity-badge">' + item.rarity + '</span>' +
+              renderCardArtHTML(item) +
+              '<div style="font-weight:850; font-size:16px; margin-bottom:4px;">' + escapeHTML(item.name) + '</div>' +
+              '<div style="font-size:13px; color:var(--muted);">' + escapeHTML(item.desc) + '</div>' +
+            '</div>' +
+            actionBtn +
+          '</div>';
+        }).join("");
+      }
+
+      function pullGacha() {
+        var gacha = storageData.gacha;
+        if (gacha.tickets <= 0) return;
+        var unowned = GACHA_ITEMS.filter(function (it) { return gacha.unlockedIds.indexOf(it.id) === -1; });
+        if (!unowned.length) return;
+
+        gacha.tickets -= 1;
+        var won = unowned[Math.floor(Math.random() * unowned.length)];
+        gacha.unlockedIds.push(won.id);
+        saveData();
+
+        var stage = document.getElementById("gachaResultStage");
+        stage.innerHTML = '<div style="font-size:13px; font-weight:800; color:#ffd452; letter-spacing:.1em;">✨ NEW ITEM GET! ✨</div>' +
+          '<div style="max-width:300px; margin:12px auto; text-align:left; color:var(--ink);">' +
+            '<div class="zukan-card rarity-' + won.rarity + '">' +
+              '<span class="rarity-badge">' + won.rarity + '</span>' +
+              renderCardArtHTML(won) +
+              '<div style="font-weight:900; font-size:17px;">' + escapeHTML(won.name) + '</div>' +
+              '<div style="font-size:13px; color:var(--muted); margin-top:4px;">' + escapeHTML(won.desc) + '</div>' +
+            '</div>' +
+          '</div>';
+        stage.classList.remove("hidden");
+        renderGachaView();
+      }
+
+      // カスタムはなまるセリフ管理（シークレット完全非表示）
+      function renderHanamaruView() {
+        var list = storageData.gacha.customQuotes || [];
+        document.getElementById("customQuoteCount").textContent = list.length + "件";
+        var container = document.getElementById("customQuoteList");
+        if (!list.length) {
+          container.innerHTML = '<p class="empty">まだオリジナルセリフは登録されていません。上のフォームから好きなセリフを追加してみましょう！</p>';
+          return;
+        }
+        container.innerHTML = list.map(function (item) {
+          return '<div class="custom-quote-item">' +
+            '<div><strong>「' + escapeHTML(item.q) + '」</strong><div class="hint">― ' + escapeHTML(item.s) + '</div></div>' +
+            '<button type="button" class="btn btn-danger" style="padding:6px 11px; font-size:12px;" data-del-quote="' + escapeHTML(item.id) + '">削除</button>' +
+          '</div>';
+        }).join("");
       }
 
       function renderGraph(container, history) {
@@ -1278,8 +1969,7 @@
         points.forEach(function (point) {
           var date = new Date(point.entry.date);
           var label = isNaN(date.getTime()) ? point.entry.date : (date.getMonth() + 1) + "/" + date.getDate();
-          svg += '<circle cx="' + point.x + '" cy="' + point.y + '" r="5" fill="#fff" stroke="#7967e8" stroke-width="3"><title>' +
-            escapeHTML(label + "・" + point.entry.attempt + "回目：" + point.entry.rate + "%") + "</title></circle>";
+          svg += '<circle cx="' + point.x + '" cy="' + point.y + '" r="5" fill="#fff" stroke="#7967e8" stroke-width="3"></circle>';
           svg += '<text x="' + point.x + '" y="' + (height - 46) + '" text-anchor="middle" fill="#566078" font-size="11">' +
             '<tspan x="' + point.x + '" dy="0">' + escapeHTML(label) + '</tspan><tspan x="' + point.x + '" dy="16">(' +
             point.entry.attempt + "回目)</tspan></text>";
@@ -1296,10 +1986,7 @@
         document.getElementById("startBigTestButton").disabled = data.words.length === 0;
         renderGraph(document.getElementById("bigGraph"), data.bigTestHistory);
         var historyTarget = document.getElementById("bigHistory");
-        if (!data.bigTestHistory.length) {
-          historyTarget.innerHTML = "";
-          return;
-        }
+        if (!data.bigTestHistory.length) { historyTarget.innerHTML = ""; return; }
         historyTarget.innerHTML = '<table><thead><tr><th>実施日</th><th>回数</th><th>正答率</th><th>正解数</th></tr></thead><tbody>' +
           data.bigTestHistory.slice().reverse().map(function (entry) {
             var date = new Date(entry.date);
@@ -1350,18 +2037,11 @@
         for (var i = 0; i < line.length; i++) {
           var char = line.charAt(i);
           if (char === '"') {
-            if (quoted && line.charAt(i + 1) === '"') {
-              field += '"';
-              i += 1;
-            } else {
-              quoted = !quoted;
-            }
+            if (quoted && line.charAt(i + 1) === '"') { field += '"'; i += 1; }
+            else quoted = !quoted;
           } else if (char === delimiter && !quoted) {
-            fields.push(field.trim());
-            field = "";
-          } else {
-            field += char;
-          }
+            fields.push(field.trim()); field = "";
+          } else { field += char; }
         }
         if (quoted) throw new Error("引用符が閉じられていません。");
         fields.push(field.trim());
@@ -1381,41 +2061,31 @@
             }
             var item;
             if (headers) {
-              function column(names) {
-                var position = headers.findIndex(function (header) { return names.indexOf(header) !== -1; });
-                return position < 0 ? "" : fields[position] || "";
-              }
+              var col = function (names) {
+                var pos = headers.findIndex(function (h) { return names.indexOf(h) !== -1; });
+                return pos < 0 ? "" : fields[pos] || "";
+              };
               item = {
-                word: column(["英単語", "英熟語", "word", "english"]),
-                meaning: column(["意味", "meaning", "definition", "japanese"]),
-                memo: column(["メモ", "メモ・ページ", "memo", "note", "page"]),
-                tag: column(["タグ", "tag"]),
-                sentence: column(["例文", "sentence", "example"]),
-                translation: column(["例文和訳", "例文の和訳", "translation", "sentence translation"]),
+                word: col(["英単語", "英熟語", "word", "english"]),
+                meaning: col(["意味", "meaning", "definition", "japanese"]),
+                memo: col(["メモ", "メモ・ページ", "memo", "note", "page"]),
+                tag: col(["タグ", "tag"]),
+                sentence: col(["例文", "sentence", "example"]),
+                translation: col(["例文和訳", "例文の和訳", "translation", "sentence translation"]),
                 source: currentWordSource
               };
-            } else if (fields.length === 2) {
-              item = { word: fields[0], meaning: fields[1], source: currentWordSource };
-            } else if (fields.length === 3) {
-              item = { word: fields[0], meaning: fields[1], tag: fields[2], source: currentWordSource };
-            } else if (fields.length === 4) {
-              item = { word: fields[0], meaning: fields[1], memo: fields[2], tag: fields[3], source: currentWordSource };
-            } else if (fields.length === 5) {
-              item = { word: fields[0], meaning: fields[1], tag: fields[2], sentence: fields[3], translation: fields[4], source: currentWordSource };
-            } else if (fields.length === 6) {
-              item = { word: fields[0], meaning: fields[1], memo: fields[2], tag: fields[3], sentence: fields[4], translation: fields[5], source: currentWordSource };
-            } else {
-              errors.push((index + 1) + "行目");
-              return;
-            }
+            } else if (fields.length === 2) item = { word: fields[0], meaning: fields[1], source: currentWordSource };
+            else if (fields.length === 3) item = { word: fields[0], meaning: fields[1], tag: fields[2], source: currentWordSource };
+            else if (fields.length === 4) item = { word: fields[0], meaning: fields[1], memo: fields[2], tag: fields[3], source: currentWordSource };
+            else if (fields.length === 5) item = { word: fields[0], meaning: fields[1], tag: fields[2], sentence: fields[3], translation: fields[4], source: currentWordSource };
+            else if (fields.length === 6) item = { word: fields[0], meaning: fields[1], memo: fields[2], tag: fields[3], sentence: fields[4], translation: fields[5], source: currentWordSource };
+            else { errors.push((index + 1) + "行目"); return; }
             item.sentence = item.sentence || item.word;
             item.translation = item.translation || item.meaning;
             var normalized = normalizeWord(item);
-            if (!normalized) errors.push((index + 1) + "行目（" + currentEnglishLabel() + "と意味は必須）");
+            if (!normalized) errors.push((index + 1) + "行目");
             else rows.push(normalized);
-          } catch (error) {
-            errors.push((index + 1) + "行目（" + error.message + "）");
-          }
+          } catch (error) { errors.push((index + 1) + "行目"); }
         });
         return { rows: rows, errors: errors };
       }
@@ -1426,19 +2096,14 @@
         data.words.forEach(function (word) { existingWords[word.word.toLocaleLowerCase()] = true; });
         rows.forEach(function (word, index) {
           var key = word.word.toLocaleLowerCase();
-          if (existingWords[key]) errors.push((index + 1) + "行目（" + currentEnglishLabel() + "が重複）");
-          else {
-            existingWords[key] = true;
-            added.push(word);
-          }
+          if (existingWords[key]) errors.push((index + 1) + "行目（重複）");
+          else { existingWords[key] = true; added.push(word); }
         });
-        if (added.length) {
-          data.words = data.words.concat(added);
-          saveData();
-        }
+        if (added.length) { data.words = data.words.concat(added); saveData(); }
         return { added: added.length, errors: errors };
       }
 
+      // イベント登録
       document.querySelectorAll("[data-view]").forEach(function (button) {
         button.addEventListener("click", function () { showView(button.dataset.view); });
       });
@@ -1448,12 +2113,52 @@
       document.querySelectorAll("[data-word-source]").forEach(function (button) {
         button.addEventListener("click", function () { switchWordSource(button.dataset.wordSource); });
       });
+      document.getElementById("wordRedSheetBtn").addEventListener("click", function () {
+        wordRedSheet = !wordRedSheet;
+        renderWordList();
+      });
+      document.getElementById("mistakeRedSheetBtn").addEventListener("click", function () {
+        mistakeRedSheet = !mistakeRedSheet;
+        renderMistakes();
+      });
+      document.getElementById("practiceMistakesBtn").addEventListener("click", function () {
+        var missed = data.words.filter(function (w) { return w.wrongCount > 0 || w.manualReview; })
+          .sort(function (a, b) { return b.wrongCount - a.wrongCount; });
+        beginQuiz(missed, 30, false);
+      });
+      document.getElementById("pullGachaButton").addEventListener("click", pullGacha);
+      document.getElementById("resetThemeBtn").addEventListener("click", function () {
+        storageData.gacha.activeTheme = "default";
+        saveData();
+        renderGachaView();
+      });
+      document.getElementById("unequipTitleBtn").addEventListener("click", function () {
+        storageData.gacha.activeTitleId = "";
+        saveData();
+        renderGachaView();
+      });
+      document.getElementById("addCustomQuoteBtn").addEventListener("click", function () {
+        var qInput = document.getElementById("customQuoteInput");
+        var sInput = document.getElementById("customSpeakerInput");
+        var text = qInput.value.trim();
+        if (!text) {
+          document.getElementById("customQuoteNotice").textContent = "セリフ本文を入力してください。";
+          return;
+        }
+        storageData.gacha.customQuotes.push({
+          id: makeId(),
+          q: text,
+          s: sInput.value.trim() || "オリジナル"
+        });
+        saveData();
+        qInput.value = "";
+        sInput.value = "";
+        document.getElementById("customQuoteNotice").textContent = "「" + text + "」をはなまるガチャに追加しました！";
+        renderHanamaruView();
+      });
       document.getElementById("wordSearch").addEventListener("input", function () {
         if (searchTimer) clearTimeout(searchTimer);
-        searchTimer = setTimeout(function () {
-          wordPage = 0;
-          renderWordList();
-        }, 120);
+        searchTimer = setTimeout(function () { wordPage = 0; renderWordList(); }, 120);
       });
       document.querySelectorAll("[data-test-scope]").forEach(function (button) {
         button.addEventListener("click", function () { setTestScope(button.dataset.testScope); });
@@ -1468,6 +2173,29 @@
       document.querySelectorAll("[data-direction]").forEach(function (button) {
         button.addEventListener("click", function () { setQuizDirection(button.dataset.direction); });
       });
+      document.getElementById("startTestButton").addEventListener("click", startRegularTest);
+      document.getElementById("startBigTestButton").addEventListener("click", function () {
+        beginQuiz(shuffle(data.words), Number(document.getElementById("bigTimeLimit").value), true);
+      });
+      document.getElementById("quitQuizButton").addEventListener("click", function () {
+        if (window.confirm("テストを中断してトップへ戻りますか？")) { quiz = null; showView("homeView"); }
+      });
+      document.getElementById("showAnswerButton").addEventListener("click", revealAnswer);
+      document.getElementById("checkSpellingButton").addEventListener("click", function () {
+        if (!quiz) return;
+        var input = document.getElementById("spellingInput").value.trim().toLowerCase();
+        var ans = quiz.words[quiz.index].word.trim().toLowerCase();
+        document.getElementById("spellingFeedback").textContent = input === ans ? "⭕ スペル正解！" : "❌ 惜しい！答えを確認しよう";
+        revealAnswer();
+      });
+      document.querySelectorAll("[data-grade]").forEach(function (btn) {
+        btn.addEventListener("click", function () { gradeQuestion(btn.dataset.grade); });
+      });
+      document.getElementById("resultHomeButton").addEventListener("click", function () { showView("homeView"); });
+      document.getElementById("againButton").addEventListener("click", function () {
+        if (this.dataset.mode === "big") beginQuiz(shuffle(data.words), Number(document.getElementById("bigTimeLimit").value), true);
+        else startRegularTest();
+      });
       document.getElementById("toggleBulkDeleteButton").addEventListener("click", function () {
         bulkDeleteMode = !bulkDeleteMode;
         if (!bulkDeleteMode) selectedWordIds = Object.create(null);
@@ -1480,8 +2208,7 @@
       });
       document.getElementById("selectPageWordsButton").addEventListener("click", function () {
         var filtered = getFilteredSortedSourceWords();
-        var pageWords = filtered.slice(wordPage * PAGE_SIZE, (wordPage + 1) * PAGE_SIZE);
-        pageWords.forEach(function (word) { selectedWordIds[word.id] = true; });
+        filtered.slice(wordPage * PAGE_SIZE, (wordPage + 1) * PAGE_SIZE).forEach(function (w) { selectedWordIds[w.id] = true; });
         renderWordList();
       });
       document.getElementById("clearSelectedWordsButton").addEventListener("click", function () {
@@ -1491,178 +2218,156 @@
       document.getElementById("confirmBulkDeleteButton").addEventListener("click", function () {
         var ids = Object.keys(selectedWordIds);
         if (!ids.length) return;
-        if (!window.confirm("選択した " + ids.length + currentCountUnit() + " をまとめて削除しますか？この操作は取り消せません。")) return;
-        data.words = data.words.filter(function (word) { return !selectedWordIds[word.id]; });
-        if (editWordId && selectedWordIds[editWordId]) editWordId = null;
+        if (!window.confirm("選択した " + ids.length + currentCountUnit() + " をまとめて削除しますか？")) return;
+        data.words = data.words.filter(function (w) { return !selectedWordIds[w.id]; });
         selectedWordIds = Object.create(null);
         bulkDeleteMode = false;
         saveData();
         renderWordList();
         renderMistakes();
-        updateTestSetup();
         updateModeCards();
       });
+
+      document.addEventListener("change", function (event) {
+        var selBox = event.target.closest("[data-select-word]");
+        if (selBox) {
+          if (selBox.checked) selectedWordIds[selBox.dataset.selectWord] = true;
+          else delete selectedWordIds[selBox.dataset.selectWord];
+          updateBulkDeleteUI();
+        }
+        var revBox = event.target.closest("[data-review-word]");
+        if (revBox) {
+          var w = data.words.find(function (item) { return item.id === revBox.dataset.reviewWord; });
+          if (w) { w.manualReview = revBox.checked; saveData(); renderMistakes(); updateModeCards(); }
+        }
+      });
+
       document.addEventListener("click", function (event) {
+        var redToggle = event.target.closest("[data-red-toggle]");
+        if (redToggle) redToggle.classList.toggle("revealed");
+
+        var planBtn = event.target.closest("[data-plan-action]");
+        if (planBtn) {
+          var act = planBtn.dataset.planAction;
+          if (act === "mistake-test") {
+            var missed = data.words.filter(function (w) { return w.wrongCount > 0 || w.manualReview; });
+            beginQuiz(missed, 30, false);
+          } else if (act === "test-setup") showView("testSetupView");
+          else if (act === "big-test") showView("bigView");
+        }
+
+        var remMistake = event.target.closest("[data-remove-mistake]");
+        if (remMistake) {
+          var mw = data.words.find(function (w) { return w.id === remMistake.dataset.removeMistake; });
+          if (mw) {
+            mw.wrongCount = 0;
+            mw.manualReview = false;
+            mw.lastMissedAt = null;
+            saveData();
+            renderMistakes();
+            renderWordList();
+            updateModeCards();
+            renderDailyPlan();
+          }
+        }
+
+        var equipTheme = event.target.closest("[data-equip-theme]");
+        if (equipTheme) {
+          storageData.gacha.activeTheme = equipTheme.dataset.equipTheme;
+          saveData();
+          renderGachaView();
+        }
+        var equipTitle = event.target.closest("[data-equip-title]");
+        if (equipTitle) {
+          storageData.gacha.activeTitleId = equipTitle.dataset.equipTitle;
+          saveData();
+          renderGachaView();
+        }
+        var delQuote = event.target.closest("[data-del-quote]");
+        if (delQuote) {
+          storageData.gacha.customQuotes = storageData.gacha.customQuotes.filter(function (q) { return q.id !== delQuote.dataset.delQuote; });
+          saveData();
+          renderHanamaruView();
+        }
+
         var speakTarget = event.target.closest("[data-speak]");
         if (speakTarget) speakEnglish(speakTarget.dataset.speak);
+
         var pageButton = event.target.closest("[data-page-kind]");
         if (pageButton && !pageButton.disabled) {
-          if (pageButton.dataset.pageKind === "words") wordPage = Number(pageButton.dataset.pageTo);
-          else mistakePage = Number(pageButton.dataset.pageTo);
-          if (pageButton.dataset.pageKind === "words") renderWordList();
-          else renderMistakes();
+          if (pageButton.dataset.pageKind === "words") { wordPage = Number(pageButton.dataset.pageTo); renderWordList(); }
+          else { mistakePage = Number(pageButton.dataset.pageTo); renderMistakes(); }
         }
         var editButton = event.target.closest("[data-edit-word]");
-        if (editButton) {
-          editWordId = editButton.dataset.editWord;
-          renderWordList();
-        }
+        if (editButton) { editWordId = editButton.dataset.editWord; renderWordList(); }
         var cancelButton = event.target.closest("[data-cancel-edit]");
-        if (cancelButton) {
-          editWordId = null;
-          renderWordList();
-        }
+        if (cancelButton) { editWordId = null; renderWordList(); }
         var deleteButton = event.target.closest("[data-delete-word]");
         if (deleteButton) {
-          var deleteWord = data.words.find(function (word) { return word.id === deleteButton.dataset.deleteWord; });
-          if (deleteWord && window.confirm("「" + deleteWord.word + "」を削除しますか？この操作は取り消せません。")) {
-            data.words = data.words.filter(function (word) { return word.id !== deleteWord.id; });
-            delete selectedWordIds[deleteWord.id];
-            if (editWordId === deleteWord.id) editWordId = null;
-            saveData();
-            renderWordList();
-            renderMistakes();
-            updateTestSetup();
-            updateModeCards();
+          var dw = data.words.find(function (w) { return w.id === deleteButton.dataset.deleteWord; });
+          if (dw && window.confirm("「" + dw.word + "」を削除しますか？")) {
+            data.words = data.words.filter(function (w) { return w.id !== dw.id; });
+            if (editWordId === dw.id) editWordId = null;
+            saveData(); renderWordList(); renderMistakes(); updateModeCards();
           }
         }
         var saveButton = event.target.closest("[data-save-edit]");
         if (saveButton) {
           var row = saveButton.closest(".edit-row");
-          var edited = {};
-          row.querySelectorAll("[data-edit-field]").forEach(function (input) {
-            edited[input.dataset.editField] = input.type === "checkbox" ? input.checked : input.value.trim();
-          });
-          if (!edited.word || !edited.meaning || !edited.sentence || !edited.translation) {
-            window.alert("英単語・意味・例文・和訳を入力してください。");
-            return;
+          var targetWord = data.words.find(function (w) { return w.id === saveButton.dataset.saveEdit; });
+          if (row && targetWord) {
+            var wVal = row.querySelector('[data-edit-field="word"]').value.trim();
+            var mVal = row.querySelector('[data-edit-field="meaning"]').value.trim();
+            if (wVal && mVal) {
+              targetWord.word = wVal;
+              targetWord.meaning = mVal;
+              targetWord.sentence = row.querySelector('[data-edit-field="sentence"]').value.trim() || wVal;
+              targetWord.translation = row.querySelector('[data-edit-field="translation"]').value.trim() || mVal;
+              targetWord.tag = row.querySelector('[data-edit-field="tag"]').value.trim();
+              targetWord.memo = row.querySelector('[data-edit-field="memo"]').value.trim();
+              targetWord.source = row.querySelector('[data-edit-field="source"]').value === "dictionary" ? "dictionary" : "text";
+              targetWord.manualReview = row.querySelector('[data-edit-field="manualReview"]').checked;
+              editWordId = null;
+              saveData(); renderWordList(); renderMistakes(); updateModeCards();
+            }
           }
-          var original = data.words.find(function (word) { return word.id === saveButton.dataset.saveEdit; });
-          if (!original) return;
-          original.word = edited.word;
-          original.meaning = edited.meaning;
-          original.sentence = edited.sentence;
-          original.translation = edited.translation;
-          original.tag = edited.tag || "";
-          original.memo = edited.memo || "";
-          original.source = edited.source === "dictionary" ? "dictionary" : "text";
-          original.manualReview = edited.manualReview === true;
-          editWordId = null;
-          saveData();
-          renderWordList();
-          renderMistakes();
         }
       });
-      document.addEventListener("change", function (event) {
-        var selectBox = event.target.closest("[data-select-word]");
-        if (selectBox) {
-          var id = selectBox.dataset.selectWord;
-          if (selectBox.checked) selectedWordIds[id] = true;
-          else delete selectedWordIds[id];
-          var tr = selectBox.closest("tr");
-          if (tr) tr.classList.toggle("selected-row", selectBox.checked);
-          updateBulkDeleteUI();
-          return;
-        }
-        var reviewToggle = event.target.closest("[data-review-word]");
-        if (!reviewToggle) return;
-        var word = data.words.find(function (item) { return item.id === reviewToggle.dataset.reviewWord; });
-        if (!word) return;
-        word.manualReview = reviewToggle.checked;
-        saveData();
-        renderWordList();
-        renderMistakes();
-      });
-      document.getElementById("startTestButton").addEventListener("click", startRegularTest);
-      document.getElementById("startBigTestButton").addEventListener("click", function () {
-        beginQuiz(shuffle(data.words), Number(document.getElementById("bigTimeLimit").value), true);
-      });
-      document.getElementById("showAnswerButton").addEventListener("click", revealAnswer);
-      document.getElementById("quizSpeakButton").addEventListener("click", function () {
-        if (this.dataset.speak) speakEnglish(this.dataset.speak);
-      });
-      document.getElementById("checkSpellingButton").addEventListener("click", function () {
-        if (!quiz || quizDirection !== "ja-en") return;
-        var answer = quiz.words[quiz.index].word;
-        var input = document.getElementById("spellingInput").value.trim();
-        var feedback = document.getElementById("spellingFeedback");
-        feedback.textContent = input.toLowerCase() === answer.toLowerCase() ? "正解です！" : "もう一度考えてから、答えを確認してみましょう。";
-        revealAnswer();
-      });
-      document.getElementById("spellingInput").addEventListener("keydown", function (event) {
-        if (event.key === "Enter") document.getElementById("checkSpellingButton").click();
-      });
-      document.querySelectorAll("[data-grade]").forEach(function (button) {
-        button.addEventListener("click", function () { gradeQuestion(button.dataset.grade); });
-      });
-      document.getElementById("quitQuizButton").addEventListener("click", function () {
-        if (window.confirm("このテストを中断しますか？今回の途中結果は保存されません。")) {
-          quiz = null;
-          showView("homeView");
-        } else if (quiz) {
-          showView("quizView");
-          showQuestion();
-        }
-      });
-      document.getElementById("resultHomeButton").addEventListener("click", function () { showView("homeView"); });
-      document.getElementById("againButton").addEventListener("click", function () {
-        var mode = document.getElementById("againButton").dataset.mode;
-        if (mode === "big") beginQuiz(shuffle(data.words), Number(document.getElementById("bigTimeLimit").value), true);
-        else showView("testSetupView");
-      });
+
       document.getElementById("bulkAddButton").addEventListener("click", function () {
         var textarea = document.getElementById("bulkInput");
-        var lines = textarea.value.split(/\r?\n/).map(function (line) { return line.trim(); }).filter(Boolean);
-        var added = [], errors = [];
+        var lines = textarea.value.split(/\r?\n/).filter(function (l) { return l.trim(); });
+        if (!lines.length) return;
         var existingWords = Object.create(null);
-        data.words.forEach(function (word) { existingWords[word.word.toLocaleLowerCase()] = true; });
+        data.words.forEach(function (w) { existingWords[w.word.toLocaleLowerCase()] = true; });
+        var added = [], errors = [];
         lines.forEach(function (line, index) {
-          var fields = line.split("/").map(function (field) { return field.trim(); });
-          var shortPhrase = currentMode === "phrase" && fields.length === 3;
-          if ((!shortPhrase && (fields.length < 4 || fields.length > 6 || fields.slice(0, 4).some(function (field) { return !field; }))) ||
-              (shortPhrase && (!fields[0] || !fields[1]))) {
-            errors.push((index + 1) + "行目");
-            return;
-          }
+          var fields = line.split("/").map(function (f) { return f.trim(); });
+          if (fields.length < 2 || !fields[0] || !fields[1]) { errors.push((index + 1) + "行目"); return; }
+          var shortPhrase = currentMode === "phrase" && fields.length <= 3;
           var item = normalizeWord({
             word: fields[0],
             meaning: fields[1],
-            sentence: shortPhrase ? fields[0] : fields[2],
-            translation: shortPhrase ? fields[1] : fields[3],
+            sentence: shortPhrase ? fields[0] : (fields[2] || fields[0]),
+            translation: shortPhrase ? fields[1] : (fields[3] || fields[1]),
             tag: shortPhrase ? "" : (fields[4] || ""),
             memo: shortPhrase ? (fields[2] || "") : (fields[5] || ""),
             source: currentWordSource,
             manualReview: document.getElementById("bulkMarkReview").checked
           });
           var key = item.word.toLocaleLowerCase();
-          if (existingWords[key]) {
-            errors.push((index + 1) + "行目（" + currentEnglishLabel() + "が重複）");
-          } else {
-            existingWords[key] = true;
-            added.push(item);
-          }
+          if (existingWords[key]) errors.push((index + 1) + "行目（重複）");
+          else { existingWords[key] = true; added.push(item); }
         });
         if (added.length) {
           data.words = data.words.concat(added);
-          saveData();
-          textarea.value = "";
-          renderWordList();
-          updateModeCards();
+          saveData(); textarea.value = ""; renderWordList(); updateModeCards();
         }
         var notice = currentSourceLabel() + "に" + added.length + currentCountUnit() + "を登録しました。";
         if (errors.length) notice += " 登録できなかった行：" + errors.join("、") + "。";
         document.getElementById("bulkNotice").textContent = notice;
       });
+
       document.getElementById("backupButton").addEventListener("click", function () {
         if (!saveData()) return;
         var blob = new Blob([JSON.stringify(storageData, null, 2)], { type: "application/json;charset=utf-8" });
@@ -1670,51 +2375,38 @@
         var link = document.createElement("a");
         link.href = url;
         link.download = "kotoba-lab-backup-" + new Date().toISOString().slice(0, 10) + ".json";
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
+        document.body.appendChild(link); link.click(); link.remove();
         setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
         document.getElementById("backupNotice").textContent = "バックアップファイルを作成しました。";
       });
+
       document.getElementById("deleteSamplesButton").addEventListener("click", function () {
         var unit = currentUnit();
-        var sampleCount = data.words.filter(function (word) { return word.isSample; }).length;
-        if (!sampleCount) {
-          document.getElementById("backupNotice").textContent = "削除できる初期サンプル" + unit + "はありません。";
-          return;
-        }
-        if (!window.confirm("初期サンプル" + unit + " " + sampleCount + currentCountUnit() + "のみを削除しますか？学習履歴とほかの登録内容は残ります。")) return;
-        data.words = data.words.filter(function (word) { return !word.isSample; });
-        editWordId = null;
-        saveData();
-        renderWordList();
-        renderMistakes();
-        updateTestSetup();
-        updateModeCards();
+        var sampleCount = data.words.filter(function (w) { return w.isSample; }).length;
+        if (!sampleCount) { document.getElementById("backupNotice").textContent = "削除できる初期サンプル" + unit + "はありません。"; return; }
+        if (!window.confirm("初期サンプル" + unit + " " + sampleCount + currentCountUnit() + "のみを削除しますか？")) return;
+        data.words = data.words.filter(function (w) { return !w.isSample; });
+        saveData(); renderWordList(); renderMistakes(); updateModeCards();
         document.getElementById("backupNotice").textContent = "初期サンプル" + unit + "を" + sampleCount + currentCountUnit() + "削除しました。";
       });
+
       document.getElementById("csvExportButton").addEventListener("click", function () {
-        function csvField(value) {
-          return '"' + String(value || "").replace(/"/g, '""') + '"';
-        }
+        var csvField = function (v) { return '"' + String(v || "").replace(/"/g, '""') + '"'; };
         var lines = [[currentEnglishLabel(), "意味", "メモ", "タグ", "例文", "例文和訳"].map(csvField).join(",")];
-        data.words.forEach(function (word) {
-          lines.push([word.word, word.meaning, word.memo || "", word.tag || "", word.sentence, word.translation].map(csvField).join(","));
+        data.words.forEach(function (w) {
+          lines.push([w.word, w.meaning, w.memo || "", w.tag || "", w.sentence, w.translation].map(csvField).join(","));
         });
         var blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
         var url = URL.createObjectURL(blob);
         var link = document.createElement("a");
         link.href = url;
         link.download = "kotoba-lab-" + (currentMode === "phrase" ? "phrases" : "words") + "-" + new Date().toISOString().slice(0, 10) + ".csv";
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
+        document.body.appendChild(link); link.click(); link.remove();
         setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
         document.getElementById("backupNotice").textContent = currentUnit() + "データをCSVで保存しました。";
       });
-      document.getElementById("restoreButton").addEventListener("click", function () {
-        document.getElementById("restoreInput").click();
-      });
+
+      document.getElementById("restoreButton").addEventListener("click", function () { document.getElementById("restoreInput").click(); });
       document.getElementById("restoreInput").addEventListener("change", function (event) {
         var file = event.target.files && event.target.files[0];
         if (!file) return;
@@ -1722,52 +2414,34 @@
         reader.onload = function () {
           try {
             var restored = normalizeData(JSON.parse(String(reader.result)));
-            if (!window.confirm("英単語・英熟語両方の現在のデータをバックアップ内容に置き換えます。よろしいですか？")) return;
+            if (!window.confirm("現在のデータをバックアップ内容に置き換えます。よろしいですか？")) return;
             storageData = restored;
             currentMode = restored.activeMode;
             data = storageData.decks[currentMode];
-            if (!saveData()) return;
-            updateSourceButtons();
-            updateModeLabels();
-            updateModeCards();
-            wordPage = 0;
-            mistakePage = 0;
-            renderWordList();
-            renderMistakes();
-            renderStreak();
+            saveData();
+            updateSourceButtons(); updateModeLabels(); updateModeCards();
+            wordPage = 0; mistakePage = 0;
+            renderWordList(); renderMistakes(); renderStreak(); renderDailyPlan();
             document.getElementById("backupNotice").textContent = "データを復元しました。";
           } catch (error) {
             document.getElementById("backupNotice").textContent = "復元できませんでした：" + error.message;
-          } finally {
-            event.target.value = "";
-          }
-        };
-        reader.onerror = function () {
-          document.getElementById("backupNotice").textContent = "ファイルを読み込めませんでした。";
-          event.target.value = "";
+          } finally { event.target.value = ""; }
         };
         reader.readAsText(file);
       });
+
       document.getElementById("importFileButton").addEventListener("click", function () {
         var input = document.getElementById("importFile");
         var file = input.files && input.files[0];
-        if (!file) {
-          document.getElementById("backupNotice").textContent = "追加するCSVまたはテキストファイルを選択してください。";
-          return;
-        }
+        if (!file) { document.getElementById("backupNotice").textContent = "ファイルを選択してください。"; return; }
         var reader = new FileReader();
         reader.onload = function () {
           var parsed = importWordRows(String(reader.result || "").replace(/^\uFEFF/, ""));
           var result = appendImportedWords(parsed.rows);
-          renderWordList();
-          updateModeCards();
+          renderWordList(); updateModeCards();
           var errors = parsed.errors.concat(result.errors);
           document.getElementById("backupNotice").textContent = currentSourceLabel() + "に" + result.added + currentCountUnit() + "を追加しました。" +
             (errors.length ? " 確認が必要な行：" + errors.join("、") + "。" : "");
-          input.value = "";
-        };
-        reader.onerror = function () {
-          document.getElementById("backupNotice").textContent = "ファイルを読み込めませんでした。";
           input.value = "";
         };
         reader.readAsText(file);
@@ -1781,9 +2455,10 @@
       updateSourceButtons();
       updateModeLabels();
       updateModeCards();
+      updateGamificationHUD();
       renderMistakes();
       renderStreak();
+      renderDailyPlan();
     }());
   </script>
 </body>
-</html>
