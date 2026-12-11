@@ -107,6 +107,33 @@
     }
     .lock-card .btn { width: 100%; }
     .lock-error { min-height: 24px; margin-top: 10px !important; color: #b4425a !important; font-size: 13px; }
+
+    /* 起動時モード選択オーバーレイ */
+    .mode-select-overlay {
+      position: fixed; inset: 0; z-index: 25; display: grid; place-items: center;
+      padding: 20px; background: rgba(20, 24, 42, .68); backdrop-filter: blur(8px);
+    }
+    body:not(.authenticated) .mode-select-overlay { display: none; }
+    .mode-select-modal {
+      width: min(100%, 560px); padding: clamp(24px, 5vw, 38px); border-radius: 28px;
+      background: var(--paper); border: 2px solid var(--line); box-shadow: 0 24px 60px rgba(0, 0, 0, .28);
+      text-align: center; animation: popIn .3s ease-out;
+    }
+    .mode-select-modal h2 { margin: 6px 0 8px; font-size: clamp(22px, 4vw, 28px); }
+    .mode-select-cards {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 22px;
+    }
+    .mode-select-card {
+      padding: 24px 16px; border-radius: 22px; border: 2px solid var(--line); text-align: center;
+      transition: transform .15s, border-color .15s, box-shadow .15s;
+    }
+    .mode-select-card:hover { transform: translateY(-4px); border-color: var(--purple); box-shadow: 0 14px 28px rgba(121, 103, 232, .22); }
+    .mode-select-card.word-card { background: var(--blue); color: var(--ink); }
+    .mode-select-card.phrase-card { background: var(--mint); color: var(--ink); }
+    .mode-select-card .big-icon { font-size: 42px; display: block; margin-bottom: 10px; }
+    .mode-select-card strong { display: block; font-size: 20px; margin-bottom: 6px; }
+    .mode-select-card span { display: block; font-size: 13px; color: var(--muted); }
+
     button, input, select, textarea { font: inherit; }
     button { cursor: pointer; }
     .app { width: min(1080px, calc(100% - 32px)); margin: 0 auto; padding: 24px 0 64px; }
@@ -124,14 +151,25 @@
       background: linear-gradient(135deg, #fff2c9, #ffe0a3); color: #7a4f00; border: 1px solid #f0c975;
       font-size: 12px; font-weight: 800; letter-spacing: .04em;
     }
-    .gacha-hud {
-      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    .mode-pill-badge {
+      display: inline-flex; align-items: center; padding: 3px 11px; border-radius: 999px;
+      background: var(--hero-end); color: var(--purple-dark); border: 1px solid var(--line);
+      font-size: 12px; font-weight: 800;
     }
+    .gacha-hud { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .hud-pill {
       display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px;
       background: var(--paper); border: 1px solid var(--line); font-size: 13px; font-weight: 800;
       box-shadow: 0 4px 12px rgba(0,0,0,.04);
     }
+    .mode-switch-header-btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px;
+      background: var(--purple); color: #fff; border: 0; font-size: 13px; font-weight: 800;
+      box-shadow: 0 4px 12px rgba(121, 103, 232, .25); transition: transform .15s;
+    }
+    body[data-theme="theme_ryofu"] .mode-switch-header-btn { color: #14111d; }
+    .mode-switch-header-btn:hover { transform: translateY(-1px); }
+
     .top-nav {
       display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; padding: 8px;
       background: var(--paper); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow);
@@ -155,7 +193,30 @@
       background: var(--paper); border: 1px solid var(--line); border-radius: 22px;
       padding: clamp(19px, 4vw, 30px); box-shadow: var(--shadow); margin: 0 0 22px;
     }
-    .hero { padding: clamp(24px, 5vw, 38px); background: linear-gradient(130deg, var(--paper) 45%, var(--hero-end)); }
+
+    /* 三國志 1日1回 出陣メッセージバー */
+    .daily-dispatch-bar {
+      padding: 18px 22px; border-radius: 20px; margin-bottom: 20px;
+      background: linear-gradient(130deg, var(--paper) 45%, var(--hero-end));
+      border: 1.5px solid var(--line); box-shadow: var(--shadow);
+    }
+    .daily-dispatch-bar.streak-gold {
+      background: linear-gradient(135deg, #fff9e6, #ffedb3);
+      border: 2px solid #e6b43c; color: #3d2800;
+      box-shadow: 0 12px 30px rgba(230, 180, 60, .25);
+    }
+    .dispatch-top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;
+    }
+    .dispatch-label {
+      font-size: 11px; font-weight: 900; letter-spacing: .12em; color: var(--purple-dark);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .daily-dispatch-bar.streak-gold .dispatch-label { color: #966300; }
+    .dispatch-quote { font-size: clamp(15px, 2.6vw, 18px); font-weight: 850; line-height: 1.55; margin: 4px 0; }
+    .dispatch-speaker { font-size: 13px; font-weight: 750; color: var(--muted); }
+    .daily-dispatch-bar.streak-gold .dispatch-speaker { color: #825600; }
+
     .eyebrow { color: var(--purple-dark); font-size: 12px; font-weight: 800; letter-spacing: .12em; }
     h2 { margin: 4px 0 8px; font-size: clamp(22px, 4vw, 30px); line-height: 1.35; }
     h3 { margin: 0 0 14px; font-size: 19px; }
@@ -170,27 +231,21 @@
     .plan-item.done { opacity: .7; background: rgba(22, 119, 84, .08); }
     .plan-title { font-weight: 800; font-size: 15px; }
     .plan-desc { font-size: 13px; color: var(--muted); }
-    .mode-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 20px 0 24px; }
+
+    /* トップ最上部の3大テストカード */
+    .mode-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0 0 22px; }
     .mode-button {
-      min-height: 133px; padding: 20px 16px; border: 1px solid transparent; border-radius: 20px;
+      min-height: 140px; padding: 22px 20px; border: 1px solid transparent; border-radius: 20px;
       color: var(--ink); text-align: left; box-shadow: var(--shadow); transition: transform .15s, box-shadow .15s;
     }
     .mode-button:hover { transform: translateY(-3px); box-shadow: 0 16px 30px rgba(48, 57, 91, .13); }
-    .mode-button .icon { display: block; font-size: 28px; margin-bottom: 10px; }
-    .mode-button strong { display: block; font-size: 18px; }
-    .mode-button small { color: var(--muted); }
-    .mode-words { background: var(--mint); }
+    .mode-button .icon { display: block; font-size: 32px; margin-bottom: 10px; }
+    .mode-button strong { display: block; font-size: 20px; margin-bottom: 4px; }
+    .mode-button small { color: var(--muted); font-size: 13px; }
     .mode-test { background: var(--yellow); }
     .mode-big { background: var(--pink); }
     .mode-translate { background: var(--blue); }
-    .deck-mode-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 20px 0 8px; }
-    .deck-mode-button { min-height: 100px; padding: 18px 22px; border: 2px solid transparent; border-radius: 20px; color: var(--ink); text-align: left; box-shadow: var(--shadow); transition: transform .15s, box-shadow .15s, border-color .15s; }
-    .deck-mode-button:hover { transform: translateY(-2px); }
-    .deck-mode-button.selected { border-color: var(--purple); box-shadow: 0 10px 24px rgba(121, 103, 232, .18); }
-    .deck-mode-word { background: var(--blue); }
-    .deck-mode-phrase { background: var(--mint); }
-    .deck-mode-button strong { display: block; font-size: 19px; }
-    .deck-mode-button small { display: block; margin-top: 5px; color: var(--muted); }
+
     .source-switch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0 16px; }
     .source-switch-btn {
       padding: 13px 16px; border: 2px solid var(--line); border-radius: 15px; background: var(--paper);
@@ -238,9 +293,7 @@
       transition: background .15s, color .15s;
     }
     .red-mask * { color: transparent !important; }
-    .red-mask.revealed {
-      background: rgba(224, 49, 72, .12); color: inherit !important;
-    }
+    .red-mask.revealed { background: rgba(224, 49, 72, .12); color: inherit !important; }
     .red-mask.revealed * { color: inherit !important; }
     .back { margin: 0 0 16px; }
     .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; max-width: 650px; margin: 20px 0; }
@@ -279,17 +332,33 @@
     .grade-almost { color: #946200; background: #fff2c9; }
     .grade-wrong { color: #b4425a; background: #ffe6ee; }
     .result-number { color: var(--purple-dark); font-size: clamp(34px, 8vw, 54px); font-weight: 850; margin: 14px 0 0; }
+
+    /* 11段階三國志フィードバックボックス */
     .hanamaru-box {
-      max-width: 620px; margin: 20px auto; padding: 22px 20px; border-radius: 22px;
+      max-width: 640px; margin: 20px auto; padding: 24px 22px; border-radius: 22px;
       background: linear-gradient(135deg, #fff5f7, #fff8e6); border: 2px solid #ff9eb0;
       color: #4a1c24; box-shadow: 0 12px 30px rgba(214, 69, 98, .15); animation: popIn .4s ease-out;
     }
+    .hanamaru-box.tier-mid {
+      background: linear-gradient(135deg, #f0f6ff, #f6f0ff); border-color: #9ab8f5; color: #1e2d4a;
+      box-shadow: 0 12px 30px rgba(47, 98, 181, .14);
+    }
+    .hanamaru-box.tier-low {
+      background: linear-gradient(135deg, #fff7eb, #ffeef0); border-color: #f0b27a; color: #4a2810;
+      box-shadow: 0 12px 30px rgba(184, 102, 27, .14);
+    }
     @keyframes popIn { 0% { transform: scale(.85); opacity: 0; } 70% { transform: scale(1.03); } 100% { transform: scale(1); opacity: 1; } }
-    .hanamaru-stamp { font-size: 54px; line-height: 1.1; margin-bottom: 6px; }
-    .hanamaru-quote { font-size: 18px; font-weight: 850; margin: 10px 0 6px; line-height: 1.5; }
-    .hanamaru-speaker { font-size: 13px; font-weight: 700; color: #b4425a; }
+    .hanamaru-stamp { font-size: 50px; line-height: 1.1; margin-bottom: 6px; }
+    .hanamaru-rank { font-size: 13px; font-weight: 900; letter-spacing: .1em; color: #b4425a; }
+    .hanamaru-box.tier-mid .hanamaru-rank { color: #2f62b5; }
+    .hanamaru-box.tier-low .hanamaru-rank { color: #b85d19; }
+    .hanamaru-quote { font-size: 18px; font-weight: 850; margin: 10px 0 6px; line-height: 1.55; }
+    .hanamaru-speaker { font-size: 13px; font-weight: 750; color: #8c2d40; }
+    .hanamaru-box.tier-mid .hanamaru-speaker { color: #244b8a; }
+    .hanamaru-box.tier-low .hanamaru-speaker { color: #8c4510; }
+
     .reward-banner {
-      max-width: 620px; margin: 14px auto; padding: 14px 18px; border-radius: 16px;
+      max-width: 640px; margin: 14px auto; padding: 14px 18px; border-radius: 16px;
       background: linear-gradient(135deg, #fff2c9, #ffe4a3); border: 1px solid #e8bd5a;
       color: #5e3d00; font-weight: 800;
     }
@@ -305,8 +374,8 @@
     .word-list td.word-cell { font-weight: 800; }
     .notice { min-height: 24px; color: var(--purple-dark); font-size: 14px; font-weight: 700; }
     .status-line { margin-top: 10px; color: var(--muted); font-size: 13px; }
-    .study-stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 19px; }
-    .stat-pill { display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); color: var(--purple-dark); font-weight: 750; font-size: 13px; }
+    .study-stats { display: flex; flex-wrap: wrap; gap: 8px; }
+    .stat-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); color: var(--purple-dark); font-weight: 800; font-size: 12px; }
     .stat-pill.goal-done { background: #fff2c9; border-color: #ffe294; color: #8a6400; }
     .tag-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; margin: 2px 3px 2px 0; background: var(--blue); color: var(--ink); font-size: 12px; }
     .source-pill { display: inline-block; padding: 2px 7px; border-radius: 999px; margin-left: 5px; background: var(--hero-end); color: var(--purple-dark); font-size: 11px; font-weight: 700; }
@@ -325,6 +394,7 @@
     .spelling-row { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; justify-content: center; margin: 20px auto 0; }
     .spelling-row input { width: min(100%, 340px); padding: 11px 13px; border: 1px solid var(--line); border-radius: 11px; margin-top: 0; }
     .spelling-feedback { min-height: 24px; font-weight: 750; color: var(--purple-dark); }
+
     /* Gacha & Zukan */
     .gacha-machine {
       text-align: center; padding: 28px 20px; border-radius: 22px;
@@ -381,22 +451,17 @@
     .file-input { display: none; }
     footer { padding: 8px 0; color: var(--muted); font-size: 12px; text-align: center; }
     @media (max-width: 760px) {
-      .mode-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .mode-button { min-height: 118px; }
+      .mode-grid-3 { grid-template-columns: 1fr; }
+      .mode-button { min-height: 105px; }
     }
     @media (max-width: 480px) {
       .app { width: min(100% - 20px, 1080px); padding-top: 16px; }
-      .mode-grid { gap: 9px; }
-      .mode-button { padding: 15px 12px; min-height: 110px; }
-      .mode-button strong { font-size: 16px; }
+      .mode-select-cards { grid-template-columns: 1fr; }
       .form-grid { grid-template-columns: 1fr; gap: 12px; }
       .grade { min-width: 0; flex: 1; }
       .question-top { align-items: flex-start; }
       .edit-fields { grid-template-columns: 1fr; }
       .direction-option { padding: 8px 10px; font-size: 13px; }
-      .deck-mode-grid { gap: 9px; }
-      .deck-mode-button { min-height: 92px; padding: 14px 12px; }
-      .deck-mode-button strong { font-size: 16px; }
       .range-inputs input[type="number"] { width: 105px; }
     }
   </style>
@@ -413,6 +478,28 @@
       <p id="lockError" class="lock-error" role="alert" aria-live="polite"></p>
     </form>
   </section>
+
+  <!-- 起動時モード選択オーバーレイ -->
+  <div id="modeSelectOverlay" class="mode-select-overlay" role="dialog" aria-modal="true" aria-labelledby="modeSelectHeading">
+    <div class="mode-select-modal">
+      <div class="eyebrow">SELECT STUDY MODE</div>
+      <h2 id="modeSelectHeading">今日はどちらを学習しますか？</h2>
+      <p class="muted">選んだモードのデータ（早見表・テスト・成績）に切り替わります。<br>学習中いつでも右上のボタンから変更できます。</p>
+      <div class="mode-select-cards">
+        <button type="button" class="mode-select-card word-card" data-startup-mode="word">
+          <span class="big-icon" aria-hidden="true">📘</span>
+          <strong>英単語モード</strong>
+          <span id="startupWordStats">登録 0語 ・ 要復習 0語</span>
+        </button>
+        <button type="button" class="mode-select-card phrase-card" data-startup-mode="phrase">
+          <span class="big-icon" aria-hidden="true">📗</span>
+          <strong>英熟語モード</strong>
+          <span id="startupPhraseStats">登録 0熟語 ・ 要復習 0熟語</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       "use strict";
@@ -445,11 +532,16 @@
       <div class="brand-left">
         <div class="brand-mark" aria-hidden="true">A</div>
         <div>
-          <h1>ことばラボ <span id="equippedTitleBadge" class="equipped-title hidden"></span></h1>
+          <h1>
+            ことばラボ
+            <span id="currentModeHeaderBadge" class="mode-pill-badge">📘 英単語モード</span>
+            <span id="equippedTitleBadge" class="equipped-title hidden"></span>
+          </h1>
           <p>英単語と英文を、毎日の小さな習慣に。</p>
         </div>
       </div>
       <div class="gacha-hud">
+        <button type="button" id="openModeSelectBtn" class="mode-switch-header-btn">🔄 モード切替</button>
         <span id="hudPoints" class="hud-pill">💎 0 / 10 pt</span>
         <span id="hudTickets" class="hud-pill">🎟️ ガチャ券 0枚</span>
       </div>
@@ -457,6 +549,7 @@
 
     <nav class="top-nav" aria-label="メインナビゲーション">
       <button type="button" class="nav-tab active" data-view="homeView">🏠 トップ</button>
+      <button type="button" class="nav-tab" data-view="planView">📅 おすすめプラン <span id="navPlanBadge" class="nav-badge">0/3</span></button>
       <button type="button" class="nav-tab" data-view="wordsView">📚 早見表</button>
       <button type="button" class="nav-tab" data-view="mistakesView">❗ 間違えた単語 <span id="navMistakeBadge" class="nav-badge">0</span></button>
       <button type="button" class="nav-tab" data-view="gachaView">🎴 ガチャ・図鑑 <span id="navTicketBadge" class="nav-badge hidden">0</span></button>
@@ -465,50 +558,52 @@
 
     <main>
       <section id="homeView" class="view active" aria-label="トップ画面">
-        <div class="card hero">
-          <div class="eyebrow">MY ENGLISH NOTE</div>
-          <h2>今日も、ひとつずつ。</h2>
-          <p id="heroIntro" class="muted">単語を覚えて、英文を読んで、自分のペースで学習しよう。</p>
-          <div class="study-stats" aria-live="polite">
-            <span id="streakBadge" class="stat-pill">🔥 連続学習：0日</span>
-            <span id="todayGoalBadge" class="stat-pill">今日の学習数：0 / 10語</span>
-          </div>
-        </div>
-
-        <section class="card">
-          <div class="section-heading">
-            <h3>📅 今日のおすすめ学習プラン</h3>
-            <span id="planProgressBadge" class="badge">0 / 3 完了</span>
-          </div>
-          <div id="dailyPlanList" class="plan-list"></div>
-        </section>
-
-        <nav class="deck-mode-grid" aria-label="学習データの種類">
-          <button type="button" class="deck-mode-button deck-mode-word selected" data-deck-mode="word" aria-pressed="true">
-            <strong>📘 英単語モード</strong><small id="wordModeStats">登録 0語 ・ 要復習 0語</small>
-          </button>
-          <button type="button" class="deck-mode-button deck-mode-phrase" data-deck-mode="phrase" aria-pressed="false">
-            <strong>📗 英熟語モード</strong><small id="phraseModeStats">登録 0熟語 ・ 要復習 0熟語</small>
-          </button>
-        </nav>
-
-        <nav class="mode-grid" aria-label="学習モード">
-          <button class="mode-button mode-words" data-view="wordsView"><span class="icon" aria-hidden="true">📚</span><strong>早見表</strong><small id="wordMenuDescription">単語一覧・登録・保存</small></button>
-          <button class="mode-button mode-test" data-view="testSetupView"><span class="icon" aria-hidden="true">⏱️</span><strong>テスト</strong><small>復習しながら力だめし</small></button>
-          <button class="mode-button mode-big" data-view="bigView"><span class="icon" aria-hidden="true">📈</span><strong>ビッグテスト</strong><small id="bigMenuDescription">全単語と成績の推移</small></button>
-          <button class="mode-button mode-translate" data-view="translateView"><span class="icon" aria-hidden="true">💬</span><strong>英文和訳</strong><small>英文を読んで訳してみよう</small></button>
-        </nav>
-
-        <section class="card">
-          <div class="section-heading">
-            <h3 id="homeMistakeHeading">間違えた単語（クイック確認）</h3>
-            <div class="toolbar">
-              <span id="homeMistakeCount" class="badge">0語</span>
-              <button type="button" class="btn btn-soft" data-view="mistakesView">一覧・赤シートで復習 →</button>
+        <!-- 1日1回・三國志 出陣メッセージバー -->
+        <div id="dailyDispatchBar" class="daily-dispatch-bar" aria-live="polite">
+          <div class="dispatch-top">
+            <span id="dailyDispatchLabel" class="dispatch-label">⚔️ 本日の出陣メッセージ</span>
+            <div class="study-stats">
+              <span id="streakBadge" class="stat-pill">🔥 連続学習：0日</span>
+              <span id="todayGoalBadge" class="stat-pill">今日の学習数：0 / 10語</span>
             </div>
           </div>
-          <div id="homeMistakePreview" class="table-wrap"></div>
-        </section>
+          <p id="dailyDispatchQuote" class="dispatch-quote"></p>
+          <div id="dailyDispatchSpeaker" class="dispatch-speaker"></div>
+        </div>
+
+        <!-- トップ最上部の3大テストカード -->
+        <nav class="mode-grid-3" aria-label="学習モード">
+          <button class="mode-button mode-test" data-view="testSetupView">
+            <span class="icon" aria-hidden="true">⏱️</span>
+            <strong>テスト</strong>
+            <small>復習しながら力だめし（100問100%で+1pt）</small>
+          </button>
+          <button class="mode-button mode-big" data-view="bigView">
+            <span class="icon" aria-hidden="true">📈</span>
+            <strong>ビッグテスト</strong>
+            <small id="bigMenuDescription">全単語と成績の推移（完了でガチャ券1枚）</small>
+          </button>
+          <button class="mode-button mode-translate" data-view="translateView">
+            <span class="icon" aria-hidden="true">💬</span>
+            <strong>英文和訳</strong>
+            <small>英文を読んで訳してみよう</small>
+          </button>
+        </nav>
+      </section>
+
+      <section id="planView" class="view">
+        <button class="btn btn-soft back" data-view="homeView">← トップへ戻る</button>
+        <div class="card">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow">DAILY MISSION</div>
+              <h2>📅 今日のおすすめ学習プラン</h2>
+            </div>
+            <span id="planProgressBadge" class="badge">0 / 3 完了</span>
+          </div>
+          <p class="muted">毎日の学習ステップをクリアして、連続学習記録とガチャポイントを伸ばしましょう！</p>
+          <div id="dailyPlanList" class="plan-list"></div>
+        </div>
       </section>
 
       <section id="mistakesView" class="view">
@@ -662,9 +757,9 @@
         <div class="card" style="text-align:center">
           <div class="eyebrow">TEST COMPLETE</div><h2 id="resultTitle">テスト結果</h2>
           <p id="resultCount" class="result-number"></p><p id="resultRate" class="muted"></p>
-          <div id="hanamaruResultBox" class="hanamaru-box hidden">
-            <div class="hanamaru-stamp">💮</div>
-            <div style="font-size:13px; font-weight:800; letter-spacing:.1em; color:#b4425a;">PERFECT! はなまる達成！</div>
+          <div id="hanamaruResultBox" class="hanamaru-box">
+            <div id="hanamaruStampIcon" class="hanamaru-stamp">💮</div>
+            <div id="hanamaruRankLabel" class="hanamaru-rank"></div>
             <p id="hanamaruQuoteText" class="hanamaru-quote"></p>
             <p id="hanamaruQuoteSpeaker" class="hanamaru-speaker"></p>
           </div>
@@ -749,17 +844,34 @@
       <section id="hanamaruView" class="view">
         <div class="card">
           <div class="eyebrow">CUSTOM HANAMARU</div>
-          <h2>💮 はなまるセリフの追加・管理</h2>
-          <p class="muted">テストで正答率100%を取ったときにランダムで登場するお祝いセリフに、あなただけのオリジナルセリフを追加できます！<br>（※最初から入っている武将セリフやシークレットセリフはネタバレ防止のため表示されません）</p>
-          <div class="form-grid" style="max-width:720px;">
-            <label>セリフ本文
-              <input type="text" id="customQuoteInput" placeholder="例：完璧だ！この調子で赤壁もテストも制覇するぞ！">
+          <h2>💮 はなまる・評価セリフの追加・管理</h2>
+          <p class="muted">テスト結果で表示される評価セリフに、あなただけのオリジナルセリフを追加できます！<br><strong>スコア帯（0%〜100%の全11段階）</strong>を選んで、好きな武将や自分への応援メッセージを登録しよう！<br>（※最初から入っている武将セリフやシークレットセリフはネタバレ防止のため表示されません）</p>
+          <div class="form-grid" style="max-width:760px;">
+            <label>登場するスコア帯（11段階）
+              <select id="customQuoteTierSelect">
+                <option value="100">💮 100%（完璧・全問正解）</option>
+                <option value="90">🌟 90〜99%（あと一歩で満点）</option>
+                <option value="80">✨ 80〜89%（合格ライン突破）</option>
+                <option value="70">👍 70〜79%（堅実な布陣）</option>
+                <option value="60">🔥 60〜69%（及第点・もう一押し）</option>
+                <option value="50">⚔️ 50〜59%（互角の攻防）</option>
+                <option value="40">🛡️ 40〜49%（立て直し時）</option>
+                <option value="30">📜 30〜39%（軍議が必要）</option>
+                <option value="20">🌱 20〜29%（ここからが本番）</option>
+                <option value="10">🕯️ 10〜19%（夜明け前）</option>
+                <option value="0">💥 0〜9%（再起を誓う時）</option>
+              </select>
             </label>
             <label>発言者・キャラ名（任意）
               <input type="text" id="customSpeakerInput" placeholder="例：周瑜 / 自分へのご褒美">
             </label>
           </div>
-          <button type="button" id="addCustomQuoteBtn" class="btn btn-primary">このセリフをガチャに追加する</button>
+          <div style="max-width:760px; margin-bottom:14px;">
+            <label>セリフ本文
+              <input type="text" id="customQuoteInput" placeholder="例：完璧だ！この調子で赤壁もテストも制覇するぞ！">
+            </label>
+          </div>
+          <button type="button" id="addCustomQuoteBtn" class="btn btn-primary">このスコア帯にセリフを追加する</button>
           <p id="customQuoteNotice" class="notice" role="status"></p>
         </div>
         <div class="card">
@@ -781,84 +893,322 @@
       var STORAGE_KEY = "kotobaLabDataV1";
       var PAGE_SIZE = 50;
 
-      // マスター50種 ＋ 非公開シークレット（日本語・英語6種）
-      var BASE_HANAMARU_QUOTES = [
-        { q: "100%満点！脳みそが完全に仕上がってる！", s: "はなまるマスター", w: 1 },
-        { q: "全問正解！今日のあなたは誰にも止められない！", s: "お祝い隊", w: 1 },
-        { q: "パーフェクト達成！単語帳が拍手してるよ！", s: "ことばラボ", w: 1 },
-        { q: "文句なしの100点！優勝トロフィーをどうぞ！", s: "祝福の鐘", w: 1 },
-        { q: "ミスゼロ！記憶力が神の領域に到達しました！", s: "語学の神", w: 1 },
-        { q: "完全制覇おめでとう！今日は最高のご褒美を！", s: "はなまる💮", w: 1 },
-        // 周瑜枠（推し枠・高確率 w:3）
-        { q: "ふっ、見事だ。この知略と記憶力があれば、天下の難関も恐るるに足らぬな！", s: "周瑜（美周郎）", w: 3 },
-        { q: "完璧な勝利だ！さあ、勝利の美酒と祝いの琴を奏でようではないか！", s: "周瑜", w: 3 },
-        { q: "100%とは流石だな。お前となら、どんな強大な敵も焼き尽くせる気がするよ。", s: "周瑜（真・三國無双）", w: 3 },
-        { q: "迷いひとつない見事な采配だった。今日の主役は間違いなくお前だ！", s: "周瑜", w: 3 },
-        { q: "ふふ、私の見込んだ通りだ。その輝き、まるで長江に昇る朝日のようだな。", s: "周瑜（美周郎）", w: 3 },
-        { q: "全問正解か……！この周公瑾、心から感服したぞ！", s: "周瑜", w: 3 },
-        // 呉の武将・軍師
-        { q: "よっしゃあ！全問正解だ！この勢いで一気に突っ走るぜ！", s: "孫策（小覇王）", w: 1 },
-        { q: "見事な戦ぶりだ。江東の未来はお前のような若武者が切り拓くのだな。", s: "孫権", w: 1 },
-        { q: "計算通りの100%ですね！素晴らしい集中力でした！", s: "陸遜", w: 1 },
-        { q: "おおっ、完璧じゃん！すっごーい！周瑜様にも自慢しちゃおうよ！", s: "小喬", w: 1 },
-        { q: "立派な成果ですわ。あなたの努力が美しい花を咲かせましたね。", s: "大喬", w: 1 },
-        { q: "はっはっは！100%とは痛快だ！俺の鈴も祝福して鳴り響いてるぜ！", s: "甘寧", w: 1 },
-        { q: "鍛錬の賜物だな。微塵の隙もない見事な回答だった。", s: "太史慈", w: 1 },
-        { q: "士別れて三日なれば、即ち更に刮目して相待すべし！まさに今の君のことだ！", s: "呂蒙", w: 1 },
-        // 魏の武将・軍師
-        { q: "はっはっは！見事なり！やはり我が目に狂いはなかったわ！", s: "曹操", w: 1 },
-        { q: "100%達成、実に合理的かつ完璧な結果です。次も期待しておりますよ。", s: "荀彧", w: 1 },
-        { q: "ふむ、悪くない。……いや、よくやったと褒めておこう。", s: "司馬懿", w: 1 },
-        { q: "へへっ、やるじゃねえか！100点満点、俺も負けられねえな！", s: "夏侯惇", w: 1 },
-        { q: "華麗なる完全勝利！まさに美の極みと言えるでしょう！", s: "張郃", w: 1 },
-        { q: "一問たりとも逃さぬその眼光、まさしく一騎当千の働きだ。", s: "張遼", w: 1 },
-        { q: "ふっ、俺の計算通りだな。この程度で満足するお前ではあるまい？", s: "郭嘉", w: 1 },
-        { q: "殿もきっとお喜びになりますぞ！見事な100%でございます！", s: "典韋", w: 1 },
-        { q: "軍規正しき完璧な解答だ。模範として全軍に示したいほどだな。", s: "于禁", w: 1 },
-        { q: "素晴らしい知恵だ。君のような才人がいれば百人力だよ。", s: "曹丕", w: 1 },
-        // 蜀の武将・軍師
-        { q: "ふむ、すべて見通していたかのような見事な正答率ですな。天晴れです。", s: "諸葛亮（孔明）", w: 1 },
-        { q: "あなたのひたむきな努力が実を結びましたね。心からお祝いします！", s: "劉備", w: 1 },
-        { q: "見事なり！義と知を兼ね備えたその働き、実に立派である！", s: "関羽", w: 1 },
-        { q: "おっほー！全問正解かよ！すげえじゃねえか、飲み明かそうぜ！", s: "張飛", w: 1 },
-        { q: "一点の曇りもない見事な突破力！この趙子龍、敬意を表します！", s: "趙雲", w: 1 },
-        { q: "正義の勝利だ！この調子でどんな壁も打ち砕いてやろうぜ！", s: "馬超", w: 1 },
-        { q: "わしの弓も百発百中だが、お主の記憶力も百発百中じゃな！", s: "黄忠", w: 1 },
-        { q: "えっ、100%！？僕でもたまに間違えるのにすごいね……！", s: "劉禅（阿斗）", w: 1 },
-        // 群雄・クセ強枠
-        { q: "素晴らしい！素晴らしいですぞ！！これぞまさに完璧なる勝利！！", s: "陳宮（真・三國無双）", w: 2 },
-        { q: "ふん、100%など俺にとっては当然の結果だ。……だが、褒めてやろう。", s: "呂布", w: 1 },
-        { q: "100%達成おめでとうございます。あなたの努力は月のように輝いていますわ。", s: "貂蝉", w: 1 },
-        { q: "ふふっ、全部正解なんてやるじゃない。ご褒美に特別な舞を見せてあげようか？", s: "甄姫", w: 1 },
-        { q: "お主の知恵、まるで太平の世を照らす奇跡のようじゃ！", s: "張角", w: 1 },
-        { q: "わははは！100%とは豪気よのう！天下の宝をすべてくれてやろう！", s: "董卓", w: 1 },
-        { q: "名門の誇りに恥じぬ完璧な成績だ！実に見事である！", s: "袁紹", w: 1 },
-        { q: "ふむ、悪くない結果だ。次なる戦場でもその力を示してみせよ。", s: "賈詡", w: 1 },
-        { q: "おっ、満点じゃん！天才すぎてこっちがびっくりしちゃうよ！", s: "鍾会", w: 1 },
-        { q: "この程度で浮かれている暇はないぞ……だが、今日だけは祝ってやろう。", s: "姜維", w: 1 },
-        { q: "100%達成！あなたの知識の蔵はもう満杯ですね！", s: "魯粛", w: 1 },
-        { q: "完璧な布陣だったな。これならどんな難問が来ても揺るがないぞ！", s: "周泰", w: 1 }
+      // 1日1回・三國志 出陣メッセージ（通常日：シングル30種＋ペア32組＋極秘シークレット10種）
+      var DAILY_DISPATCH_NORMAL = [
+        // シングル枠（男性19名）
+        { q: "「さあ、今日も知略の戦場へ出陣だ！一語一語の積み重ねが、やがて天下を動かす力となる！」", s: "周瑜（美周郎）" },
+        { q: "「準備は万端か？風向きは我らに味方している。今日も涼やかな顔で難問を突破しよう！」", s: "諸葛亮（孔明）" },
+        { q: "「覇道に休息なし！今日の鍛錬が明日の勝利を約束する。さあ、剣を取れ！」", s: "曹操" },
+        { q: "「焦る必要はありません。一歩ずつ着実に歩めば、必ず目指す頂にたどり着けますよ。」", s: "劉備" },
+        { q: "「日々の鍛錬を怠らぬ者こそ、真の武人なり。今日も義と誇りを胸に励むがよい！」", s: "関羽" },
+        { q: "「おっ、今日も勉強か！よし、俺様も気合入れて応援してやるぜ！ガンガンいこうぜ！」", s: "張飛" },
+        { q: "「どんな強敵も、正面から突破するのみ！この趙子龍、本日も全力でお供いたします！」", s: "趙雲" },
+        { q: "「よっしゃあ！今日も気合全開でいこうぜ！迷ったらまず突き進むのが俺たちの流儀だ！」", s: "孫策（小覇王）" },
+        { q: "「若き日の努力は必ず江東の礎となる。今日も落ち着いた心で取り組むのだ。」", s: "孫権" },
+        { q: "「今日の学習メニューも論理的に組み立てました！一つずつ確実に攻略していきましょう！」", s: "陸遜" },
+        { q: "「日々の積み重ねこそが王佐の才を磨きます。今日も素晴らしい一日にしましょう。」", s: "荀彧" },
+        { q: "「ふっ、今日も机に向かうとは見上げた心掛けだ。……まあ、俺の期待を裏切るなよ？」", s: "郭嘉" },
+        { q: "「フン、馬鹿めが……と言いたいところだが、毎日続ける根気だけは認めてやろう。」", s: "司馬懿" },
+        { q: "「戦場でも机の上でも、一番の敵は己の油断だ。今日も気を引き締めていくぜ！」", s: "夏侯惇" },
+        { q: "「一騎当千の力は一朝一夕には成らず。今日の集中力が、君をさらに強くする！」", s: "張遼" },
+        { q: "「華麗なる学びの時間ですね！今日も美しく、優雅に知識を身につけましょう！」", s: "張郃" },
+        { q: "「この程度、俺に言わせれば朝飯前だ。さっさと片付けて最強を証明してやろうぜ！」", s: "呂布" },
+        { q: "「素晴らしい！今日も学習を始めるのですな！！素晴らしい、素晴らしいですぞ！！」", s: "陳宮" },
+        { q: "「えーっと、今日は何を覚えるんだっけ……あ、ちゃんとやってるから地味とか言わないでくれよ！」", s: "呂蒙" },
+        // シングル枠（女性11名）
+        { q: "「今日も頑張るんだね！えらいっ！終わったら周瑜様にも報告しちゃおうね♪」", s: "小喬" },
+        { q: "「無理は禁物ですわ。温かいお茶でも飲みながら、あなたのペースで進めてくださいね。」", s: "大喬" },
+        { q: "「あなたのひたむきな努力、お月様もきっと見守っていますわ。今日も応援しています。」", s: "貂蝉" },
+        { q: "「私がついてるんだから、弱音なんて吐かせないわよ！さあ、さっさと始めなさい！」", s: "孫尚香" },
+        { q: "「計画通りの学習こそ勝利への近道です。今日も効率よく進めてまいりましょう。」", s: "王元姫" },
+        { q: "「知識はどんな武器よりも強い盾になります。今日も一緒に新しい言葉を覚えましょう。」", s: "月英" },
+        { q: "「私がしっかり見守っていますから安心してください。一問ずつ丁寧にいきましょう。」", s: "星彩" },
+        { q: "「今日も立派な志ですね！さあ、元気いっぱいにスタートを切りましょう！」", s: "関銀屏" },
+        { q: "「お兄様たちにも負けないくらい、今日も集中して頑張りましょうね！」", s: "張春華" },
+        { q: "「ふふ、今日もいい顔をしているわね。その調子ならどんな問題も怖くないわ！」", s: "祝融" },
+        { q: "「ひとつ覚えるたびに、未来の自分が笑顔になりますよ。さあ、始めましょう！」", s: "歩練師" },
+        // ペア・グループ掛け合い枠（王道・夫婦・禁断コンビ24組）
+        { q: "劉備「さあ、今日も三兄弟のように力を合わせて進もう！」／関羽「うむ、義を貫くのみ！」／張飛「おう、俺たちがついてるぜ！」", s: "劉備・関羽・張飛（桃園の誓い）" },
+        { q: "周瑜「今日も完璧な布陣で臨もうか、小喬」／小喬「うんっ！周瑜様と一緒なら百人力だよ〜！」", s: "周瑜・小喬" },
+        { q: "大喬「小喬、あまり騒がしくしては邪魔になりますわ」／小喬「えへへ、だって応援したくなっちゃうんだもん！」", s: "大喬・小喬" },
+        { q: "孫策「よし、今日も一気に駆け抜けるぞ、周瑜！」／周瑜「ああ、お前とならどんな難関も造作もないな。」", s: "孫策・周瑜（断金の交わり）" },
+        { q: "曹操「見事な髭袋だろう、関羽よ。……訳：頼むから我軍に入ってくれ！」／関羽「気持ちはありがたいが、拙者は兄者のもとへ参る！」", s: "曹操・関羽" },
+        { q: "呂蒙「今日こそ知略の成果を見せてやるぞ！」／呂布「かかってこい！！虫けらが！！」", s: "呂蒙・呂布" },
+        { q: "呂布「ふん、今日も俺の武を示すだけだ」／陳宮「いささか、いささか気合が入りすぎておりますぞ、呂布殿！！」", s: "呂布・陳宮" },
+        { q: "諸葛亮「すべては計算通りです。さあ始めましょう」／月英「ええ、新しい発明品も用意してありますわ。」", s: "諸葛亮・月英" },
+        { q: "司馬懿「フン、愚か者めが……」／張春華「あら、何かおっしゃいましたか、あなた？（笑顔）」／司馬懿「い、いや、素晴らしいと言ったのだ！」", s: "司馬懿・張春華" },
+        { q: "曹操「我が覇業にまた新たな才人が加わったか」／荀彧「はい、日々の積み重ねが必ず大きな実を結びます。」", s: "曹操・荀彧" },
+        { q: "曹操「どうだ郭嘉、今日の見立ては？」／郭嘉「ふっ、今日は驚くほど頭が冴える日になりますよ。」", s: "曹操・郭嘉" },
+        { q: "劉備「孔明、今日も知恵を貸してくれるかい？」／諸葛亮「はい、殿のお志のためならばどこまでも。」", s: "劉備・諸葛亮（水魚の交わり）" },
+        { q: "孫権「陸遜、今日の備えは万全か？」／陸遜「はい、どの範囲から出題されても対応できます！」", s: "孫権・陸遜" },
+        { q: "周瑜「甘寧、今日は静かに見守っていてくれよ？」／甘寧「おうよ！……と言いたいが、気合の鈴が鳴っちまうぜ！」", s: "周瑜・甘寧" },
+        { q: "趙雲「馬超殿、今日も一番乗りを競いますか？」／馬超「望むところだ！正義の疾風を見せてやろう！」", s: "趙雲・馬超" },
+        { q: "黄忠「わしの弓の腕前、まだまだ若い者には負けんぞ！」／魏延「……オレモ、マケン……！」", s: "黄忠・魏延" },
+        { q: "張遼「夏侯惇殿、今日も先陣を切るとしよう」／夏侯惇「おう、遅れを取るなよ張遼！」", s: "張遼・夏侯惇" },
+        { q: "孫尚香「ほら、ぼーっとしてないで始めるわよ！」／練師「ふふ、姫様も本当は応援したくてたまらないんですよね。」", s: "孫尚香・歩練師" },
+        { q: "関平「父上、今日も鍛錬のお供をいたします！」／関銀屏「私もお兄様に負けないくらい頑張るよ！」", s: "関平・関銀屏" },
+        { q: "鍾会「ふっ、天才の僕が見守ってるんだから完璧に決まってるよね」／鄧艾「地図とデータを確認すれば、さらに盤石だ。」", s: "鍾会・鄧艾" },
+        { q: "司馬師「今日という日を無駄にするな」／司馬昭「まあまあ兄上、肩の力抜いていこうぜ〜。」", s: "司馬師・司馬昭" },
+        { q: "姜維「孔明先生の遺志を継ぎ、今日も前進あるのみ！」／星彩「ええ、私もしっかりお支えします。」", s: "姜維・星彩" },
+        { q: "董卓「わははは！今日も贅沢に知識を食らい尽くせ！」／貂蝉「はい、あなたの努力はきっと実を結びますわ。」", s: "董卓・貂蝉" },
+        { q: "袁紹「名門の誇りに懸けて、今日も優雅に学ぶがよい！」／顔良・文醜「ははっ！我らにお任せを！」", s: "袁紹・顔良・文醜" },
+        // 時代超えクロスオーバー枠（8組）
+        { q: "呂布「強い奴と戦えるなら時代など関係ない！」／姜維「この槍と知略で、最強の鬼神すら超えてみせる！」", s: "呂布・姜維（時代超えクロスオーバー）" },
+        { q: "董卓「うむ、美味い菓子でも食ってゆっくりせい！」／劉禅「わあ、ありがとうございます！でも今日はちゃんと勉強もしますよ！」", s: "董卓・劉禅（時代超えクロスオーバー）" },
+        { q: "王元姫「張飛殿、まずは計画を立ててから進めてください」／張飛「うっ、なんか孔明より怖い目が光ってるぜ……！」", s: "王元姫・張飛（時代超えクロスオーバー）" },
+        { q: "周瑜「ふむ、時代は違えど君の戦略眼は見事だな」／司馬昭「いや〜、美周郎に褒められると照れますね！」", s: "周瑜・司馬昭（時代超えクロスオーバー）" },
+        { q: "諸葛亮「おや、そちらの時代でも兵法は活きていますか？」／陸遜「はい！孔明殿の陣形、大いに参考にさせていただきました！」", s: "諸葛亮・陸遜（時代超えクロスオーバー）" },
+        { q: "孫策「おっ、面白い槍を使うじゃねえか！」／趙雲「そちらこそ見事な覇気！ぜひ手合わせ願いたい！」", s: "孫策・趙雲（時代超えクロスオーバー）" },
+        { q: "曹操「ほう、後の世にもこれほどの才媛がいたとはな」／王元姫「過分なお言葉です。今は目の前の課題に集中しましょう。」", s: "曹操・王元姫（時代超えクロスオーバー）" },
+        { q: "小喬「わあ、その発明品すごーい！何に使うの？」／月英「ふふ、暗記がもっと楽しくなる秘密のからくりですよ。」", s: "小喬・月英（時代超えクロスオーバー）" },
+        // 完全非公開の極秘シークレット枠（10種）
+        { q: "【SECRET】周瑜「ふっ、君が毎日ここに来るのを、実は一番楽しみにしていたのは私かもしれないな。」", s: "周瑜（秘めたる本音）" },
+        { q: "【SECRET】諸葛亮「星の動きを見れば分かります。今日のあなたは、驚くほどの記憶力を発揮するでしょう。」", s: "諸葛亮（観星の啓示）" },
+        { q: "【SECRET】曹操「天下の英雄は、ただ君と操のみ！……さあ、今日も共に時代を動かそうか！」", s: "曹操（煮酒論英雄）" },
+        { q: "【SECRET】呂布「フン……お前だけは特別に認めてやる。俺の背中を預けられるのはお前だけだ。」", s: "呂布（無双の信頼）" },
+        { q: "【SECRET】陳宮「素晴らしい！！今日もログインするとは素晴らしいですぞ！！本当に素晴らしいですぞ！！」", s: "陳宮（全力全開の賛辞）" },
+        { q: "【SECRET】周瑜「完璧な旋律だ」／諸葛亮「ええ、お互いに息が合っていますな」／小喬「ふたりともすっごーい！」", s: "周瑜・諸葛亮・小喬（赤壁の奇跡）" },
+        { q: "【SECRET】劉備「どんな時も君の味方だ」／曹操「我がもとへ来れば天下を分かとう」／孫権「江東もいつでも歓迎するぞ！」", s: "劉備・曹操・孫権（三英傑の勧誘）" },
+        { q: "【SECRET】小喬「ねえねえ、今日も頑張ったら特別なご褒美、用意しておいてあげるからねっ♪」", s: "小喬（秘密の約束）" },
+        { q: "【SECRET】郭嘉「ふふ、君の頑張りを見ていると、なんだか僕まで長生きできそうな気がするよ。」", s: "郭嘉（天賦の微笑み）" },
+        { q: "【SECRET】趙雲「わが槍はすべて、あなたの夢と目標を守るためにあります。さあ、前へ！」", s: "趙雲（常山の誓い）" }
       ];
 
-      // 非公開シークレットセリフ（日本語追加 ＋ 英語版6種）
-      var SECRET_HANAMARU_QUOTES = [
-        { q: "【SECRET】ふっ、この周瑜の隣に立つ資格は十分だな。さあ、次の高みへ共に行こう！", s: "周瑜（真紅の誓い）", w: 1 },
-        { q: "【SECRET】完璧すぎて言葉も出ないわ！周瑜様も私も、あなたのことが大好きよ！", s: "小喬（満開の笑顔）", w: 1 },
-        { q: "【SECRET】百戦百勝とはまさにこのこと！赤壁の炎よりも熱く燃え上がっているぞ！", s: "孫策＆周瑜（断金の交わり）", w: 1 },
-        { q: "【SECRET】天の時は地の利に如かず、地の利は人の和に如かず……そして今の君は無敵です！", s: "諸葛亮（星落秋風）", w: 1 },
-        // 英語版シークレットセリフ（6種）
-        { q: "【SECRET EN】\"Magnificent! With a mind as sharp as yours, no challenge under heaven can stand in our way!\"", s: "Zhou Yu (周瑜)", w: 1 },
-        { q: "【SECRET EN】\"A flawless victory! Let us play a melody of triumph to celebrate your 100% score!\"", s: "Zhou Yu - The Handsome Lord", w: 1 },
-        { q: "【SECRET EN】\"All things are ready, even the east wind—and your vocabulary is truly unstoppable!\"", s: "Zhuge Liang (諸葛亮)", w: 1 },
-        { q: "【SECRET EN】\"Splendid! Truly splendid! Your dedication shines brighter than a thousand torches!\"", s: "Chen Gong (陳宮)", w: 1 },
-        { q: "【SECRET EN】\"Hmph, 100%? Not bad at all. You have proven yourself worthy of standing on the battlefield!\"", s: "Lu Bu (呂布)", w: 1 },
-        { q: "【SECRET EN】\"Yay, a perfect score! Even Lord Zhou Yu would be amazed by how hard you studied!\"", s: "Xiao Qiao (小喬)", w: 1 }
+      // 連続学習7日（1週間）突破の特別ゴールド枠セリフ（男性7＋女性3＋シークレット5）
+      var DAILY_DISPATCH_STREAK7 = [
+        { q: "【7日連続達成！】「一週間一日も欠かさず戦場に立ち続けるとは……お前こそ真の英雄だ！この周瑜、心から誇りに思う！」", s: "周瑜（黄金の賛辞）" },
+        { q: "【7日連続達成！】「七日間のたゆまぬ歩み、天も味方する見事な継続力です。もはや恐れるものはありませんな。」", s: "諸葛亮（臥竜の祝福）" },
+        { q: "【7日連続達成！】「はっはっは！一週間を制する者は天下を制す！その揺るぎなき意志、見事なり！」", s: "曹操（覇王の称賛）" },
+        { q: "【7日連続達成！】「七日間も毎日続けるなんて、本当にすごいことです。あなたの努力が確実に力になっていますよ！」", s: "劉備（仁王の激励）" },
+        { q: "【7日連続達成！】「よっしゃあ！一週間ぶっ通しで突破だぜ！この勢いならどこまでも行けるな！」", s: "孫策（小覇王の喝采）" },
+        { q: "【7日連続達成！】「一日も欠かさぬその忠義と鍛錬、まさに一騎当千！七日突破、おめでとうございます！」", s: "趙雲（白龍の祝詞）" },
+        { q: "【7日連続達成！】「素晴らしい！一週間連続とは素晴らしいですぞ！！これぞまさに努力の結晶！！」", s: "陳宮（黄金の拍手）" },
+        { q: "【7日連続達成！】「わぁっ、一週間毎日続けてるの！？すっごーい！周瑜様と一緒にいっぱい褒めてあげるね♪」", s: "小喬（満開の祝福）" },
+        { q: "【7日連続達成！】「一週間の積み重ね、本当に立派ですわ。あなたの優しさと強さが輝いていますね。」", s: "大喬（江東の微笑み）" },
+        { q: "【7日連続達成！】「見事な自己管理能力です。七日間の継続は、すでに揺るぎない習慣の証ですよ。」", s: "王元姫（勝利の賞賛）" },
+        // シークレット5種
+        { q: "【SECRET・7日突破】周瑜「ふっ、一週間も毎日顔を合わせていると、もう離れられなくなるな……これからも隣にいてくれ。」", s: "周瑜（黄金の誓い）" },
+        { q: "【SECRET・7日突破】曹操「七日間の快進撃、見事だ！望むなら我が軍師の座を空けて待っておるぞ！」", s: "曹操（特製の褒美）" },
+        { q: "【SECRET・7日突破】呂布「一週間毎日挑み続ける根性……フン、俺と肩を並べる資格を認めてやろう。」", s: "呂布（鬼神の承認）" },
+        { q: "【SECRET・7日突破】劉備・関羽・張飛「「「一週間連続達成、おめでとう！！」」」", s: "桃園三兄弟（黄金の祝杯）" },
+        { q: "【SECRET・7日突破】諸葛亮「東南の風も、黄金の輝きも、すべてあなたの7日間の努力が呼び寄せた奇跡です。」", s: "諸葛亮（天命の軍師）" }
       ];
+
+      // 11段階・三國志セリフエンジン（0%〜100% 各6種＝66種 ＋ シークレット各6種＝66種）
+      var TIER_EVALUATIONS = {
+        100: {
+          stamp: "💮", rank: "PERFECT! 100% はなまる達成！", style: "",
+          normal: [
+            { q: "ふっ、見事だ。この知略と記憶力があれば、天下の難関も恐るるに足らぬな！", s: "周瑜（美周郎）" },
+            { q: "すべて見通していたかのような完璧な正答率ですな。まさに天晴れです！", s: "諸葛亮（孔明）" },
+            { q: "はっはっは！100%とは痛快なり！やはり我が目に狂いはなかったわ！", s: "曹操" },
+            { q: "素晴らしい！素晴らしいですぞ！！これぞまさに完璧なる勝利！！", s: "陳宮" },
+            { q: "おおっ、満点じゃん！すっごーい！周瑜様にも自慢しちゃおうよ！", s: "小喬" },
+            { q: "一点の曇りもない完全勝利！この趙子龍、心から敬意を表します！", s: "趙雲" }
+          ],
+          secret: [
+            { q: "【SECRET】ふっ、この周瑜の隣に立つ資格は十分だな。さあ、次の高みへ共に行こう！", s: "周瑜（真紅の誓い）" },
+            { q: "【SECRET】\"Magnificent! With a mind as sharp as yours, no challenge under heaven can stand in our way!\"", s: "Zhou Yu (周瑜)" },
+            { q: "【SECRET】完璧すぎて言葉も出ないわ！周瑜様も私も、あなたのことが大好きよ！", s: "小喬（満開の笑顔）" },
+            { q: "【SECRET】百戦百勝とはまさにこのこと！赤壁の炎よりも熱く燃え上がっているぞ！", s: "孫策＆周瑜（断金の交わり）" },
+            { q: "【SECRET】\"All things are ready, even the east wind—and your vocabulary is truly unstoppable!\"", s: "Zhuge Liang (諸葛亮)" },
+            { q: "【SECRET】フン、100%など俺にとっては当然の結果だ。……だが、特別に褒めてやろう。", s: "呂布（無双の賛辞）" }
+          ]
+        },
+        90: {
+          stamp: "🌟", rank: "EXCELLENT! 90%台 あと一歩で天下統一！", style: "",
+          normal: [
+            { q: "見事な戦果だ！あとほんのわずかで完全勝利、次は100%を掴み取ろうぞ！", s: "周瑜" },
+            { q: "9割超えとは実に優秀です。間違えた数問を復習すれば、もはや死角はありませんな。", s: "諸葛亮" },
+            { q: "惜しい、実に惜しい！だがその実力は本物だ。次は満点を奪い取れ！", s: "孫策" },
+            { q: "計算通りの高得点ですね！残りのわずかな隙を埋めれば完璧です！", s: "陸遜" },
+            { q: "わあ、90%超えだよ！あとちょっとで満点だね、すごいすごい！", s: "小喬" },
+            { q: "堂々たる成績だ！一騎当千の働き、見事であったぞ！", s: "張遼" }
+          ],
+          secret: [
+            { q: "【SECRET】ふふ、満点を取らないのは『次も私に会う口実』ということかな？", s: "周瑜（微笑みの軍師）" },
+            { q: "【SECRET】90%超え……フン、あと一撃で俺の領域に届くところだったな。", s: "呂布" },
+            { q: "【SECRET】あなたの実力は王佐の才に匹敵します。最後の仕上げも共に参りましょう。", s: "荀彧" },
+            { q: "【SECRET】惜しかったね〜！でもその悔しさが次の100%を作るんだよ！", s: "郭嘉" },
+            { q: "【SECRET】もうほとんど完璧ですわ！次ははなまる満点でお祝いしましょうね。", s: "大喬" },
+            { q: "【SECRET】「この髭袋にかけて、次は必ず100%を達成してみせよう！」", s: "関羽" }
+          ]
+        },
+        80: {
+          stamp: "✨", rank: "GREAT! 80%台 堂々たる勝利！", style: "",
+          normal: [
+            { q: "8割以上の戦果、実に立派だ！基礎は完全に固まっているな。", s: "劉備" },
+            { q: "うむ、見事な働きである！さらなる高みを目指し、精進を続けるがよい。", s: "関羽" },
+            { q: "合格点は余裕で突破ですね！この調子で弱点を潰していきましょう。", s: "王元姫" },
+            { q: "はっはっは！80%超えとは悪くない！勝利の美酒が近づいてきたな！", s: "甘寧" },
+            { q: "素晴らしい集中力でした！間違えた問題だけ軽く見直しておきましょう。", s: "荀彧" },
+            { q: "おっ、8割超えじゃん！なかなかやるね、その調子だよ！", s: "鍾会" }
+          ],
+          secret: [
+            { q: "【SECRET】8割の勝利を収めた君に、私から勝利の琴を一曲贈ろう。", s: "周瑜" },
+            { q: "【SECRET】ふむ、私の見立て通り8割超えか。次は9割を狙ってみせろ。", s: "司馬懿" },
+            { q: "【SECRET】あなたの努力がしっかり花開いていますわ。とても素敵です。", s: "貂蝉" },
+            { q: "【SECRET】「8割も取れたらもう天下取った気分だね〜！」／「まだ油断は禁物です、殿！」", s: "劉禅・姜維" },
+            { q: "【SECRET】鍛錬の成果がはっきりと表れているな。実に見事な腕前だ。", s: "太史慈" },
+            { q: "【SECRET】よっしゃ！8割突破だ！次は一気に100%まで駆け上がろうぜ！", s: "馬超" }
+          ]
+        },
+        70: {
+          stamp: "👍", rank: "GOOD! 70%台 堅実な布陣！", style: "tier-mid",
+          normal: [
+            { q: "7割の正答、堅実な戦いぶりだ。ここからさらに精度を上げていこう！", s: "孫権" },
+            { q: "よく頑張りました！間違えた3割が伸びしろです。ひとつずつ覚えていきましょう。", s: "星彩" },
+            { q: "ふむ、悪くない布陣だ。重要な要所はしっかり押さえられているな。", s: "周泰" },
+            { q: "70%台、着実に力がついていますね！復習リストを使えばすぐに8割を超えますよ。", s: "月英" },
+            { q: "おっ、7割正解か！いい感じだぜ、この勢いでどんどん覚えよう！", s: "張飛" },
+            { q: "安定した成績ですな。焦らず一歩ずつ陣地を広げてまいりましょう。", s: "魯粛" }
+          ],
+          secret: [
+            { q: "【SECRET】7割の勝機を掴んだな。残りの3割は私が直々に手ほどきしよう。", s: "周瑜" },
+            { q: "【SECRET】計画通りに着実に前進しています。このペースを維持してください。", s: "王元姫" },
+            { q: "【SECRET】「7割もできたら上出来だよ！一緒にひと休みしよう〜！」", s: "司馬昭" },
+            { q: "【SECRET】孔明先生の兵法書にも『七分の勝利は十分の糧となる』とあります！", s: "姜維" },
+            { q: "【SECRET】いい調子ですよ！赤シートで復習すれば、次はもっと上がりますわ。", s: "歩練師" },
+            { q: "【SECRET】素晴らしい！7割正解とは素晴らしいですぞ！！あと少しですぞ！！", s: "陳宮" }
+          ]
+        },
+        60: {
+          stamp: "🔥", rank: "PASS! 60%台 及第点突破！", style: "tier-mid",
+          normal: [
+            { q: "6割突破、まずは合格ラインだ！ここから一気に反撃を開始しよう！", s: "夏侯惇" },
+            { q: "半分以上はしっかり身についている証拠です。自信を持って次に進みましょう！", s: "大喬" },
+            { q: "ふっ、まだ本気を出していないだけだろう？次は7割、8割を見せてくれ。", s: "郭嘉" },
+            { q: "及第点はクリアですね！間違えた単語をもう一度確認すればグッと伸びますよ。", s: "曹丕" },
+            { q: "いいぞ、食らいついているな！その粘り強さがあれば必ず突破できる！", s: "黄忠" },
+            { q: "60%台！あと少しで上位陣の仲間入りだね、応援してるよ！", s: "小喬" }
+          ],
+          secret: [
+            { q: "【SECRET】赤壁の戦も最初は劣勢からのスタートだった。ここからが本番だぞ！", s: "周瑜" },
+            { q: "【SECRET】6割の勝算があれば十分。残りは私の策で補いましょう。", s: "諸葛亮" },
+            { q: "【SECRET】ふふ、なかなか粘るじゃない。次はもっと上の景色を見せてあげるわ。", s: "孫尚香" },
+            { q: "【SECRET】この程度で満足するお前ではないはずだ。さあ、次の戦場へ！", s: "張遼" },
+            { q: "【SECRET】一歩ずつで大丈夫です。あなたの歩みは決して止まっていません。", s: "劉備" },
+            { q: "【SECRET】ほう、6割か。悪くない、次は7割を超えられるか賭けようか？", s: "賈詡" }
+          ]
+        },
+        50: {
+          stamp: "⚔️", rank: "HALF! 50%台 互角の攻防！", style: "tier-mid",
+          normal: [
+            { q: "ちょうど半分の攻防だ！ここからどちらに傾くかは、今の復習次第だぞ！", s: "周瑜" },
+            { q: "半分正解できたのは立派な一歩です。間違えた半分を味方につけましょう！", s: "劉備" },
+            { q: "互角の戦いだな！だが、次はお前が圧倒する番だ！気合を入れ直せ！", s: "孫策" },
+            { q: "50%！ちょうど折り返し地点ですね。間違えた単語リストで特訓しましょう！", s: "陸遜" },
+            { q: "半分も覚えていたなんてすごいじゃない！残りはこれから覚えればいいのよ！", s: "祝融" },
+            { q: "戦はまだ五分五分だ。軍議を開いて、弱点をひとつずつ攻略しよう。", s: "于禁" }
+          ],
+          secret: [
+            { q: "【SECRET】天下二分の計の如く、今はちょうど半分！ここから天下を統一するのだ！", s: "周瑜・魯粛" },
+            { q: "【SECRET】半分当たれば立派なものですよ！僕なんてたまに3割くらいですから……！", s: "劉禅" },
+            { q: "【SECRET】五分の戦況こそ軍師の腕の見せ所。さあ、逆転の策を授けましょう。", s: "諸葛亮" },
+            { q: "【SECRET】フン、半分で満足するなよ。お前の実力はそんなものではないはずだ。", s: "呂布" },
+            { q: "【SECRET】今間違えた問題こそ、本番で正解するための宝物になりますわ。", s: "貂蝉" },
+            { q: "【SECRET】おっ、ちょうど半分か！よし、次のテストで一気に勝ち越そうぜ！", s: "張飛" }
+          ]
+        },
+        40: {
+          stamp: "🛡️", rank: "FIGHT! 40%台 陣形を立て直せ！", style: "tier-low",
+          normal: [
+            { q: "少し押されているな。だが、ここで陣形を立て直せば必ず巻き返せる！", s: "関羽" },
+            { q: "4割正解できた問題を大切にしつつ、早見表で意味をじっくり確認しましょう。", s: "王元姫" },
+            { q: "悔しい結果かもしれんが、失敗はすべて勝利への糧だ！前を向け！", s: "趙雲" },
+            { q: "大丈夫、まだ始まったばかり！赤シートで隠しながら少しずつ覚えようね！", s: "小喬" },
+            { q: "軍規を整え、まずは基本的な単語から確実に固めていきましょう。", s: "曹仁" },
+            { q: "負け戦から学ぶ者こそ真の将だ。さあ、もう一度挑戦するぞ！", s: "徐晃" }
+          ],
+          secret: [
+            { q: "【SECRET】落ち込むな、私がついている。間違えた単語を一緒にひとつずつ片付けよう。", s: "周瑜" },
+            { q: "【SECRET】敗戦の悔しさを知る者こそ、最後に笑う覇者となるのだ！", s: "曹操" },
+            { q: "【SECRET】無理に急がなくて大丈夫ですよ。温かい飲み物で一息入れましょう。", s: "大喬" },
+            { q: "【SECRET】ふっ、今日は少し調子が出なかっただけさ。次は見返してやろう。", s: "郭嘉" },
+            { q: "【SECRET】「4割もできたなら十分戦えてます！一緒に頑張りましょう！」", s: "関銀屏" },
+            { q: "【SECRET】私の発明した暗記法を試してみませんか？きっと力になれますわ。", s: "月英" }
+          ]
+        },
+        30: {
+          stamp: "📜", rank: "STUDY! 30%台 軍議の時間だ！", style: "tier-low",
+          normal: [
+            { q: "今は無理に攻めず、早見表でじっくり知識を蓄える時だ。焦らずいこう！", s: "諸葛亮" },
+            { q: "3割の芽は確かに育っています。まずは10語ずつ区切って覚えてみましょう！", s: "荀彧" },
+            { q: "うむ、弱点がはっきり見えたのは大きな収穫だ！あとは潰すだけだな！", s: "張飛" },
+            { q: "大丈夫ですわ、最初から何でもできる人はいません。一歩ずつ進みましょう。", s: "歩練師" },
+            { q: "出題数を少なめにして、確実に正解できる感覚を掴むのがおすすめですよ。", s: "陸遜" },
+            { q: "お兄様も最初は苦戦していたわ！諦めなければ必ずできるようになるよ！", s: "関銀屏" }
+          ],
+          secret: [
+            { q: "【SECRET】君が諦めない限り、この周瑜は何度でも策を授けよう。さあ、顔を上げろ！", s: "周瑜" },
+            { q: "【SECRET】劉備様も何度も敗れながら最後に蜀を築きました。ここからが物語の始まりです！", s: "趙雲" },
+            { q: "【SECRET】今日はちょっと難しかったね〜。まずは5問だけ復習して終わりにしようか！", s: "司馬昭" },
+            { q: "【SECRET】「30%！？大丈夫ですぞ、ここから100%にすれば伝説になりますぞ！！」", s: "陳宮" },
+            { q: "【SECRET】どんな暗い夜にも必ず朝は来ます。私がそばで支えていますから。", s: "星彩" },
+            { q: "【SECRET】フン、弱点が見えたならあとは叩き潰すだけだ。逃げずに挑め！", s: "夏侯惇" }
+          ]
+        },
+        20: {
+          stamp: "🌱", rank: "SEED! 20%台 ここからが本番！", style: "tier-low",
+          normal: [
+            { q: "今はまだ種を蒔いたばかり。これから水を与えれば、必ず大きな花が開くぞ！", s: "劉備" },
+            { q: "難しい範囲だったな！まずは早見表の赤シート機能で眺めるだけでも効果的だ。", s: "周瑜" },
+            { q: "2割正解できた単語はもう君の武器だ！次は3割、4割と増やしていこう！", s: "孫策" },
+            { q: "焦らなくて大丈夫！音声読み上げボタンを聞きながら覚えると記憶に残りやすいですよ。", s: "小喬" },
+            { q: "一歩一歩、着実に。今日は知らない言葉に出会えただけでも大収穫です。", s: "魯粛" },
+            { q: "戦はここからだ！まずは目の前の5語を完璧にすることから始めよう！", s: "太史慈" }
+          ],
+          secret: [
+            { q: "【SECRET】私がついているのに、ここで立ち止まるわけにはいかないだろう？一緒に復習しよう！", s: "周瑜" },
+            { q: "【SECRET】孔明の出廬も最初は小さな一歩からでした。あなたの挑戦を心から讃えます。", s: "諸葛亮" },
+            { q: "【SECRET】「2割正解？おおっ、昨日より2割も賢くなったじゃないか！」", s: "劉禅" },
+            { q: "【SECRET】悔しいと思ったら、その瞬間にもう君は強くなっているんだぜ！", s: "甘寧" },
+            { q: "【SECRET】あなたの頑張りは私が一番よく知っています。ゆっくりでいいんですわ。", s: "貂蝉" },
+            { q: "【SECRET】計画を立て直しましょう。まずは間違えた単語リストの上位5つからです。", s: "王元姫" }
+          ]
+        },
+        10: {
+          stamp: "🕯️", rank: "DAWN! 10%台 夜明け前の一歩！", style: "tier-low",
+          normal: [
+            { q: "テストに挑んだその勇気こそが最初の一歩だ！まずは早見表をゆっくり見てみよう。", s: "趙雲" },
+            { q: "どんな達人も最初はゼロからのスタートです。今日覚えた1語を大切にしてください。", s: "大喬" },
+            { q: "大丈夫！今はまだ言葉に慣れていないだけ。何度も見れば自然と頭に入るぞ！", s: "張飛" },
+            { q: "まずはテストの前に、早見表で意味と例文を眺める時間を作ってみましょう！", s: "荀彧" },
+            { q: "お疲れ様！最後まで解き切っただけでもすごいことだよ！", s: "小喬" },
+            { q: "夜明け前が一番暗いものだ。ここから光が差し込むのを共に待とう！", s: "張角" }
+          ],
+          secret: [
+            { q: "【SECRET】たとえ1割でも、挑戦したお前を私は笑ったりしない。さあ、一から私が教えよう。", s: "周瑜" },
+            { q: "【SECRET】敗北から這い上がってこそ真の英雄！この曹操が何度でも機会を与えよう！", s: "曹操" },
+            { q: "【SECRET】今日は脳が疲れているのかもしれませんね。ゆっくり休んでまた明日挑みましょう。", s: "諸葛亮" },
+            { q: "【SECRET】「最後までやり抜いた！それだけで素晴らしいですぞ！！本当に素晴らしいですぞ！！」", s: "陳宮" },
+            { q: "【SECRET】ほら、元気出しなさい！私が特別に特訓に付き合ってあげるから！", s: "孫尚香" },
+            { q: "【SECRET】この一歩が、やがて千里の道へと繋がります。共に歩みましょう。", s: "劉備" }
+          ]
+        },
+        0: {
+          stamp: "💥", rank: "RESTART! 0% 再起を誓う時！", style: "tier-low",
+          normal: [
+            { q: "今はまだ知らない言葉ばかりだったな！まずは早見表を開いて、ひとつずつ意味を確認しよう！", s: "周瑜" },
+            { q: "ゼロからの出発、これ以上下がることはない！あとは上がるだけだ、気合を入れろ！", s: "孫策" },
+            { q: "大丈夫、最初は誰でも分からないものです。まずは5語だけ覚えるところから始めましょう！", s: "劉備" },
+            { q: "未知の敵に挑んだ勇気は立派です。まずは兵法書（早見表）を読んで備えましょう！", s: "諸葛亮" },
+            { q: "お疲れ様！最初は難しく感じるよね。一緒に早見表でゆっくり確認しようね♪", s: "小喬" },
+            { q: "ここから這い上がってこそ男児（英傑）だ！さあ、もう一度立ち上がれ！", s: "夏侯惇" }
+          ],
+          secret: [
+            { q: "【SECRET】ふっ、お前が0%を取るとは珍しいな。特別に私がマンツーマンで鍛え直してやろう！", s: "周瑜（特別指導）" },
+            { q: "【SECRET】フン、俺に挑むにはまだ早かったようだな！だが、何度でも立ち向かってこい！", s: "呂布" },
+            { q: "【SECRET】「0%！？逆にすごい！ここから100%まで伸びしろしかありませんぞ！！」", s: "陳宮" },
+            { q: "【SECRET】今日はもう十分頑張りましたわ。ゆっくり休んで、また明日一緒に始めましょう。", s: "大喬" },
+            { q: "【SECRET】わははは！豪快な負けっぷりよ！次は豪快に勝ち取ってやれ！", s: "董卓" },
+            { q: "【SECRET】一番大切なのは『やめずに続けること』です。私はいつでもここで待っていますよ。", s: "趙雲" }
+          ]
+        }
+      };
 
       // 三國志ガチャ・図鑑アイテム一覧（ダブりなし全51種）
-      var GACHA_ITEMS = [// 三國志ガチャ・図鑑アイテム一覧（ダブりなし全51種）
-      
-      
+      var GACHA_ITEMS = [
         // 着せ替えテーマ（8種）
         { id: "theme_wu", type: "theme", rarity: "SR", name: "【テーマ】呉の紅蓮", desc: "周瑜をイメージした情熱の紅×金テーマに着せ替えできます。" },
         { id: "theme_wei", type: "theme", rarity: "SR", name: "【テーマ】魏の蒼穹", desc: "曹操をイメージした知的な蒼×銀テーマに着せ替えできます。" },
@@ -906,7 +1256,7 @@
         { id: "quote_kongming_ssr", type: "quote", rarity: "SSR", name: "【SSR名言】臥竜の出廬", desc: "「千里の道も一歩より始まり、万巻の書も一語より成る。今日のあなたの弛まぬ歩みこそ、未来を切り拓く最大の兵法でございます。」" },
         { id: "quote_caocao_ssr", type: "quote", rarity: "SSR", name: "【SSR名言】覇王の短歌行", desc: "「山は高きを厭わず、海は深きを厭わず。学ぶことを止めぬ者こそが、真に時代を制する覇者となるのだ！」" },
 
-        // SSRキャラクターカード（表6枚 ＋ シークレット5枚 ＝ 全11枚）
+        // SSRキャラクターカード（表6枚 ＋ シークレット6枚 ＝ 全12枚）
         { id: "card_caocao", type: "card", rarity: "SSR", charName: "曹操", sub: "治世の能臣", color: "#2f62b5", img: "ssr_caocao.png", name: "【SSRカード】曹操", desc: "魏の礎を築いた乱世の奸雄。圧倒的な覇気で学習者を導く。" },
         { id: "card_zhugeliang", type: "card", rarity: "SSR", charName: "諸葛亮", sub: "天下の臥竜", color: "#238c5c", img: "ssr_zhugeliang.png", name: "【SSRカード】諸葛亮", desc: "神算鬼謀の天才軍師。羽扇を仰ぎ、すべての英単語を見通す。" },
         { id: "card_lubu", type: "card", rarity: "SSR", charName: "呂布", sub: "人中の鬼神", color: "#8a2be2", img: "ssr_lubu.png", name: "【SSRカード】呂布", desc: "人中に呂布あり、馬中に赤兎あり。テストを粉砕する最強の武神。" },
@@ -919,7 +1269,7 @@
         { id: "card_zhaoyun", type: "card", rarity: "SSR", secret: true, charName: "趙雲", sub: "常山の龍将", color: "#3b82c4", img: "ssr_zhaoyun.png", name: "【SSRカード】趙雲", desc: "【SECRET】単騎で百万の敵陣を駆け抜ける忠義の龍。完璧な集中力の象徴。" },
         { id: "card_xunyu", type: "card", rarity: "SSR", secret: true, charName: "荀彧", sub: "王佐の才", color: "#345995", img: "ssr_xunyu.png", name: "【SSRカード】荀彧", desc: "【SECRET】曹操の覇業を内政と知略で支えた名軍師。毎日の計画達成の守護者。" },
         { id: "card_guojia", type: "card", rarity: "SSR", secret: true, charName: "郭嘉", sub: "天賦の奇才", color: "#2c5282", img: "ssr_guojia.png", name: "【SSRカード】郭嘉", desc: "【SECRET】曹操に「我が子房」と絶賛された早世の天才軍師。鋭い洞察で難問を突破する。" }
-           ,];
+      ];
 
       var seedWords = [
         { word: "apple", meaning: "りんご", sentence: "I eat an apple every morning.", translation: "私は毎朝りんごを食べます。" },
@@ -1041,9 +1391,14 @@
           : [];
         base.activeTheme = typeof raw.activeTheme === "string" ? raw.activeTheme : "default";
         base.activeTitleId = typeof raw.activeTitleId === "string" ? raw.activeTitleId : "";
+        var validTiers = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
         base.customQuotes = Array.isArray(raw.customQuotes)
           ? raw.customQuotes.filter(function (q) { return q && typeof q.q === "string" && q.q.trim(); })
-              .map(function (q) { return { id: String(q.id || makeId()), q: q.q.trim(), s: String(q.s || "オリジナル").trim() }; })
+              .map(function (q) {
+                var tierVal = Number(q.tier);
+                if (validTiers.indexOf(tierVal) === -1) tierVal = 100;
+                return { id: String(q.id || makeId()), q: q.q.trim(), s: String(q.s || "オリジナル").trim(), tier: tierVal };
+              })
           : [];
         return base;
       }
@@ -1132,7 +1487,6 @@
         window.speechSynthesis.speak(utterance);
       }
 
-      // テーマ・称号・HUD反映
       function applyEquippedAppearance() {
         var gacha = storageData.gacha;
         if (gacha.activeTheme && gacha.activeTheme !== "default" && gacha.unlockedIds.indexOf(gacha.activeTheme) !== -1) {
@@ -1193,15 +1547,15 @@
 
       function updateModeCards() {
         ["word", "phrase"].forEach(function (mode) {
-          var button = document.querySelector('[data-deck-mode="' + mode + '"]');
           var deck = storageData.decks[mode];
           var marked = deck.words.filter(function (word) { return word.manualReview || word.wrongCount > 0; }).length;
           var unit = mode === "phrase" ? "熟語" : "語";
-          document.getElementById(mode === "word" ? "wordModeStats" : "phraseModeStats").textContent =
-            "登録 " + deck.words.length + unit + " ・ 要復習 " + marked + unit;
-          button.classList.toggle("selected", mode === currentMode);
-          button.setAttribute("aria-pressed", mode === currentMode ? "true" : "false");
+          var statsEl = document.getElementById(mode === "word" ? "startupWordStats" : "startupPhraseStats");
+          if (statsEl) {
+            statsEl.textContent = "登録 " + deck.words.length + unit + " ・ 要復習 " + marked + unit;
+          }
         });
+        document.getElementById("currentModeHeaderBadge").textContent = currentMode === "phrase" ? "📗 英熟語モード" : "📘 英単語モード";
       }
 
       function updateSourceButtons() {
@@ -1222,12 +1576,7 @@
         var englishLabel = currentEnglishLabel();
         var srcLabel = currentSourceLabel();
         document.getElementById("mistakeHeading").textContent = "間違えた" + unit + "早見表";
-        document.getElementById("homeMistakeHeading").textContent = "間違えた" + unit + "（クイック確認）";
-        document.getElementById("heroIntro").textContent = currentMode === "phrase"
-          ? "英熟語を身につけて、英文を読んで、自分のペースで学習しよう。"
-          : "英単語を覚えて、英文を読んで、自分のペースで学習しよう。";
-        document.getElementById("wordMenuDescription").textContent = unit + "一覧・登録・保存";
-        document.getElementById("bigMenuDescription").textContent = "全" + unit + "と成績の推移";
+        document.getElementById("bigMenuDescription").textContent = "全" + unit + "と成績の推移（完了でガチャ券1枚）";
         document.getElementById("wordListHeading").textContent = englishLabel + "早見表（" + srcLabel + "）";
         document.getElementById("wordSearch").placeholder = englishLabel + "・日本語・タグ・メモを検索";
         document.getElementById("bulkHeading").textContent = "【" + srcLabel + "】に" + englishLabel + "を一括登録";
@@ -1242,7 +1591,7 @@
         document.title = "ことばラボ｜英" + unit + "・英文の学習";
         var countSelect = document.getElementById("questionCount");
         var selectedCount = Number(countSelect.value) || 10;
-        fillSelect(countSelect, [10,20,30,40,50,60,70,80,90,100,120,150,200], unit, selectedCount);
+        fillSelect(countSelect, [10,20,30,40,50,60,70,80,90,100,120,150,200,300,400,500], unit, selectedCount);
       }
 
       function switchWordSource(source) {
@@ -1259,11 +1608,12 @@
 
       function switchMode(mode) {
         if (mode !== "word" && mode !== "phrase") return;
-        if (mode === currentMode) return;
-        saveData();
-        currentMode = mode;
-        data = storageData.decks[currentMode];
-        storageData.activeMode = currentMode;
+        if (mode !== currentMode) {
+          saveData();
+          currentMode = mode;
+          data = storageData.decks[currentMode];
+          storageData.activeMode = currentMode;
+        }
         wordPage = 0;
         mistakePage = 0;
         editWordId = null;
@@ -1274,7 +1624,7 @@
         updateModeLabels();
         updateModeCards();
         renderMistakes();
-        renderStreak();
+        renderStreakAndDispatch();
         renderDailyPlan();
         renderWordList();
         updateTestSetup();
@@ -1292,7 +1642,8 @@
         document.querySelectorAll(".nav-tab").forEach(function (tab) {
           tab.classList.toggle("active", tab.dataset.view === id);
         });
-        if (id === "homeView") { updateModeCards(); renderMistakes(); renderStreak(); renderDailyPlan(); }
+        if (id === "homeView") { updateModeCards(); renderMistakes(); renderStreakAndDispatch(); renderDailyPlan(); }
+        if (id === "planView") { renderDailyPlan(); }
         if (id === "mistakesView") { renderMistakes(); }
         if (id === "wordsView") { updateSourceButtons(); updateModeLabels(); renderWordList(); }
         if (id === "testSetupView") updateTestSetup();
@@ -1343,7 +1694,6 @@
           .sort(function (a, b) { return b.wrongCount - a.wrongCount || a.word.localeCompare(b.word); });
         var countText = missed.length + currentCountUnit();
         document.getElementById("mistakeCount").textContent = countText;
-        document.getElementById("homeMistakeCount").textContent = countText;
         document.getElementById("navMistakeBadge").textContent = missed.length;
         document.getElementById("practiceMistakesBtn").disabled = missed.length === 0;
 
@@ -1351,19 +1701,6 @@
         redBtn.textContent = mistakeRedSheet ? "🟥 赤シート：ON（タップで表示）" : "🟥 赤シート：OFF";
         redBtn.classList.toggle("active", mistakeRedSheet);
 
-        // トップ画面のクイック確認（上位5件）
-        var homeTarget = document.getElementById("homeMistakePreview");
-        if (!missed.length) {
-          homeTarget.innerHTML = '<p class="empty">現在復習対象の' + currentUnit() + 'はありません。素晴らしい！</p>';
-        } else {
-          homeTarget.innerHTML = '<table><thead><tr><th>' + currentEnglishLabel() + '</th><th>意味</th><th>間違い回数</th><th>操作</th></tr></thead><tbody>' +
-            missed.slice(0, 5).map(function (word) {
-              return '<tr><td><strong>' + escapeHTML(word.word) + '</strong>' + speakButton(word.word) + '</td><td>' + escapeHTML(word.meaning) + '</td><td>' + word.wrongCount + '回</td>' +
-                '<td><button type="button" class="btn btn-soft" style="padding:6px 10px; font-size:12px;" data-remove-mistake="' + escapeHTML(word.id) + '">リストから外す</button></td></tr>';
-            }).join("") + '</tbody></table>';
-        }
-
-        // 専用タブの間違えた単語一覧
         var target = document.getElementById("mistakeTable");
         var pageCount = Math.max(1, Math.ceil(missed.length / PAGE_SIZE));
         mistakePage = Math.min(mistakePage, pageCount - 1);
@@ -1407,10 +1744,10 @@
         if (!data.dailyLog) data.dailyLog = {};
         if (!Array.isArray(data.dailyLog[today])) data.dailyLog[today] = [];
         if (data.dailyLog[today].indexOf(String(wordId)) === -1) data.dailyLog[today].push(String(wordId));
-        renderStreak();
+        renderStreakAndDispatch();
       }
 
-      function renderStreak() {
+      function calculateStreak() {
         var today = new Date();
         var todayKey = localDateKey(today);
         var todayCount = data.dailyLog && Array.isArray(data.dailyLog[todayKey]) ? data.dailyLog[todayKey].length : 0;
@@ -1423,13 +1760,45 @@
           streak += 1;
           day.setDate(day.getDate() - 1);
         }
+        return { streak: streak, todayCount: todayCount };
+      }
+
+      function dateSeedIndex(dateStr, mod) {
+        var hash = 2166136261;
+        for (var i = 0; i < dateStr.length; i++) {
+          hash ^= dateStr.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+        return (hash >>> 0) % mod;
+      }
+
+      function renderStreakAndDispatch() {
+        var info = calculateStreak();
+        var streak = info.streak;
+        var todayCount = info.todayCount;
         document.getElementById("streakBadge").textContent = "🔥 連続学習：" + streak + "日";
         var goal = document.getElementById("todayGoalBadge");
         goal.textContent = todayCount >= 10 ? "今日の学習数：" + todayCount + " / 10語 🌸 花丸達成！" : "今日の学習数：" + todayCount + " / 10語";
         goal.classList.toggle("goal-done", todayCount >= 10);
+
+        // 1日1回固定・三國志 出陣メッセージバー
+        var todayKey = localDateKey(new Date());
+        var bar = document.getElementById("dailyDispatchBar");
+        var labelEl = document.getElementById("dailyDispatchLabel");
+        var quoteEl = document.getElementById("dailyDispatchQuote");
+        var speakerEl = document.getElementById("dailyDispatchSpeaker");
+        var isGold = streak >= 7;
+        bar.classList.toggle("streak-gold", isGold);
+
+        var pool = isGold ? DAILY_DISPATCH_STREAK7 : DAILY_DISPATCH_NORMAL;
+        var picked = pool[dateSeedIndex(todayKey + (isGold ? "_gold" : "_norm"), pool.length)];
+        labelEl.textContent = isGold
+          ? "👑 連続学習 " + streak + "日突破！特別出陣メッセージ"
+          : "⚔️ 本日の出陣メッセージ（" + todayKey + "）";
+        quoteEl.textContent = picked.q;
+        speakerEl.textContent = "― " + picked.s;
       }
 
-      // 今日のおすすめ学習プラン
       function renderDailyPlan() {
         var todayKey = localDateKey(new Date());
         var todayCount = data.dailyLog && Array.isArray(data.dailyLog[todayKey]) ? data.dailyLog[todayKey].length : 0;
@@ -1440,6 +1809,7 @@
 
         var doneCount = (step1Done ? 1 : 0) + (step2Done ? 1 : 0) + (step3Done ? 1 : 0);
         document.getElementById("planProgressBadge").textContent = doneCount + " / 3 完了";
+        document.getElementById("navPlanBadge").textContent = doneCount + "/3";
 
         var plans = [
           {
@@ -1459,7 +1829,7 @@
           {
             done: step3Done,
             title: step3Done ? "✅ ステップ3：チャレンジ目標達成！" : "③ 100問100%（+1pt）またはビッグテスト（ガチャ券1枚）に挑戦！",
-            desc: "全問正解で「はなまる💮ガチャ」、さらにポイントを貯めて三國志図鑑を埋めよう！",
+            desc: "全問正解で「はなまる💮評価」、さらにポイントを貯めて三國志図鑑を埋めよう！",
             btnText: "ビッグテストへ",
             action: "big-test"
           }
@@ -1734,19 +2104,47 @@
         showQuestion();
       }
 
-      function drawHanamaruQuote() {
+      // 11段階評価セリフ抽選
+      function getTierKey(rate) {
+        if (rate === 100) return 100;
+        if (rate >= 90) return 90;
+        if (rate >= 80) return 80;
+        if (rate >= 70) return 70;
+        if (rate >= 60) return 60;
+        if (rate >= 50) return 50;
+        if (rate >= 40) return 40;
+        if (rate >= 30) return 30;
+        if (rate >= 20) return 20;
+        if (rate >= 10) return 10;
+        return 0;
+      }
+
+      function drawTierEvaluation(rate) {
+        var tierKey = getTierKey(rate);
+        var tierData = TIER_EVALUATIONS[tierKey];
         var pool = [];
-        BASE_HANAMARU_QUOTES.forEach(function (item) {
-          for (var i = 0; i < (item.w || 1); i++) pool.push(item);
+        tierData.normal.forEach(function (item) {
+          pool.push(item);
+          pool.push(item);
+          pool.push(item);
         });
-        SECRET_HANAMARU_QUOTES.forEach(function (item) {
-          for (var i = 0; i < (item.w || 1); i++) pool.push(item);
+        tierData.secret.forEach(function (item) {
+          pool.push(item);
         });
         (storageData.gacha.customQuotes || []).forEach(function (item) {
-          pool.push({ q: item.q, s: item.s || "オリジナル", w: 2 });
-          pool.push({ q: item.q, s: item.s || "オリジナル", w: 2 });
+          if (Number(item.tier) === tierKey) {
+            for (var i = 0; i < 6; i++) {
+              pool.push({ q: item.q, s: item.s || "オリジナル" });
+            }
+          }
         });
-        return pool[Math.floor(Math.random() * pool.length)];
+        var picked = pool[Math.floor(Math.random() * pool.length)];
+        return {
+          stamp: tierData.stamp,
+          rank: tierData.rank,
+          style: tierData.style,
+          quote: picked
+        };
       }
 
       function finishQuiz() {
@@ -1761,18 +2159,14 @@
         document.getElementById("resultCount").textContent = completed.correct + " / " + totalQ;
         document.getElementById("resultRate").textContent = "正答率 " + rate + "%";
 
-        // はなまる💮ガチャ判定（100%達成時）
+        var evalResult = drawTierEvaluation(rate);
         var hanamaruBox = document.getElementById("hanamaruResultBox");
-        if (isPerfect) {
-          var pickedQuote = drawHanamaruQuote();
-          document.getElementById("hanamaruQuoteText").textContent = "「" + pickedQuote.q + "」";
-          document.getElementById("hanamaruQuoteSpeaker").textContent = "― " + pickedQuote.s;
-          hanamaruBox.classList.remove("hidden");
-        } else {
-          hanamaruBox.classList.add("hidden");
-        }
+        hanamaruBox.className = "hanamaru-box" + (evalResult.style ? " " + evalResult.style : "");
+        document.getElementById("hanamaruStampIcon").textContent = evalResult.stamp;
+        document.getElementById("hanamaruRankLabel").textContent = evalResult.rank;
+        document.getElementById("hanamaruQuoteText").textContent = "「" + evalResult.quote.q + "」";
+        document.getElementById("hanamaruQuoteSpeaker").textContent = "― " + evalResult.quote.s;
 
-        // ポイント＆ガチャ券報酬判定
         var gacha = storageData.gacha;
         var rewardMessages = [];
         if (completed.isBig) {
@@ -1835,7 +2229,7 @@
         }
         if (item.type === "theme") {
           var bgMap = { theme_wu: "#c93b44", theme_wei: "#2f62b5", theme_shu: "#238c5c", theme_sakura: "#d64b7e", theme_flame: "#1b7eb8", theme_thunder: "#7842c9", theme_ryofu: "#241938", theme_emperor: "#d49b24" };
-      
+          var col = bgMap[item.id] || "#7967e8";
           return '<div class="card-art-frame" style="background:' + col + '; height:100px;">' +
             '<svg viewBox="0 0 240 100" xmlns="http://www.w3.org/2000/svg">' +
               '<rect x="14" y="14" width="212" height="72" rx="12" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2"/>' +
@@ -1928,18 +2322,25 @@
         renderGachaView();
       }
 
-      // カスタムはなまるセリフ管理（シークレット完全非表示）
+      // カスタムはなまるセリフ管理（全11段階対応・シークレット完全非表示）
+      var TIER_LABELS = {
+        100: "💮 100%", 90: "🌟 90〜99%", 80: "✨ 80〜89%", 70: "👍 70〜79%",
+        60: "🔥 60〜69%", 50: "⚔️ 50〜59%", 40: "🛡️ 40〜49%", 30: "📜 30〜39%",
+        20: "🌱 20〜29%", 10: "🕯️ 10〜19%", 0: "💥 0〜9%"
+      };
+
       function renderHanamaruView() {
         var list = storageData.gacha.customQuotes || [];
         document.getElementById("customQuoteCount").textContent = list.length + "件";
         var container = document.getElementById("customQuoteList");
         if (!list.length) {
-          container.innerHTML = '<p class="empty">まだオリジナルセリフは登録されていません。上のフォームから好きなセリフを追加してみましょう！</p>';
+          container.innerHTML = '<p class="empty">まだオリジナルセリフは登録されていません。上のフォームから好きなスコア帯にセリフを追加してみましょう！</p>';
           return;
         }
-        container.innerHTML = list.map(function (item) {
+        container.innerHTML = list.slice().sort(function (a, b) { return (b.tier || 100) - (a.tier || 100); }).map(function (item) {
+          var tLabel = TIER_LABELS[item.tier] || "💮 100%";
           return '<div class="custom-quote-item">' +
-            '<div><strong>「' + escapeHTML(item.q) + '」</strong><div class="hint">― ' + escapeHTML(item.s) + '</div></div>' +
+            '<div><span class="badge" style="margin-bottom:4px;">' + escapeHTML(tLabel) + '</span><br><strong>「' + escapeHTML(item.q) + '」</strong><div class="hint">― ' + escapeHTML(item.s) + '</div></div>' +
             '<button type="button" class="btn btn-danger" style="padding:6px 11px; font-size:12px;" data-del-quote="' + escapeHTML(item.id) + '">削除</button>' +
           '</div>';
         }).join("");
@@ -2024,7 +2425,7 @@
         document.getElementById("translationRevealButton").addEventListener("click", function () {
           recordStudy(translateCurrentId);
           saveData();
-          renderStreak();
+          renderStreakAndDispatch();
           document.getElementById("translationAnswer").classList.remove("hidden");
           document.getElementById("translationRevealButton").classList.add("hidden");
           document.getElementById("nextSentenceButton").classList.remove("hidden");
@@ -2104,11 +2505,18 @@
       }
 
       // イベント登録
+      document.querySelectorAll("[data-startup-mode]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          switchMode(btn.dataset.startupMode);
+          document.getElementById("modeSelectOverlay").classList.add("hidden");
+        });
+      });
+      document.getElementById("openModeSelectBtn").addEventListener("click", function () {
+        updateModeCards();
+        document.getElementById("modeSelectOverlay").classList.remove("hidden");
+      });
       document.querySelectorAll("[data-view]").forEach(function (button) {
         button.addEventListener("click", function () { showView(button.dataset.view); });
-      });
-      document.querySelectorAll("[data-deck-mode]").forEach(function (button) {
-        button.addEventListener("click", function () { switchMode(button.dataset.deckMode); });
       });
       document.querySelectorAll("[data-word-source]").forEach(function (button) {
         button.addEventListener("click", function () { switchWordSource(button.dataset.wordSource); });
@@ -2140,20 +2548,23 @@
       document.getElementById("addCustomQuoteBtn").addEventListener("click", function () {
         var qInput = document.getElementById("customQuoteInput");
         var sInput = document.getElementById("customSpeakerInput");
+        var tSelect = document.getElementById("customQuoteTierSelect");
         var text = qInput.value.trim();
         if (!text) {
           document.getElementById("customQuoteNotice").textContent = "セリフ本文を入力してください。";
           return;
         }
+        var tierVal = Number(tSelect.value);
         storageData.gacha.customQuotes.push({
           id: makeId(),
           q: text,
-          s: sInput.value.trim() || "オリジナル"
+          s: sInput.value.trim() || "オリジナル",
+          tier: isNaN(tierVal) ? 100 : tierVal
         });
         saveData();
         qInput.value = "";
         sInput.value = "";
-        document.getElementById("customQuoteNotice").textContent = "「" + text + "」をはなまるガチャに追加しました！";
+        document.getElementById("customQuoteNotice").textContent = "【" + (TIER_LABELS[tierVal] || "100%") + "】に「" + text + "」を追加しました！";
         renderHanamaruView();
       });
       document.getElementById("wordSearch").addEventListener("input", function () {
@@ -2421,7 +2832,7 @@
             saveData();
             updateSourceButtons(); updateModeLabels(); updateModeCards();
             wordPage = 0; mistakePage = 0;
-            renderWordList(); renderMistakes(); renderStreak(); renderDailyPlan();
+            renderWordList(); renderMistakes(); renderStreakAndDispatch(); renderDailyPlan();
             document.getElementById("backupNotice").textContent = "データを復元しました。";
           } catch (error) {
             document.getElementById("backupNotice").textContent = "復元できませんでした：" + error.message;
@@ -2457,8 +2868,9 @@
       updateModeCards();
       updateGamificationHUD();
       renderMistakes();
-      renderStreak();
+      renderStreakAndDispatch();
       renderDailyPlan();
     }());
   </script>
 </body>
+</html>
